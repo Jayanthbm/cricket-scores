@@ -104,15 +104,23 @@ function buildResult(header, status, teams) {
 	const rawType = String(raw.resultType || '')
 		.trim()
 		.toLowerCase();
-	const type = RESULT_TYPES[rawType] || resultTypeFromStatus(status);
+	let type = RESULT_TYPES[rawType] || resultTypeFromStatus(status);
 
 	if (!type) {
 		return null;
 	}
 
-	// A tie decided by a super over does have a winner; upstream only names it
-	// inside the status text ("Match tied (Delhi Capitals won the Super Over)").
-	const superOverWinner = type === 'TIE' ? winnerFromSuperOverStatus(status, teams) : null;
+	// Upstream encodes a super-over tie two ways: 115165 comes back as
+	// resultType "tie" with no winner, 175290 as resultType "win" with
+	// winningMargin 0. Both are a TIE in v2 - a 0-run win does not exist.
+	if (/super over/i.test(status) && /tied/i.test(status)) {
+		type = 'TIE';
+	}
+
+	// A tie decided by a super over does have a winner; it is either in
+	// winningTeam (175290) or only inside the status text (115165).
+	const superOverWinner =
+		type === 'TIE' ? teams.find((team) => team.name === raw.winningTeam) || winnerFromSuperOverStatus(status, teams) : null;
 	const winnerTeamName = raw.winningTeam || (type === 'WIN' ? winnerFromStatus(status) : '');
 	const matchedTeam = teams.find((team) => team.name === winnerTeamName || team.shortName === winnerTeamName);
 	const winnerTeamId = toNumber(raw.winningteamId) || matchedTeam?.id || 0;

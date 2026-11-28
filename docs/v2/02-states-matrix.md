@@ -793,11 +793,11 @@ These are implemented from the enum + keyword fallback, but no real payload was
 recorded. The capture plan in doc 04 targets them; treat the expectations below
 as hypotheses to verify.
 
-| State             | Expected upstream signal                      | What to verify                                                                                                                                                                      |
-| ----------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| DELAYED (in-play) | state "Delay"/"Interrupted", status with rain | ~~answered by 151352~~: inningsId, overs, batsmen and target freeze, isDelayed+isLive both true, DRS untouched; resumption clears isDelayed and keeps target when no overs are lost |
-| TIE               | status "Match tied", result.resultType "tie"  | 115165: type TIE, winningTeam "", margin null, both innings level; a tie decided by a super over does name a winner in the status text                                              |
-| SUPER OVER        | status "... won the Super Over"               | 115165: the super over adds **no** innings (scoreCard stays at 2, there is no inningsId 3); isSuperOver comes from the status text and the winner is parsed out of it               |
+| State             | Expected upstream signal                                     | What to verify                                                                                                                                                                                      |
+| ----------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DELAYED (in-play) | state "Delay"/"Interrupted", status with rain                | ~~answered by 151352~~: inningsId, overs, batsmen and target freeze, isDelayed+isLive both true, DRS untouched; resumption clears isDelayed and keeps target when no overs are lost                 |
+| TIE               | status "Match tied"; resultType "tie" or "win" with margin 0 | 115165: type TIE, winningTeam "", margin null, both innings level. 175290: resultType "win", winningTeam "MI Emirates", winningMargin 0 - v2 normalises that to the same TIE, never "won by 0 runs" |
+| SUPER OVER        | status "... won the Super Over"                              | 115165 + 175290: the super over adds **no** innings (scoreCard stays at 2, no inningsId 3); isSuperOver comes from the status text, the winner from winningTeam or the status text                  |
 
 ## 7. Result normalisation
 

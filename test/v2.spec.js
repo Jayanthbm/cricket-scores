@@ -1170,4 +1170,60 @@ describe('tie decided by a super over', () => {
 		});
 		expect(match.teams.map((team) => team.score)).toEqual(['188/5', '188/4']);
 	});
+
+	it('treats resultType win with a zero margin as the same tie', () => {
+		// 175290 MI Emirates vs Desert Vipers: upstream says resultType "win",
+		// winningTeam set, winningMargin 0 and winByRuns true. That is the same
+		// tie as 115165, not a 0-run win - a 0-run win cannot exist.
+		const winHeader = {
+			matchId: 175290,
+			matchFormat: 'T20',
+			state: 'Complete',
+			status: 'Match tied (MI Emirates won the super over)',
+			result: {
+				resultType: 'win',
+				winningTeam: 'MI Emirates',
+				winningteamId: 1307,
+				winningMargin: 0,
+				winByRuns: true,
+				winByInnings: false,
+			},
+			team1: { id: 1326, name: 'Desert Vipers', shortName: 'DV' },
+			team2: { id: 1307, name: 'MI Emirates', shortName: 'MIE' },
+			complete: true,
+		};
+		const winScorecard = {
+			matchHeader: winHeader,
+			scoreCard: [
+				{
+					inningsId: 1,
+					batTeamDetails: { batTeamId: 1307, batTeamName: 'MI Emirates', batTeamShortName: 'MIE' },
+					scoreDetails: { runs: 186, wickets: 4, overs: 20 },
+				},
+				{
+					inningsId: 2,
+					batTeamDetails: { batTeamId: 1326, batTeamName: 'Desert Vipers', batTeamShortName: 'DV' },
+					scoreDetails: { runs: 186, wickets: 8, overs: 20 },
+				},
+			],
+		};
+
+		const match = buildMatch({
+			header: winHeader,
+			scorecardJson: winScorecard,
+			livescoreJson: null,
+			baseUrl: 'https://example.test/v2',
+			hasScorecard: true,
+		});
+
+		expect(match.isSuperOver).toBe(true);
+		expect(match.result).toMatchObject({
+			type: 'TIE',
+			winnerTeamId: 1307,
+			winnerTeamName: 'MI Emirates',
+			winnerTeamShortName: 'MIE',
+			margin: null,
+		});
+		expect(match.teams.map((team) => team.score)).toEqual(['186/4', '186/8']);
+	});
 });
