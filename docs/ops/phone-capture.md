@@ -16,7 +16,7 @@ charger survives laptop sleep, session restarts and USB disconnects.
 /data/local/tmp/cap/
   watch.sh          one watcher per match: curl -> signal -> gzip -> trace
   watchdog.sh       every 5 min, restarts a window that should be open
-  watchlist         "<id> <from> <to> <backbone> <fast> <burst_for> <note>"
+  watchlist         "<id> <from> <to> <backbone> <fast> <burst_for> <note> [YYYY-MM-DD]"
   trace/<id>.jsonl  one line per signal change: epoch state|runs/wkts|overs|status
   raw/<id>/<ts>-{ls,sc}.json.gz   the two upstream payloads for that change
   log/              per-match log, watchdog log, heartbeat
@@ -30,7 +30,8 @@ takes the PM wakelock, turns off the phantom-process killer, starts the watchdog
 
 ```bash
 ./scripts/device.sh status                 # pids, heartbeat age, last trace lines
-./scripts/device.sh arm 161296 03:10 06:20 60 15
+./scripts/device.sh arm 161296 03:10 06:20 60 15                  # daily
+./scripts/device.sh arm 179479 16:15 20:15 300 60 2026-12-03     # once
 ./scripts/device.sh stop all               # or: stop 161296
 ./scripts/device.sh pull                   # -> .analysis/device/{trace,raw}
 ./scripts/device.sh logs 40 watchdog
@@ -85,7 +86,10 @@ expected and not a sign the rig broke - prefix with `su -c`.
 - `pgrep -f watchdog.sh` matches the adb command line that contains that string;
   check `run/watchdog.pid` instead.
 - A window whose end is already in the past belongs to tomorrow; `watch.sh` and
-  `watchdog.sh` both roll it forward a day.
+  `watchdog.sh` both roll it forward a day. That is only for **undated** lines:
+  a trailing `YYYY-MM-DD` makes the line a one-off, ignored on every other day.
+  Without it a single league fixture keeps polling its slot every day until the
+  line is removed, which is why one-off matches are now armed with a date.
 - A bare `"overs":` in livescore matches each **bowler's** overs first, so the
   first hit at an innings break was the striker's `4`, not the innings' `20`.
   The trace now reads the scorecard's last `scoreDetails` (innings-ordered)

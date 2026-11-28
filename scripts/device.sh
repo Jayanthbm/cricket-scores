@@ -14,9 +14,11 @@ case "$cmd" in
     adb shell "date '+%H:%M:%S'; echo '--- pids ---'; cat $DIR/run/*.pid 2>/dev/null | tr '\\n' ' '; echo; echo '--- watchdog heartbeat ---'; tail -1 $DIR/log/watchdog-heartbeat.log 2>/dev/null; echo '--- traces ---'; if ls $DIR/trace/*.jsonl >/dev/null 2>&1; then for f in $DIR/trace/*.jsonl; do echo \"\$(basename \$f): \$(wc -l < \$f) lines\"; tail -2 \$f; done; else echo 'none yet'; fi"
     ;;
   arm)
-    id=${2:?id}; from=${3:?from}; to=${4:?to}; base=${5:-60}; fast=${6:-15}
-    adb shell "grep -q '^$id ' $DIR/watchlist || echo '$id $from $to $base $fast 900 manual' >> $DIR/watchlist"
-    adb shell "setsid nohup $DIR/watch.sh $id $from $to $base $fast 900 >> $DIR/log/$id.log 2>&1 & echo armed $id"
+    id=${2:?id}; from=${3:?from}; to=${4:?to}; base=${5:-60}; fast=${6:-15}; on=${7:-}
+    line="$id $from $to $base $fast 900 manual"
+    [ -n "$on" ] && line="$line $on"
+    adb shell "grep -q '^$id ' $DIR/watchlist || echo '$line' >> $DIR/watchlist"
+    adb shell "setsid nohup $DIR/watch.sh $id $from $to $base $fast 900 $on >> $DIR/log/$id.log 2>&1 & echo armed $id"
     ;;
   stop)
     which=${2:-all}

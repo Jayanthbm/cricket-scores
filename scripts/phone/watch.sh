@@ -1,15 +1,23 @@
 #!/system/bin/sh
-# watch.sh <id> <start HH:MM> <end HH:MM> [backbone=60] [fast=8] [burst_for=600]
+# watch.sh <id> <start HH:MM> <end HH:MM> [backbone=60] [fast=8] [burst_for=600] [date YYYY-MM-DD]
 # Records only when the match signal changes; gzips every changed pair.
-ID=$1; START=$2; END=$3; BASE=${4:-60}; FAST=${5:-8}; BURST_FOR=${6:-600}
+# Without a date the window is a daily slot: if it has already passed it rolls to
+# tomorrow, which is how a Test/league watcher follows a fixture every day. With
+# a date it fires once on that day and exits on any other day.
+ID=$1; START=$2; END=$3; BASE=${4:-60}; FAST=${5:-8}; BURST_FOR=${6:-600}; DATE=${7:-}
 DIR=/data/local/tmp/cap
 mkdir -p "$DIR/raw/$ID" "$DIR/tmp" "$DIR/run" "$DIR/last" "$DIR/log"
 NOW=$(date +%s)
 TODAY=$(date +%Y-%m-%d)
-S=$(date -d "$TODAY $START:00" +%s)
-E=$(date -d "$TODAY $END:00" +%s)
-# A window whose end is already behind us belongs to tomorrow.
-if [ "$E" -le "$NOW" ]; then S=$((S + 86400)); E=$((E + 86400)); fi
+if [ -n "$DATE" ] && [ "$DATE" != "$TODAY" ]; then
+  echo "$(date +%H:%M:%S) armed for $DATE (today $TODAY), exiting" >> "$DIR/log/$ID.log"
+  exit 0
+fi
+DAY=${DATE:-$TODAY}
+S=$(date -d "$DAY $START:00" +%s)
+E=$(date -d "$DAY $END:00" +%s)
+# Only a daily slot rolls forward; an explicit date keeps its real window.
+if [ -z "$DATE" ] && [ "$E" -le "$NOW" ]; then S=$((S + 86400)); E=$((E + 86400)); fi
 [ "$E" -lt "$S" ] && E=$((E + 86400))
 echo $$ > "$DIR/run/$ID.pid"
 if [ "$S" -gt "$NOW" ]; then

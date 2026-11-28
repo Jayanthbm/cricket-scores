@@ -1,2 +1,4 @@
-# id start end backbone fast burst_for note
+# id start end backbone fast burst_for note [YYYY-MM-DD]
 161296 03:25 11:10 300 300 0 day3-sessions
+# a one-off fixture: fires on that date only
+179479 16:15 20:15 300 60 900 super90 2026-12-03
