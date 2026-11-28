@@ -40,6 +40,22 @@ takes the PM wakelock, turns off the phantom-process killer, starts the watchdog
 Only `arm` and `stop` change the phone. Trace lines are tiny; `pull` tars the
 whole capture dir, so pull before analysing and prune raw gzips if it grows.
 
+## Laptop mirror
+
+`scripts/watch.mjs <id> <from> <to> <date> [base] [fast] [burst]` records the
+same `state|inningsId|runs/wkts|overs|status` signal as the phone, into
+`.analysis/laptop/`, so an early fixture still lands if the phone is busy or
+offline. Start it detached for the window:
+
+```bash
+( nohup caffeinate -s node scripts/watch.mjs 161296 03:25 11:10 2026-11-29 300 60 900 \
+    >> .analysis/laptop/log/161296.log 2>&1 & )
+```
+
+`caffeinate -s` only blocks sleep while on AC power, so on battery the laptop
+can still sleep through the window. The two captures share no state and both
+write only on a signal change, so running them in parallel is safe.
+
 ## Signal, not hash
 
 Every payload embeds commentary with live timestamps, so a sha256 changes on
