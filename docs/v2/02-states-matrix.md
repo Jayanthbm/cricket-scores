@@ -118,7 +118,9 @@ Test-specific behaviour:
 - declared / followOn flags are on every score object (from isDeclared /
   isFollowOn), so "494/7d" is data, not string parsing. 147931 is the verified
   follow-on: Australia were bowled out for 99, batted again at 295/10 (inningsId
-  3, `followOn: true`) and lost by an innings and 31.
+  3, `followOn: true`) and lost by an innings and 31. 171341 shows the live
+  case: innings 3 is Auckland 122/6, still trailing, with `isFollowOn: true`,
+  and `live.score.followOn` now repeats the flag while the match is running.
 - live.test = { day, inningsNumber, teamInningsNumber, leadRuns, trailRuns, target }:
   - day = "Day N" from the status text, else header.dayNumber
   - inningsNumber = which innings of the match is being played (1-4, equals

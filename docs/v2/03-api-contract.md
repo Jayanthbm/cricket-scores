@@ -197,7 +197,7 @@ On livescore-only payloads a Hundred innings sends overs as the ball count, and
 v2 turns that back into "9.8".
 | runRate | number | 2 decimals |
 | declared | boolean | innings declared |
-| followOn | boolean | innings is a follow-on (147931 innings 3) |
+| followOn | boolean | innings is a follow-on (147931 innings 3; live on 171341, where the miniscore has no flag and the scorecard does) |
 | revisedOvers | number \| null | innings length after a rain/DLS revision (13 in 178440, 17 then 16 in 151352); null when upstream sends 0, and it goes back to null at completion even for a reduced innings - the reduction then survives only in the status/result text |
 | display | string | "318/2 (41.3)" - render this |
 | displayShort | string | "318/2" |
