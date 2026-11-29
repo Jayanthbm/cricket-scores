@@ -411,7 +411,16 @@
 					jobsEl.append(el('div', 'empty', 'no windows scheduled'));
 					return;
 				}
-				for (const j of d.jobs) {
+				// live first, then due, then upcoming by soonest start, then finished with the most recent first
+				const rank = (j) => (j.running ? 0 : j.state === 'due' ? 1 : j.startEpoch > d.epoch ? 2 : 3);
+				const ordered = [...d.jobs].sort((a, b) => {
+					const ra = rank(a);
+					const rb = rank(b);
+					if (ra !== rb) return ra - rb;
+					if (ra === 3) return b.endEpoch - a.endEpoch;
+					return a.startEpoch - b.startEpoch || a.line - b.line;
+				});
+				for (const j of ordered) {
 					const card = el('div', 'job' + (j.running ? ' running' : j.state === 'due' ? ' due' : ''));
 					const top = el('div', 'top');
 					top.append(el('span', 'id', j.id));

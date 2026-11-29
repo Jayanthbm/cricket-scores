@@ -33,7 +33,7 @@ while read -r ID START END BASE FAST BFOR NOTE DATE; do
 	LG=$(tail -1 "$DIR/log/$ID.log" 2>/dev/null)
 	[ "$FIRST" = 1 ] || printf ','
 	FIRST=0
-	printf '{"line":%s,"id":"%s","start":"%s","end":"%s","base":%s,"fast":%s,"burst":%s,"note":"%s","date":"%s","state":"%s","running":%s,"pid":%s,"trace":"%s","log":"%s"}' \
-		"$N" "$(esc "$ID")" "$(esc "$START")" "$(esc "$END")" "${BASE:-0}" "${FAST:-0}" "${BFOR:-0}" "$(esc "$NOTE")" "$(esc "$DATE")" "$(esc "$ST")" "$RUN" "${PID:-0}" "$(esc "$TR")" "$(esc "$LG")"
+	printf '{"line":%s,"startEpoch":%s,"endEpoch":%s,"id":"%s","start":"%s","end":"%s","base":%s,"fast":%s,"burst":%s,"note":"%s","date":"%s","state":"%s","running":%s,"pid":%s,"trace":"%s","log":"%s"}' \
+		"$N" "$S" "$E" "$(esc "$ID")" "$(esc "$START")" "$(esc "$END")" "${BASE:-0}" "${FAST:-0}" "${BFOR:-0}" "$(esc "$NOTE")" "$(esc "$DATE")" "$(esc "$ST")" "$RUN" "${PID:-0}" "$(esc "$TR")" "$(esc "$LG")"
 done < "$DIR/watchlist"
 printf ']}\n'

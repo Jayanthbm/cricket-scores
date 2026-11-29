@@ -48,7 +48,9 @@ The watchdog starts httpd whenever `run/httpd.pid` is dead, so the page
 comes back after a reboot without touching the boot hook. Start it by hand
 with `sh ui/start.sh`.
 
-The page polls every 3 s; there is no refresh button. Scheduling uses the
+Windows are ordered by the clock, not by insertion: live first, then due, then
+upcoming by soonest start, then finished with the most recent first. The page
+polls every 3 s; there is no refresh button. Scheduling uses the
 native date picker (today or later) and time pickers, and base/fast/burst
 have presets but still accept any number. `edit` loads a row into the form
 and rewrites that line in place, so duplicate match ids are safe. Editing a
