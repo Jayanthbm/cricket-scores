@@ -30,10 +30,12 @@ takes the PM wakelock, turns off the phantom-process killer, starts the watchdog
 
 ## Phone UI
 
-`ui/` is served by the static busybox on `127.0.0.1:8080` only; open
-`http://127.0.0.1:8080` in the phone's browser. Nothing is exposed to the
-LAN, so the page works with WiFi off and cannot be reached from another
-device.
+`ui/` is served by the static busybox on `0.0.0.0:8080`. Open
+`http://127.0.0.1:8080` on the phone, or `http://192.168.31.64:8080` from
+another device on the home WiFi. There is no authentication: anyone on the
+LAN can read traces and change the watchlist, which is only acceptable
+because the network is trusted. `adb forward tcp:18080 tcp:8080` still works
+if you want the laptop without relying on the phone's IP.
 
 It lists every watchlist line with its computed state (running, due, starts
 in Nm, window passed, dated), the pid, the last trace/log line, watchdog
