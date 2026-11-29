@@ -273,6 +273,11 @@ export function buildLive({ livescoreJson, scorecardJson, teams = [], format }) 
 		balls: hundred ? toNumber(miniscore.overs) : null,
 		runRate: miniscore.currentRunRate,
 		revisedOvers,
+		// A side batting again after being asked to follow on: the flag lives on
+		// the scorecard innings (171341 sent isFollowOn true on innings 3 while
+		// the miniscore carried no flag of its own).
+		declared: currentInnings?.scoreDetails?.isDeclared ?? inningsScoreEntry?.isDeclared,
+		followOn: currentInnings?.scoreDetails?.isFollowOn ?? inningsScoreEntry?.isFollowOn,
 		format: resolvedFormat,
 	});
 

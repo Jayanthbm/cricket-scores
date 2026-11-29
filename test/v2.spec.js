@@ -1226,4 +1226,29 @@ describe('tie decided by a super over', () => {
 		});
 		expect(match.teams.map((team) => team.score)).toEqual(['186/4', '186/8']);
 	});
+
+	it('keeps the follow-on flag on the live score', () => {
+		const live = buildLive({
+			livescoreJson: {
+				miniscore: {
+					inningsId: 3,
+					overs: 39,
+					batTeam: { teamId: 186, teamName: 'Auckland', teamScore: 122, teamWkts: 6 },
+					currentRunRate: 3.13,
+					matchScoreDetails: {
+						state: 'In Progress',
+						matchFormat: 'TEST',
+						inningsScoreList: [{ inningsId: 3, isFollowOn: true }],
+					},
+				},
+			},
+			scorecardJson: {
+				scoreCard: [{ inningsId: 3, scoreDetails: { runs: 122, wickets: 6, overs: 39, isFollowOn: true } }],
+			},
+			format: 'TEST',
+		});
+
+		expect(live.score.followOn).toBe(true);
+		expect(live.score.declared).toBe(false);
+	});
 });
