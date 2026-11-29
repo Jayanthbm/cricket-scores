@@ -2,7 +2,7 @@
 # Capture phone helper. The phone does the polling; this only arms, checks, pulls.
 set -euo pipefail
 DIR=/data/local/tmp/cap
-LOCAL=.\.analysis/device
+LOCAL=.analysis/device
 # Two devices are often attached (the phone over WiFi plus anything on USB);
 # pin to the capture phone unless CAP_DEVICE overrides it.
 CAP_DEVICE=${CAP_DEVICE:-192.168.31.64:5555}

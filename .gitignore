@@ -169,3 +169,6 @@ dist
 # Local analysis scratch + upstream capture runs
 .analysis/
 captures/
+
+# Old buggy pull path (dot escaped); kept out of git.
+..analysis/
