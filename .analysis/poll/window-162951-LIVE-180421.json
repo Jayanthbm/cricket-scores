@@ -1,0 +1,301 @@
+{
+ "success": true,
+ "v": 2,
+ "meta": {
+  "generatedAt": "2026-11-27T12:34:21.312Z",
+  "source": "cricbuzz",
+  "matchId": 162951,
+  "lastUpdated": "2026-11-27T12:34:14.000Z"
+ },
+ "data": {
+  "match": {
+   "id": 162951,
+   "format": "T20",
+   "formatLabel": "T20",
+   "matchDesc": "36th Match",
+   "matchType": "league",
+   "state": "LIVE",
+   "stateLabel": "Live",
+   "rawState": "In Progress",
+   "status": "Hobart Hurricanes Women need 111 runs in 56 balls",
+   "shortStatus": "Need 112 off 58b",
+   "isLive": true,
+   "isUpcoming": false,
+   "isComplete": false,
+   "isDelayed": false,
+   "isSuperOver": false,
+   "series": {
+    "id": 12677,
+    "name": "Womens Big Bash League 2026",
+    "desc": "Womens Big Bash League 2026"
+   },
+   "venue": {
+    "id": 38,
+    "name": "W.A.C.A. Ground",
+    "city": "Perth",
+    "country": "Australia",
+    "timezone": "+08:00",
+    "latitude": "-31.959806",
+    "longitude": "115.879585",
+    "short": "W.A.C.A. Ground, Perth"
+   },
+   "startTime": "2026-11-27T10:10:00.000Z",
+   "startTimeText": "27 Nov 2026, 03:40 PM IST",
+   "endTime": "2026-11-27T13:10:00.000Z",
+   "dayNight": false,
+   "dayNumber": null,
+   "year": 2026,
+   "hasScorecard": true,
+   "teams": [
+    {
+     "id": 360,
+     "name": "Perth Scorchers Women",
+     "shortName": "PRSW",
+     "icon": "http://127.0.0.1:8802/team-icon/824984/PRSW",
+     "isBatting": false,
+     "score": "167/6",
+     "overs": "20",
+     "innings": [
+      {
+       "runs": 167,
+       "wickets": 6,
+       "overs": "20",
+       "balls": 120,
+       "runRate": 8.35,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "167/6 (20)",
+       "displayShort": "167/6"
+      }
+     ]
+    },
+    {
+     "id": 357,
+     "name": "Hobart Hurricanes Women",
+     "shortName": "HBHW",
+     "icon": "http://127.0.0.1:8802/team-icon/824982/HBHW",
+     "isBatting": true,
+     "score": "57/3",
+     "overs": "10.3",
+     "innings": [
+      {
+       "runs": 57,
+       "wickets": 3,
+       "overs": "10.3",
+       "balls": 63,
+       "runRate": 5.43,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "57/3 (10.3)",
+       "displayShort": "57/3"
+      }
+     ]
+    }
+   ],
+   "toss": {
+    "winnerTeamId": 357,
+    "winnerTeamName": "Hobart Hurricanes Women",
+    "winnerTeamShortName": "HBHW",
+    "decision": "BOWL",
+    "decisionText": "Bowling"
+   },
+   "result": null,
+   "playerOfMatch": [],
+   "playerOfSeries": [],
+   "inningsSummary": [
+    {
+     "inningsId": 1,
+     "team": {
+      "id": 360,
+      "name": "Perth Scorchers Women",
+      "shortName": "PRSW"
+     },
+     "score": {
+      "runs": 167,
+      "wickets": 6,
+      "overs": "20",
+      "balls": 120,
+      "runRate": 8.35,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "167/6 (20)",
+      "displayShort": "167/6"
+     }
+    },
+    {
+     "inningsId": 2,
+     "team": {
+      "id": 357,
+      "name": "Hobart Hurricanes Women",
+      "shortName": "HBHW"
+     },
+     "score": {
+      "runs": 57,
+      "wickets": 3,
+      "overs": "10.3",
+      "balls": 63,
+      "runRate": 5.43,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "57/3 (10.3)",
+      "displayShort": "57/3"
+     }
+    }
+   ],
+   "live": {
+    "inningsId": 2,
+    "battingTeam": {
+     "id": 357,
+     "name": "Hobart Hurricanes Women",
+     "shortName": "HBHW"
+    },
+    "bowlingTeam": {
+     "id": 360,
+     "name": "Perth Scorchers Women",
+     "shortName": "PRSW"
+    },
+    "score": {
+     "runs": 57,
+     "wickets": 3,
+     "overs": "10.4",
+     "balls": 64,
+     "runRate": 5.34,
+     "declared": false,
+     "followOn": false,
+     "revisedOvers": null,
+     "display": "57/3 (10.4)",
+     "displayShort": "57/3"
+    },
+    "target": {
+     "runs": 168,
+     "runsNeeded": 111,
+     "ballsRemaining": 56,
+     "requiredRunRate": 11.89,
+     "requiredRunsPerBall": null
+    },
+    "partnership": {
+     "runs": 14,
+     "balls": 18,
+     "display": "14 (18)"
+    },
+    "lastWicket": {
+     "text": "Rachel Trenaman  c Sophie Devine b Amy Edgar 15(19)  - 43/3 in 7.4 ov.",
+     "batter": "Rachel Trenaman",
+     "dismissal": "c Sophie Devine b Amy Edgar",
+     "runs": 15,
+     "balls": 19,
+     "score": "43/3",
+     "overs": "7.4",
+     "wicketNumber": 3,
+     "isLatest": true,
+     "source": "LIVESCORE"
+    },
+    "batsmen": {
+     "striker": {
+      "id": 11405,
+      "name": "Nicola Carey",
+      "runs": 20,
+      "balls": 19,
+      "fours": 2,
+      "sixes": 0,
+      "strikeRate": 105.26,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 9996,
+      "name": "Maddy Green",
+      "runs": 8,
+      "balls": 14,
+      "fours": 1,
+      "sixes": 0,
+      "strikeRate": 57.14,
+      "isStriker": false
+     }
+    },
+    "bowlers": {
+     "striker": {
+      "id": 13465,
+      "name": "Taneale Peschel",
+      "overs": "1.4",
+      "maidens": 0,
+      "runs": 9,
+      "wickets": 0,
+      "economy": 5.4,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 1431681,
+      "name": "Ruby Strange",
+      "overs": "2",
+      "maidens": 0,
+      "runs": 12,
+      "wickets": 0,
+      "economy": 6,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": false
+     }
+    },
+    "recentBalls": [
+     "4",
+     "1",
+     "1",
+     "0"
+    ],
+    "recentPerformance": [
+     {
+      "label": "Last 5 overs",
+      "runs": 27,
+      "wickets": 1
+     },
+     {
+      "label": "Last 3 overs",
+      "runs": 14,
+      "wickets": 0
+     }
+    ],
+    "events": [],
+    "drs": null,
+    "test": null,
+    "updatedAt": "2026-11-27T12:34:14.000Z"
+   },
+   "winProbability": {
+    "team1": {
+     "id": 360,
+     "name": "Perth Scorchers Women",
+     "shortName": "PRSW",
+     "percent": 94,
+     "colors": [
+      "#F97734",
+      "#F97734"
+     ]
+    },
+    "team2": {
+     "id": 357,
+     "name": "Hobart Hurricanes Women",
+     "shortName": "HBHW",
+     "percent": 6,
+     "colors": [
+      "#723EEA",
+      "#723EEA"
+     ]
+    },
+    "drawTiePercent": 0,
+    "updatedOver": 10.4,
+    "odds": {
+     "team1": 1,
+     "team2": 15.8,
+     "draw": null
+    }
+   }
+  }
+ }
+}

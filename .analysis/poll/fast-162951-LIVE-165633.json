@@ -1,0 +1,254 @@
+{
+ "success": true,
+ "v": 2,
+ "meta": {
+  "generatedAt": "2026-11-27T11:26:33.862Z",
+  "source": "cricbuzz",
+  "matchId": 162951,
+  "lastUpdated": "2026-11-27T11:26:26.000Z"
+ },
+ "data": {
+  "match": {
+   "id": 162951,
+   "format": "T20",
+   "formatLabel": "T20",
+   "matchDesc": "36th Match",
+   "matchType": "league",
+   "state": "LIVE",
+   "stateLabel": "Live",
+   "rawState": "In Progress",
+   "status": "Perth Scorchers Women 137/6 (17.3)",
+   "shortStatus": "PRSW 137/6 (17.3)",
+   "isLive": true,
+   "isUpcoming": false,
+   "isComplete": false,
+   "isDelayed": false,
+   "isSuperOver": false,
+   "series": {
+    "id": 12677,
+    "name": "Womens Big Bash League 2026",
+    "desc": "Womens Big Bash League 2026"
+   },
+   "venue": {
+    "id": 38,
+    "name": "W.A.C.A. Ground",
+    "city": "Perth",
+    "country": "Australia",
+    "timezone": "+08:00",
+    "latitude": "-31.959806",
+    "longitude": "115.879585",
+    "short": "W.A.C.A. Ground, Perth"
+   },
+   "startTime": "2026-11-27T10:10:00.000Z",
+   "startTimeText": "27 Nov 2026, 03:40 PM IST",
+   "endTime": "2026-11-27T13:10:00.000Z",
+   "dayNight": false,
+   "dayNumber": null,
+   "year": 2026,
+   "hasScorecard": true,
+   "teams": [
+    {
+     "id": 360,
+     "name": "Perth Scorchers Women",
+     "shortName": "PRSW",
+     "icon": "http://127.0.0.1:8802/team-icon/824984/PRSW",
+     "isBatting": true,
+     "score": "137/5",
+     "overs": "17.2",
+     "innings": [
+      {
+       "runs": 137,
+       "wickets": 5,
+       "overs": "17.2",
+       "balls": 104,
+       "runRate": 7.9,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "137/5 (17.2)",
+       "displayShort": "137/5"
+      }
+     ]
+    },
+    {
+     "id": 357,
+     "name": "Hobart Hurricanes Women",
+     "shortName": "HBHW",
+     "icon": "http://127.0.0.1:8802/team-icon/824982/HBHW",
+     "isBatting": false,
+     "score": null,
+     "overs": null,
+     "innings": []
+    }
+   ],
+   "toss": {
+    "winnerTeamId": 357,
+    "winnerTeamName": "Hobart Hurricanes Women",
+    "winnerTeamShortName": "HBHW",
+    "decision": "BOWL",
+    "decisionText": "Bowling"
+   },
+   "result": null,
+   "playerOfMatch": [],
+   "playerOfSeries": [],
+   "inningsSummary": [
+    {
+     "inningsId": 1,
+     "team": {
+      "id": 360,
+      "name": "Perth Scorchers Women",
+      "shortName": "PRSW"
+     },
+     "score": {
+      "runs": 137,
+      "wickets": 5,
+      "overs": "17.2",
+      "balls": 104,
+      "runRate": 7.9,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "137/5 (17.2)",
+      "displayShort": "137/5"
+     }
+    }
+   ],
+   "live": {
+    "inningsId": 1,
+    "battingTeam": {
+     "id": 360,
+     "name": "Perth Scorchers Women",
+     "shortName": "PRSW"
+    },
+    "bowlingTeam": {
+     "id": 357,
+     "name": "Hobart Hurricanes Women",
+     "shortName": "HBHW"
+    },
+    "score": {
+     "runs": 137,
+     "wickets": 6,
+     "overs": "17.3",
+     "balls": 105,
+     "runRate": 7.83,
+     "declared": false,
+     "followOn": false,
+     "revisedOvers": null,
+     "display": "137/6 (17.3)",
+     "displayShort": "137/6"
+    },
+    "target": null,
+    "partnership": {
+     "runs": 32,
+     "balls": 22,
+     "display": "32 (22)"
+    },
+    "lastWicket": {
+     "text": "Freya Kemp  c Lauren Smith b H Silver-Holmes 58(38)  - 137/6 in 17.3 ov.",
+     "batter": "Freya Kemp",
+     "dismissal": "c Lauren Smith b H Silver-Holmes",
+     "runs": 58,
+     "balls": 38,
+     "score": "137/6",
+     "overs": "17.3",
+     "wicketNumber": 6,
+     "isLatest": true,
+     "source": "LIVESCORE"
+    },
+    "batsmen": {
+     "striker": {
+      "id": 38708,
+      "name": "Chloe Ainsworth",
+      "runs": 7,
+      "balls": 10,
+      "fours": 0,
+      "sixes": 0,
+      "strikeRate": 70,
+      "isStriker": true
+     },
+     "nonStriker": null
+    },
+    "bowlers": {
+     "striker": {
+      "id": 14422,
+      "name": "Hayley Silver-Holmes",
+      "overs": "2.3",
+      "maidens": 0,
+      "runs": 15,
+      "wickets": 1,
+      "economy": 6,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 11405,
+      "name": "Nicola Carey",
+      "overs": "3",
+      "maidens": 0,
+      "runs": 26,
+      "wickets": 1,
+      "economy": 8.67,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": false
+     }
+    },
+    "recentBalls": [
+     "1",
+     "0",
+     "W"
+    ],
+    "recentPerformance": [
+     {
+      "label": "Last 5 overs",
+      "runs": 43,
+      "wickets": 2
+     },
+     {
+      "label": "Last 3 overs",
+      "runs": 30,
+      "wickets": 1
+     }
+    ],
+    "events": [
+     "wicket"
+    ],
+    "drs": null,
+    "test": null,
+    "updatedAt": "2026-11-27T11:26:26.000Z"
+   },
+   "winProbability": {
+    "team1": {
+     "id": 360,
+     "name": "Perth Scorchers Women",
+     "shortName": "PRSW",
+     "percent": 48,
+     "colors": [
+      "#F97734",
+      "#F97734"
+     ]
+    },
+    "team2": {
+     "id": 357,
+     "name": "Hobart Hurricanes Women",
+     "shortName": "HBHW",
+     "percent": 52,
+     "colors": [
+      "#723EEA",
+      "#723EEA"
+     ]
+    },
+    "drawTiePercent": 0,
+    "updatedOver": 17.3,
+    "odds": {
+     "team1": 2,
+     "team2": 1.8,
+     "draw": null
+    }
+   }
+  }
+ }
+}

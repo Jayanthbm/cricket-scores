@@ -1,0 +1,384 @@
+{
+ "label": "1308",
+ "stamp": "20261127T073800Z",
+ "matches": {
+  "151352": {
+   "livescore": {
+    "matchCommentary": {},
+    "miniscore": {
+     "inningsId": 0,
+     "batTeam": {},
+     "status": "Match starts at Nov 27, 08:15 GMT",
+     "batsmanStriker": {},
+     "batsmanNonStriker": {},
+     "bowlerStriker": {},
+     "bowlerNonStriker": {},
+     "overs": 0,
+     "target": null,
+     "partnerShip": {
+      "balls": 0,
+      "runs": 0
+     },
+     "currentRunRate": 0,
+     "requiredRunRate": 0,
+     "runsPerBall": 0,
+     "requiredRunsPerBall": 0,
+     "matchScoreDetails": {
+      "matchId": 151352,
+      "inningsScoreList": [],
+      "isMatchNotCovered": false,
+      "matchFormat": "T20",
+      "customStatus": "Match starts at Nov 27, 08:15 GMT",
+      "state": "Preview"
+     },
+     "lastWicket": "",
+     "remRunsToWin": 0,
+     "responseLastUpdated": 1795765076,
+     "latestPerformance": [],
+     "recentOvsStats": "",
+     "event": "",
+     "batTeamScoreObj": {
+      "teamName": "",
+      "teamInningsArray": []
+     },
+     "bowlTeamScoreObj": {
+      "teamName": "",
+      "teamInningsArray": []
+     },
+     "matchUdrs": null,
+     "timestamp": 0
+    },
+    "responseLastUpdated": 1795765076
+   },
+   "scorecard": {
+    "scoreCard": [],
+    "matchHeader": {
+     "matchId": 151352,
+     "matchDescription": "3rd T20I",
+     "matchFormat": "T20",
+     "matchType": "International",
+     "complete": false,
+     "domestic": false,
+     "matchStartTimestamp": 1795767300000,
+     "matchCompleteTimestamp": 1795778100000,
+     "dayNight": false,
+     "year": 2026,
+     "state": "Preview",
+     "status": "Match starts at Nov 27, 08:15 GMT",
+     "tossResults": {
+      "tossWinnerId": 0,
+      "tossWinnerName": "",
+      "decision": ""
+     },
+     "result": {},
+     "revisedTarget": {},
+     "playersOfTheMatch": [],
+     "playersOfTheSeries": [],
+     "isMatchNotCovered": false,
+     "team1": {
+      "id": 4,
+      "name": "Australia",
+      "playerDetails": [],
+      "shortName": "AUS"
+     },
+     "team2": {
+      "id": 9,
+      "name": "England",
+      "playerDetails": [],
+      "shortName": "ENG"
+     },
+     "seriesDesc": "England tour of Australia, 2026",
+     "venue": {
+      "id": 35,
+      "name": "The Gabba",
+      "city": "Brisbane",
+      "country": "Australia",
+      "timezone": "+10:00",
+      "latitude": "-27.485829",
+      "longitude": "153.038055"
+     },
+     "seriesId": 11876,
+     "seriesName": "England tour of Australia, 2026",
+     "alertType": "auto",
+     "livestreamEnabled": false
+    },
+    "status": "",
+    "videos": [],
+    "responseLastUpdated": 1795765064,
+    "matchComplete": false,
+    "isMatchComplete": false
+   },
+   "v2": {
+    "success": true,
+    "v": 2,
+    "meta": {
+     "generatedAt": "2026-11-27T07:38:01.839Z",
+     "source": "cricbuzz",
+     "matchId": 151352,
+     "lastUpdated": "2026-11-27T07:37:56.000Z"
+    },
+    "data": {
+     "match": {
+      "id": 151352,
+      "format": "T20",
+      "formatLabel": "T20",
+      "matchDesc": "3rd T20I",
+      "matchType": "International",
+      "state": "SCHEDULED",
+      "stateLabel": "Upcoming",
+      "rawState": "Preview",
+      "status": "Match starts at Nov 27, 08:15 GMT",
+      "shortStatus": "Nov 27, 08:15 GMT",
+      "isLive": false,
+      "isUpcoming": true,
+      "isComplete": false,
+      "isDelayed": false,
+      "isSuperOver": false,
+      "series": {
+       "id": 11876,
+       "name": "England tour of Australia, 2026",
+       "desc": "England tour of Australia, 2026"
+      },
+      "venue": {
+       "id": 35,
+       "name": "The Gabba",
+       "city": "Brisbane",
+       "country": "Australia",
+       "timezone": "+10:00",
+       "latitude": "-27.485829",
+       "longitude": "153.038055",
+       "short": "The Gabba, Brisbane"
+      },
+      "startTime": "2026-11-27T08:15:00.000Z",
+      "startTimeText": "27 Nov 2026, 01:45 PM IST",
+      "endTime": "2026-11-27T11:15:00.000Z",
+      "dayNight": false,
+      "dayNumber": null,
+      "year": 2026,
+      "hasScorecard": true,
+      "teams": [
+       {
+        "id": 4,
+        "name": "Australia",
+        "shortName": "AUS",
+        "icon": "http://127.0.0.1:8802/team-icon/776202/AUS",
+        "isBatting": false,
+        "score": null,
+        "overs": null,
+        "innings": []
+       },
+       {
+        "id": 9,
+        "name": "England",
+        "shortName": "ENG",
+        "icon": "http://127.0.0.1:8802/team-icon/776237/ENG",
+        "isBatting": false,
+        "score": null,
+        "overs": null,
+        "innings": []
+       }
+      ],
+      "toss": null,
+      "result": null,
+      "playerOfMatch": [],
+      "playerOfSeries": [],
+      "inningsSummary": [],
+      "live": null
+     }
+    }
+   }
+  },
+  "175843": {
+   "livescore": {
+    "matchCommentary": {},
+    "miniscore": {
+     "inningsId": 0,
+     "batTeam": {},
+     "status": "Zimbabwe A opt to bowl",
+     "batsmanStriker": {},
+     "batsmanNonStriker": {},
+     "bowlerStriker": {},
+     "bowlerNonStriker": {},
+     "overs": 0,
+     "target": null,
+     "partnerShip": {
+      "balls": 0,
+      "runs": 0
+     },
+     "currentRunRate": 0,
+     "requiredRunRate": 0,
+     "runsPerBall": 0,
+     "requiredRunsPerBall": 0,
+     "matchScoreDetails": {
+      "matchId": 175843,
+      "inningsScoreList": [],
+      "isMatchNotCovered": false,
+      "matchFormat": "ODI",
+      "customStatus": "Zimbabwe A opt to bowl",
+      "state": "Toss"
+     },
+     "lastWicket": "",
+     "remRunsToWin": 0,
+     "responseLastUpdated": 1795765073,
+     "latestPerformance": [],
+     "recentOvsStats": "",
+     "event": "",
+     "batTeamScoreObj": {
+      "teamName": "",
+      "teamInningsArray": []
+     },
+     "bowlTeamScoreObj": {
+      "teamName": "",
+      "teamInningsArray": []
+     },
+     "matchUdrs": null,
+     "timestamp": 0
+    },
+    "responseLastUpdated": 1795765073
+   },
+   "scorecard": {
+    "scoreCard": [],
+    "matchHeader": {
+     "matchId": 175843,
+     "matchDescription": "5th unofficial ODI",
+     "matchFormat": "ODI",
+     "matchType": "domestic",
+     "complete": false,
+     "domestic": false,
+     "matchStartTimestamp": 1795764600000,
+     "matchCompleteTimestamp": 1795789800000,
+     "dayNight": false,
+     "year": 2026,
+     "state": "Toss",
+     "status": "Zimbabwe A opt to bowl",
+     "tossResults": {
+      "tossWinnerId": 342,
+      "tossWinnerName": "Zimbabwe A",
+      "decision": "Bowling"
+     },
+     "result": {},
+     "revisedTarget": {},
+     "playersOfTheMatch": [],
+     "playersOfTheSeries": [],
+     "isMatchNotCovered": false,
+     "team1": {
+      "id": 342,
+      "name": "Zimbabwe A",
+      "playerDetails": [],
+      "shortName": "ZIMA"
+     },
+     "team2": {
+      "id": 435,
+      "name": "Ireland A",
+      "playerDetails": [],
+      "shortName": "IREA"
+     },
+     "seriesDesc": "Ireland A tour of Zimbabwe, 2026",
+     "venue": {
+      "id": 69,
+      "name": "Harare Sports Club",
+      "city": "Harare",
+      "country": "Zimbabwe",
+      "timezone": "+02:00",
+      "latitude": "-17.814114",
+      "longitude": "31.050962"
+     },
+     "seriesId": 13337,
+     "seriesName": "Ireland A tour of Zimbabwe, 2026",
+     "alertType": "auto",
+     "livestreamEnabled": false
+    },
+    "status": "",
+    "videos": [],
+    "responseLastUpdated": 1795765067,
+    "matchComplete": false,
+    "isMatchComplete": false
+   },
+   "v2": {
+    "success": true,
+    "v": 2,
+    "meta": {
+     "generatedAt": "2026-11-27T07:38:02.367Z",
+     "source": "cricbuzz",
+     "matchId": 175843,
+     "lastUpdated": "2026-11-27T07:37:53.000Z"
+    },
+    "data": {
+     "match": {
+      "id": 175843,
+      "format": "ODI",
+      "formatLabel": "ODI",
+      "matchDesc": "5th unofficial ODI",
+      "matchType": "domestic",
+      "state": "TOSS",
+      "stateLabel": "Toss",
+      "rawState": "Toss",
+      "status": "Zimbabwe A opt to bowl",
+      "shortStatus": null,
+      "isLive": false,
+      "isUpcoming": true,
+      "isComplete": false,
+      "isDelayed": false,
+      "isSuperOver": false,
+      "series": {
+       "id": 13337,
+       "name": "Ireland A tour of Zimbabwe, 2026",
+       "desc": "Ireland A tour of Zimbabwe, 2026"
+      },
+      "venue": {
+       "id": 69,
+       "name": "Harare Sports Club",
+       "city": "Harare",
+       "country": "Zimbabwe",
+       "timezone": "+02:00",
+       "latitude": "-17.814114",
+       "longitude": "31.050962",
+       "short": "Harare Sports Club, Harare"
+      },
+      "startTime": "2026-11-27T07:30:00.000Z",
+      "startTimeText": "27 Nov 2026, 01:00 PM IST",
+      "endTime": "2026-11-27T14:30:00.000Z",
+      "dayNight": false,
+      "dayNumber": null,
+      "year": 2026,
+      "hasScorecard": true,
+      "teams": [
+       {
+        "id": 342,
+        "name": "Zimbabwe A",
+        "shortName": "ZIMA",
+        "icon": null,
+        "isBatting": false,
+        "score": null,
+        "overs": null,
+        "innings": []
+       },
+       {
+        "id": 435,
+        "name": "Ireland A",
+        "shortName": "IREA",
+        "icon": null,
+        "isBatting": false,
+        "score": null,
+        "overs": null,
+        "innings": []
+       }
+      ],
+      "toss": {
+       "winnerTeamId": 342,
+       "winnerTeamName": "Zimbabwe A",
+       "winnerTeamShortName": "ZIMA",
+       "decision": "BOWL",
+       "decisionText": "Bowling"
+      },
+      "result": null,
+      "playerOfMatch": [],
+      "playerOfSeries": [],
+      "inningsSummary": [],
+      "live": null
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "success": true,
+ "v": 2,
+ "meta": {
+  "generatedAt": "2026-11-27T11:43:03.424Z",
+  "source": "cricbuzz",
+  "matchId": 175843,
+  "lastUpdated": "2026-11-27T11:42:55.000Z"
+ },
+ "data": {
+  "match": {
+   "id": 175843,
+   "format": "ODI",
+   "formatLabel": "ODI",
+   "matchDesc": "5th unofficial ODI",
+   "matchType": "domestic",
+   "state": "LIVE",
+   "stateLabel": "Live",
+   "rawState": "In Progress",
+   "status": "Zimbabwe A need 279 runs",
+   "shortStatus": null,
+   "isLive": true,
+   "isUpcoming": false,
+   "isComplete": false,
+   "isDelayed": false,
+   "isSuperOver": false,
+   "series": {
+    "id": 13337,
+    "name": "Ireland A tour of Zimbabwe, 2026",
+    "desc": "Ireland A tour of Zimbabwe, 2026"
+   },
+   "venue": {
+    "id": 69,
+    "name": "Harare Sports Club",
+    "city": "Harare",
+    "country": "Zimbabwe",
+    "timezone": "+02:00",
+    "latitude": "-17.814114",
+    "longitude": "31.050962",
+    "short": "Harare Sports Club, Harare"
+   },
+   "startTime": "2026-11-27T07:30:00.000Z",
+   "startTimeText": "27 Nov 2026, 01:00 PM IST",
+   "endTime": "2026-11-27T14:30:00.000Z",
+   "dayNight": false,
+   "dayNumber": null,
+   "year": 2026,
+   "hasScorecard": true,
+   "teams": [
+    {
+     "id": 342,
+     "name": "Zimbabwe A",
+     "shortName": "ZIMA",
+     "icon": null,
+     "isBatting": true,
+     "score": null,
+     "overs": null,
+     "innings": []
+    },
+    {
+     "id": 435,
+     "name": "Ireland A",
+     "shortName": "IREA",
+     "icon": null,
+     "isBatting": false,
+     "score": "278/9",
+     "overs": "50",
+     "innings": [
+      {
+       "runs": 278,
+       "wickets": 9,
+       "overs": "50",
+       "balls": 300,
+       "runRate": 5.56,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "278/9 (50)",
+       "displayShort": "278/9"
+      }
+     ]
+    }
+   ],
+   "toss": {
+    "winnerTeamId": 342,
+    "winnerTeamName": "Zimbabwe A",
+    "winnerTeamShortName": "ZIMA",
+    "decision": "BOWL",
+    "decisionText": "Bowling"
+   },
+   "result": null,
+   "playerOfMatch": [],
+   "playerOfSeries": [],
+   "inningsSummary": [
+    {
+     "inningsId": 1,
+     "team": {
+      "id": 435,
+      "name": "Ireland A",
+      "shortName": "IREA"
+     },
+     "score": {
+      "runs": 278,
+      "wickets": 9,
+      "overs": "50",
+      "balls": 300,
+      "runRate": 5.56,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "278/9 (50)",
+      "displayShort": "278/9"
+     }
+    }
+   ],
+   "live": {
+    "inningsId": 2,
+    "battingTeam": {
+     "id": 342,
+     "name": "Zimbabwe A",
+     "shortName": "ZIMA"
+    },
+    "bowlingTeam": {
+     "id": 435,
+     "name": "Ireland A",
+     "shortName": "IREA"
+    },
+    "score": {
+     "runs": 0,
+     "wickets": 0,
+     "overs": "0",
+     "balls": 0,
+     "runRate": 0,
+     "declared": false,
+     "followOn": false,
+     "revisedOvers": null,
+     "display": "0/0 (0)",
+     "displayShort": "0/0"
+    },
+    "target": null,
+    "partnership": {
+     "runs": 0,
+     "balls": 0,
+     "display": "0 (0)"
+    },
+    "lastWicket": {
+     "text": "Jordan Neill - 278/9 in 50 ov.",
+     "batter": "Jordan Neill",
+     "dismissal": "run out (Shelton Mazvitorera/Clive Madande)",
+     "runs": 68,
+     "balls": 62,
+     "score": "278/9",
+     "overs": "50",
+     "batterId": 54252,
+     "wicketNumber": 9,
+     "isLatest": false,
+     "source": "FALL_OF_WICKETS"
+    },
+    "batsmen": {
+     "striker": {
+      "id": 47357,
+      "name": "Matthew Campbell",
+      "runs": 0,
+      "balls": 0,
+      "fours": 0,
+      "sixes": 0,
+      "strikeRate": 0,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 1466928,
+      "name": "Brandon Senzere",
+      "runs": 0,
+      "balls": 0,
+      "fours": 0,
+      "sixes": 0,
+      "strikeRate": 0,
+      "isStriker": false
+     }
+    },
+    "bowlers": {
+     "striker": {
+      "id": 54252,
+      "name": "Jordan Neill",
+      "overs": "0",
+      "maidens": 0,
+      "runs": 0,
+      "wickets": 0,
+      "economy": 0,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": true
+     },
+     "nonStriker": null
+    },
+    "recentBalls": [],
+    "recentPerformance": [],
+    "events": [],
+    "drs": null,
+    "test": null,
+    "updatedAt": "2026-11-27T11:42:55.000Z"
+   },
+   "winProbability": null
+  }
+ }
+}

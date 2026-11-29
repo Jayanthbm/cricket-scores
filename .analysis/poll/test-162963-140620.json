@@ -1,0 +1,114 @@
+{
+ "success": true,
+ "v": 2,
+ "meta": {
+  "generatedAt": "2026-11-28T08:36:21.538Z",
+  "source": "cricbuzz",
+  "matchId": 162963,
+  "lastUpdated": "2026-11-28T08:36:15.000Z"
+ },
+ "data": {
+  "match": {
+   "id": 162963,
+   "format": "T20",
+   "formatLabel": "T20",
+   "matchDesc": "38th Match",
+   "matchType": "league",
+   "state": "DELAYED",
+   "stateLabel": "Delayed",
+   "rawState": "Delay",
+   "status": "Sydney Thunder Women opt to field",
+   "shortStatus": null,
+   "isLive": true,
+   "isUpcoming": false,
+   "isComplete": false,
+   "isDelayed": true,
+   "isSuperOver": false,
+   "series": {
+    "id": 12677,
+    "name": "Womens Big Bash League 2026",
+    "desc": "Womens Big Bash League 2026"
+   },
+   "venue": {
+    "id": 378,
+    "name": "Drummoyne Oval",
+    "city": "Sydney",
+    "country": "Australia",
+    "timezone": "+11:00",
+    "latitude": "-33.86882",
+    "longitude": "151.209296",
+    "short": "Drummoyne Oval, Sydney"
+   },
+   "startTime": "2026-11-28T08:10:00.000Z",
+   "startTimeText": "28 Nov 2026, 01:40 PM IST",
+   "endTime": "2026-11-28T11:10:00.000Z",
+   "dayNight": false,
+   "dayNumber": null,
+   "year": 2026,
+   "hasScorecard": true,
+   "teams": [
+    {
+     "id": 362,
+     "name": "Sydney Thunder Women",
+     "shortName": "SYTW",
+     "icon": null,
+     "isBatting": false,
+     "score": null,
+     "overs": null,
+     "innings": []
+    },
+    {
+     "id": 361,
+     "name": "Sydney Sixers Women",
+     "shortName": "SYSW",
+     "icon": null,
+     "isBatting": false,
+     "score": null,
+     "overs": null,
+     "innings": []
+    }
+   ],
+   "toss": {
+    "winnerTeamId": 362,
+    "winnerTeamName": "Sydney Thunder Women",
+    "winnerTeamShortName": "SYTW",
+    "decision": "BOWL",
+    "decisionText": "Bowling"
+   },
+   "result": null,
+   "playerOfMatch": [],
+   "playerOfSeries": [],
+   "inningsSummary": [],
+   "live": null,
+   "winProbability": {
+    "team1": {
+     "id": 362,
+     "name": "Sydney Thunder Women",
+     "shortName": "SYTW",
+     "percent": 46,
+     "colors": [
+      "#06A876",
+      "#06A876"
+     ]
+    },
+    "team2": {
+     "id": 361,
+     "name": "Sydney Sixers Women",
+     "shortName": "SYSW",
+     "percent": 54,
+     "colors": [
+      "#F359A5",
+      "#F359A5"
+     ]
+    },
+    "drawTiePercent": 0,
+    "updatedOver": 0,
+    "odds": {
+     "team1": 2.1,
+     "team2": 1.8,
+     "draw": null
+    }
+   }
+  }
+ }
+}

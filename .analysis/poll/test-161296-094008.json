@@ -1,0 +1,318 @@
+{
+ "success": true,
+ "v": 2,
+ "meta": {
+  "generatedAt": "2026-11-28T04:10:08.785Z",
+  "source": "cricbuzz",
+  "matchId": 161296,
+  "lastUpdated": "2026-11-28T04:10:05.000Z"
+ },
+ "data": {
+  "match": {
+   "id": 161296,
+   "format": "TEST",
+   "formatLabel": "TEST",
+   "matchDesc": "2nd Test",
+   "matchType": "International",
+   "state": "LIVE",
+   "stateLabel": "Live",
+   "rawState": "In Progress",
+   "status": "Day 2: 3rd Session - India trail by 255 runs",
+   "shortStatus": "Trail by 258",
+   "isLive": true,
+   "isUpcoming": false,
+   "isComplete": false,
+   "isDelayed": false,
+   "isSuperOver": false,
+   "series": {
+    "id": 12543,
+    "name": "India tour of New Zealand 2026",
+    "desc": "India tour of New Zealand 2026"
+   },
+   "venue": {
+    "id": 371,
+    "name": "Hagley Oval",
+    "city": "Christchurch",
+    "country": "New Zealand",
+    "timezone": "+13:00",
+    "latitude": "-43.535831",
+    "longitude": "172.624863",
+    "short": "Hagley Oval, Christchurch"
+   },
+   "startTime": "2026-11-26T22:00:00.000Z",
+   "startTimeText": "27 Nov 2026, 03:30 AM IST",
+   "endTime": "2026-12-01T05:00:00.000Z",
+   "dayNight": false,
+   "dayNumber": 2,
+   "year": 2026,
+   "hasScorecard": true,
+   "teams": [
+    {
+     "id": 13,
+     "name": "New Zealand",
+     "shortName": "NZ",
+     "icon": "http://127.0.0.1:8802/team-icon/776333/NZ",
+     "isBatting": false,
+     "score": "356/10",
+     "overs": "116.3",
+     "innings": [
+      {
+       "runs": 356,
+       "wickets": 10,
+       "overs": "116.3",
+       "balls": 699,
+       "runRate": 3.06,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "356/10 (116.3)",
+       "displayShort": "356/10"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "name": "India",
+     "shortName": "IND",
+     "icon": "http://127.0.0.1:8802/team-icon/776162/IND",
+     "isBatting": true,
+     "score": "101/4",
+     "overs": "27.5",
+     "innings": [
+      {
+       "runs": 101,
+       "wickets": 4,
+       "overs": "27.5",
+       "balls": 167,
+       "runRate": 3.63,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "101/4 (27.5)",
+       "displayShort": "101/4"
+      }
+     ]
+    }
+   ],
+   "toss": {
+    "winnerTeamId": 2,
+    "winnerTeamName": "India",
+    "winnerTeamShortName": "IND",
+    "decision": "BOWL",
+    "decisionText": "Bowling"
+   },
+   "result": null,
+   "playerOfMatch": [],
+   "playerOfSeries": [],
+   "inningsSummary": [
+    {
+     "inningsId": 1,
+     "team": {
+      "id": 13,
+      "name": "New Zealand",
+      "shortName": "NZ"
+     },
+     "score": {
+      "runs": 356,
+      "wickets": 10,
+      "overs": "116.3",
+      "balls": 699,
+      "runRate": 3.06,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "356/10 (116.3)",
+      "displayShort": "356/10"
+     }
+    },
+    {
+     "inningsId": 2,
+     "team": {
+      "id": 2,
+      "name": "India",
+      "shortName": "IND"
+     },
+     "score": {
+      "runs": 101,
+      "wickets": 4,
+      "overs": "27.5",
+      "balls": 167,
+      "runRate": 3.63,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "101/4 (27.5)",
+      "displayShort": "101/4"
+     }
+    }
+   ],
+   "live": {
+    "inningsId": 2,
+    "battingTeam": {
+     "id": 2,
+     "name": "India",
+     "shortName": "IND"
+    },
+    "bowlingTeam": {
+     "id": 13,
+     "name": "New Zealand",
+     "shortName": "NZ"
+    },
+    "score": {
+     "runs": 101,
+     "wickets": 4,
+     "overs": "27.5",
+     "balls": 167,
+     "runRate": 3.63,
+     "declared": false,
+     "followOn": false,
+     "revisedOvers": null,
+     "display": "101/4 (27.5)",
+     "displayShort": "101/4"
+    },
+    "target": null,
+    "partnership": {
+     "runs": 5,
+     "balls": 5,
+     "display": "5 (5)"
+    },
+    "lastWicket": {
+     "text": "Rishabh Pant  c Kyle Jamieson b Jacob Duffy 23(39)  - 96/4 in 26.6 ov.",
+     "batter": "Rishabh Pant",
+     "dismissal": "c Kyle Jamieson b Jacob Duffy",
+     "runs": 23,
+     "balls": 39,
+     "score": "96/4",
+     "overs": "27",
+     "wicketNumber": 4,
+     "isLatest": true,
+     "source": "LIVESCORE"
+    },
+    "batsmen": {
+     "striker": {
+      "id": 8733,
+      "name": "KL Rahul",
+      "runs": 25,
+      "balls": 74,
+      "fours": 3,
+      "sixes": 0,
+      "strikeRate": 33.78,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 10945,
+      "name": "Washington Sundar",
+      "runs": 3,
+      "balls": 2,
+      "fours": 0,
+      "sixes": 0,
+      "strikeRate": 150,
+      "isStriker": false
+     }
+    },
+    "bowlers": {
+     "striker": {
+      "id": 9067,
+      "name": "Matt Henry",
+      "overs": "7.5",
+      "maidens": 1,
+      "runs": 24,
+      "wickets": 1,
+      "economy": 3.1,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 8554,
+      "name": "Jacob Duffy",
+      "overs": "2",
+      "maidens": 0,
+      "runs": 15,
+      "wickets": 1,
+      "economy": 7.5,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": false
+     }
+    },
+    "recentBalls": [
+     "Wd",
+     "0",
+     "0",
+     "1",
+     "0",
+     "3"
+    ],
+    "recentPerformance": [
+     {
+      "label": "Last 10 overs",
+      "runs": 35,
+      "wickets": 1
+     }
+    ],
+    "events": [
+     "team_hundred"
+    ],
+    "drs": {
+     "batting": {
+      "teamId": 13,
+      "teamName": "New Zealand",
+      "shortName": "NZ",
+      "remaining": 2,
+      "successful": 0,
+      "unsuccessful": 1
+     },
+     "bowling": {
+      "teamId": 2,
+      "teamName": "India",
+      "shortName": "IND",
+      "remaining": 3,
+      "successful": 0,
+      "unsuccessful": 0
+     }
+    },
+    "test": {
+     "day": 2,
+     "inningsNumber": 2,
+     "teamInningsNumber": 1,
+     "leadRuns": null,
+     "trailRuns": 255,
+     "target": null
+    },
+    "updatedAt": "2026-11-28T04:10:05.000Z"
+   },
+   "winProbability": {
+    "team1": {
+     "id": 13,
+     "name": "New Zealand",
+     "shortName": "NZ",
+     "percent": 69,
+     "colors": [
+      "#1E293B",
+      "#999999"
+     ]
+    },
+    "team2": {
+     "id": 2,
+     "name": "India",
+     "shortName": "IND",
+     "percent": 26,
+     "colors": [
+      "#0090FF",
+      "#0090FF"
+     ]
+    },
+    "drawTiePercent": 5,
+    "updatedOver": 27.4,
+    "odds": {
+     "team1": 1.4,
+     "team2": 3.7,
+     "draw": 19
+    }
+   }
+  }
+ }
+}

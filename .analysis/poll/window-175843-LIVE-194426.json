@@ -1,0 +1,270 @@
+{
+ "success": true,
+ "v": 2,
+ "meta": {
+  "generatedAt": "2026-11-27T14:14:26.776Z",
+  "source": "cricbuzz",
+  "matchId": 175843,
+  "lastUpdated": "2026-11-27T14:14:20.000Z"
+ },
+ "data": {
+  "match": {
+   "id": 175843,
+   "format": "ODI",
+   "formatLabel": "ODI",
+   "matchDesc": "5th unofficial ODI",
+   "matchType": "domestic",
+   "state": "LIVE",
+   "stateLabel": "Live",
+   "rawState": "In Progress",
+   "status": "Zimbabwe A need 106 runs",
+   "shortStatus": "ZIMA 173/4 (31.1)",
+   "isLive": true,
+   "isUpcoming": false,
+   "isComplete": false,
+   "isDelayed": false,
+   "isSuperOver": false,
+   "series": {
+    "id": 13337,
+    "name": "Ireland A tour of Zimbabwe, 2026",
+    "desc": "Ireland A tour of Zimbabwe, 2026"
+   },
+   "venue": {
+    "id": 69,
+    "name": "Harare Sports Club",
+    "city": "Harare",
+    "country": "Zimbabwe",
+    "timezone": "+02:00",
+    "latitude": "-17.814114",
+    "longitude": "31.050962",
+    "short": "Harare Sports Club, Harare"
+   },
+   "startTime": "2026-11-27T07:30:00.000Z",
+   "startTimeText": "27 Nov 2026, 01:00 PM IST",
+   "endTime": "2026-11-27T14:30:00.000Z",
+   "dayNight": false,
+   "dayNumber": null,
+   "year": 2026,
+   "hasScorecard": true,
+   "teams": [
+    {
+     "id": 342,
+     "name": "Zimbabwe A",
+     "shortName": "ZIMA",
+     "icon": null,
+     "isBatting": true,
+     "score": "171/4",
+     "overs": "30.1",
+     "innings": [
+      {
+       "runs": 171,
+       "wickets": 4,
+       "overs": "30.1",
+       "balls": 181,
+       "runRate": 5.67,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "171/4 (30.1)",
+       "displayShort": "171/4"
+      }
+     ]
+    },
+    {
+     "id": 435,
+     "name": "Ireland A",
+     "shortName": "IREA",
+     "icon": null,
+     "isBatting": false,
+     "score": "278/9",
+     "overs": "50",
+     "innings": [
+      {
+       "runs": 278,
+       "wickets": 9,
+       "overs": "50",
+       "balls": 300,
+       "runRate": 5.56,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "278/9 (50)",
+       "displayShort": "278/9"
+      }
+     ]
+    }
+   ],
+   "toss": {
+    "winnerTeamId": 342,
+    "winnerTeamName": "Zimbabwe A",
+    "winnerTeamShortName": "ZIMA",
+    "decision": "BOWL",
+    "decisionText": "Bowling"
+   },
+   "result": null,
+   "playerOfMatch": [],
+   "playerOfSeries": [],
+   "inningsSummary": [
+    {
+     "inningsId": 1,
+     "team": {
+      "id": 435,
+      "name": "Ireland A",
+      "shortName": "IREA"
+     },
+     "score": {
+      "runs": 278,
+      "wickets": 9,
+      "overs": "50",
+      "balls": 300,
+      "runRate": 5.56,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "278/9 (50)",
+      "displayShort": "278/9"
+     }
+    },
+    {
+     "inningsId": 2,
+     "team": {
+      "id": 342,
+      "name": "Zimbabwe A",
+      "shortName": "ZIMA"
+     },
+     "score": {
+      "runs": 171,
+      "wickets": 4,
+      "overs": "30.1",
+      "balls": 181,
+      "runRate": 5.67,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "171/4 (30.1)",
+      "displayShort": "171/4"
+     }
+    }
+   ],
+   "live": {
+    "inningsId": 2,
+    "battingTeam": {
+     "id": 342,
+     "name": "Zimbabwe A",
+     "shortName": "ZIMA"
+    },
+    "bowlingTeam": {
+     "id": 435,
+     "name": "Ireland A",
+     "shortName": "IREA"
+    },
+    "score": {
+     "runs": 173,
+     "wickets": 4,
+     "overs": "31.1",
+     "balls": 187,
+     "runRate": 5.55,
+     "declared": false,
+     "followOn": false,
+     "revisedOvers": null,
+     "display": "173/4 (31.1)",
+     "displayShort": "173/4"
+    },
+    "target": {
+     "runs": 279,
+     "runsNeeded": 106,
+     "ballsRemaining": 113,
+     "requiredRunRate": 5.63,
+     "requiredRunsPerBall": null
+    },
+    "partnership": {
+     "runs": 7,
+     "balls": 9,
+     "display": "7 (9)"
+    },
+    "lastWicket": {
+     "text": "Clive Madande  c (sub)Reuben Wilson b Matthew Hollard 27(26)  - 166/4 in 29.4 ov.",
+     "batter": "Clive Madande",
+     "dismissal": "c (sub)Reuben Wilson b Matthew Hollard",
+     "runs": 27,
+     "balls": 26,
+     "score": "166/4",
+     "overs": "29.4",
+     "wicketNumber": 4,
+     "isLatest": true,
+     "source": "LIVESCORE"
+    },
+    "batsmen": {
+     "striker": {
+      "id": 23666,
+      "name": "Panashe Taruvinga",
+      "runs": 74,
+      "balls": 84,
+      "fours": 9,
+      "sixes": 2,
+      "strikeRate": 88.1,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 11230,
+      "name": "Milton Shumba",
+      "runs": 7,
+      "balls": 8,
+      "fours": 1,
+      "sixes": 0,
+      "strikeRate": 87.5,
+      "isStriker": false
+     }
+    },
+    "bowlers": {
+     "striker": {
+      "id": 1463082,
+      "name": "Matthew Hollard",
+      "overs": "6.1",
+      "maidens": 0,
+      "runs": 34,
+      "wickets": 1,
+      "economy": 5.5,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 13983,
+      "name": "Gareth Delany",
+      "overs": "1",
+      "maidens": 0,
+      "runs": 6,
+      "wickets": 0,
+      "economy": 6,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": false
+     }
+    },
+    "recentBalls": [
+     "0"
+    ],
+    "recentPerformance": [
+     {
+      "label": "Last 10 overs",
+      "runs": 55,
+      "wickets": 1
+     },
+     {
+      "label": "Last 5 overs",
+      "runs": 29,
+      "wickets": 1
+     }
+    ],
+    "events": [],
+    "drs": null,
+    "test": null,
+    "updatedAt": "2026-11-27T14:14:20.000Z"
+   },
+   "winProbability": null
+  }
+ }
+}

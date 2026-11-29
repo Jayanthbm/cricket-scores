@@ -1,0 +1,244 @@
+{
+ "v2": {
+  "success": true,
+  "v": 2,
+  "meta": {
+   "generatedAt": "2026-11-27T09:48:57.610Z",
+   "source": "cricbuzz",
+   "matchId": 162951,
+   "lastUpdated": "2026-11-27T09:48:52.000Z"
+  },
+  "data": {
+   "match": {
+    "id": 162951,
+    "format": "T20",
+    "formatLabel": "T20",
+    "matchDesc": "36th Match",
+    "matchType": "league",
+    "state": "TOSS",
+    "stateLabel": "Toss",
+    "rawState": "Toss",
+    "status": "Hobart Hurricanes Women opt to bowl",
+    "shortStatus": "HBHW opt to bowl",
+    "isLive": false,
+    "isUpcoming": true,
+    "isComplete": false,
+    "isDelayed": false,
+    "isSuperOver": false,
+    "series": {
+     "id": 12677,
+     "name": "Womens Big Bash League 2026",
+     "desc": "Womens Big Bash League 2026"
+    },
+    "venue": {
+     "id": 38,
+     "name": "W.A.C.A. Ground",
+     "city": "Perth",
+     "country": "Australia",
+     "timezone": "+08:00",
+     "latitude": "-31.959806",
+     "longitude": "115.879585",
+     "short": "W.A.C.A. Ground, Perth"
+    },
+    "startTime": "2026-11-27T10:10:00.000Z",
+    "startTimeText": "27 Nov 2026, 03:40 PM IST",
+    "endTime": "2026-11-27T13:10:00.000Z",
+    "dayNight": false,
+    "dayNumber": null,
+    "year": 2026,
+    "hasScorecard": true,
+    "teams": [
+     {
+      "id": 360,
+      "name": "Perth Scorchers Women",
+      "shortName": "PRSW",
+      "icon": "http://127.0.0.1:8802/team-icon/824984/PRSW",
+      "isBatting": false,
+      "score": null,
+      "overs": null,
+      "innings": []
+     },
+     {
+      "id": 357,
+      "name": "Hobart Hurricanes Women",
+      "shortName": "HBHW",
+      "icon": "http://127.0.0.1:8802/team-icon/824982/HBHW",
+      "isBatting": false,
+      "score": null,
+      "overs": null,
+      "innings": []
+     }
+    ],
+    "toss": {
+     "winnerTeamId": 357,
+     "winnerTeamName": "Hobart Hurricanes Women",
+     "winnerTeamShortName": "HBHW",
+     "decision": "BOWL",
+     "decisionText": "Bowling"
+    },
+    "result": null,
+    "playerOfMatch": [],
+    "playerOfSeries": [],
+    "inningsSummary": [],
+    "live": null,
+    "winProbability": {
+     "team1": {
+      "id": 360,
+      "name": "Perth Scorchers Women",
+      "shortName": "PRSW",
+      "percent": 43,
+      "colors": [
+       "#F97734",
+       "#F97734"
+      ]
+     },
+     "team2": {
+      "id": 357,
+      "name": "Hobart Hurricanes Women",
+      "shortName": "HBHW",
+      "percent": 57,
+      "colors": [
+       "#723EEA",
+       "#723EEA"
+      ]
+     },
+     "drawTiePercent": 0,
+     "updatedOver": 0,
+     "odds": {
+      "team1": 2.2,
+      "team2": 1.7,
+      "draw": null
+     }
+    }
+   }
+  }
+ },
+ "livescore": {
+  "matchCommentary": {},
+  "miniscore": {
+   "inningsId": 0,
+   "batTeam": {},
+   "status": "Hobart Hurricanes Women opt to bowl",
+   "batsmanStriker": {},
+   "batsmanNonStriker": {},
+   "bowlerStriker": {},
+   "bowlerNonStriker": {},
+   "overs": 0,
+   "target": null,
+   "partnerShip": {
+    "balls": 0,
+    "runs": 0
+   },
+   "currentRunRate": 0,
+   "requiredRunRate": 0,
+   "runsPerBall": 0,
+   "requiredRunsPerBall": 0,
+   "matchScoreDetails": {
+    "matchId": 162951,
+    "inningsScoreList": [],
+    "isMatchNotCovered": false,
+    "matchFormat": "T20",
+    "customStatus": "Hobart Hurricanes Women opt to bowl",
+    "state": "Toss"
+   },
+   "lastWicket": "",
+   "remRunsToWin": 0,
+   "responseLastUpdated": 1795772934,
+   "latestPerformance": [],
+   "recentOvsStats": "",
+   "event": "",
+   "batTeamScoreObj": {
+    "teamName": "",
+    "teamInningsArray": []
+   },
+   "bowlTeamScoreObj": {
+    "teamName": "",
+    "teamInningsArray": []
+   },
+   "matchUdrs": null,
+   "timestamp": 0
+  },
+  "responseLastUpdated": 1795772934
+ },
+ "scorecard": {
+  "scoreCard": [],
+  "matchHeader": {
+   "matchId": 162951,
+   "matchDescription": "36th Match",
+   "matchFormat": "T20",
+   "matchType": "league",
+   "complete": false,
+   "domestic": false,
+   "matchStartTimestamp": 1795774200000,
+   "matchCompleteTimestamp": 1795785000000,
+   "dayNight": false,
+   "year": 2026,
+   "state": "Toss",
+   "status": "Hobart Hurricanes Women opt to bowl",
+   "tossResults": {
+    "tossWinnerId": 357,
+    "tossWinnerName": "Hobart Hurricanes Women",
+    "decision": "Bowling"
+   },
+   "result": {},
+   "revisedTarget": {},
+   "playersOfTheMatch": [],
+   "playersOfTheSeries": [],
+   "isMatchNotCovered": false,
+   "team1": {
+    "id": 360,
+    "name": "Perth Scorchers Women",
+    "playerDetails": [],
+    "shortName": "PRSW"
+   },
+   "team2": {
+    "id": 357,
+    "name": "Hobart Hurricanes Women",
+    "playerDetails": [],
+    "shortName": "HBHW"
+   },
+   "seriesDesc": "Womens Big Bash League 2026",
+   "venue": {
+    "id": 38,
+    "name": "W.A.C.A. Ground",
+    "city": "Perth",
+    "country": "Australia",
+    "timezone": "+08:00",
+    "latitude": "-31.959806",
+    "longitude": "115.879585"
+   },
+   "seriesId": 12677,
+   "seriesName": "Womens Big Bash League 2026",
+   "alertType": "auto",
+   "livestreamEnabled": false
+  },
+  "status": "",
+  "videos": [],
+  "responseLastUpdated": 1795772908,
+  "winProbability": {
+   "matchId": 162951,
+   "drawTiePercent": 0,
+   "team1": {
+    "id": 360,
+    "percent": 43,
+    "name": "Perth Scorchers Women",
+    "shortName": "PRSW",
+    "color": "#F97734|#F97734"
+   },
+   "team2": {
+    "id": 357,
+    "percent": 57,
+    "name": "Hobart Hurricanes Women",
+    "shortName": "HBHW",
+    "color": "#723EEA|#723EEA"
+   },
+   "lastUpdatedOver": 0,
+   "odds": {
+    "team1_point": 2.2,
+    "team2_point": 1.7
+   }
+  },
+  "matchComplete": false,
+  "isMatchComplete": false
+ }
+}

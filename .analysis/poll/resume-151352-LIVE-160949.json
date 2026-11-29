@@ -1,0 +1,287 @@
+{
+ "success": true,
+ "v": 2,
+ "meta": {
+  "generatedAt": "2026-11-27T10:39:49.335Z",
+  "source": "cricbuzz",
+  "matchId": 151352,
+  "lastUpdated": "2026-11-27T10:39:45.000Z"
+ },
+ "data": {
+  "match": {
+   "id": 151352,
+   "format": "T20",
+   "formatLabel": "T20",
+   "matchDesc": "3rd T20I",
+   "matchType": "International",
+   "state": "LIVE",
+   "stateLabel": "Live",
+   "rawState": "In Progress",
+   "status": "England need 62 runs in 95 balls",
+   "shortStatus": "ENG 47/1 (4.1)",
+   "isLive": true,
+   "isUpcoming": false,
+   "isComplete": false,
+   "isDelayed": false,
+   "isSuperOver": false,
+   "series": {
+    "id": 11876,
+    "name": "England tour of Australia, 2026",
+    "desc": "England tour of Australia, 2026"
+   },
+   "venue": {
+    "id": 35,
+    "name": "The Gabba",
+    "city": "Brisbane",
+    "country": "Australia",
+    "timezone": "+10:00",
+    "latitude": "-27.485829",
+    "longitude": "153.038055",
+    "short": "The Gabba, Brisbane"
+   },
+   "startTime": "2026-11-27T08:15:00.000Z",
+   "startTimeText": "27 Nov 2026, 01:45 PM IST",
+   "endTime": "2026-11-27T11:15:00.000Z",
+   "dayNight": false,
+   "dayNumber": null,
+   "year": 2026,
+   "hasScorecard": true,
+   "teams": [
+    {
+     "id": 4,
+     "name": "Australia",
+     "shortName": "AUS",
+     "icon": "http://127.0.0.1:8802/team-icon/776202/AUS",
+     "isBatting": false,
+     "score": "108/10",
+     "overs": "16.5",
+     "innings": [
+      {
+       "runs": 108,
+       "wickets": 10,
+       "overs": "16.5",
+       "balls": 101,
+       "runRate": 6.42,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "108/10 (16.5)",
+       "displayShort": "108/10"
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "name": "England",
+     "shortName": "ENG",
+     "icon": "http://127.0.0.1:8802/team-icon/776237/ENG",
+     "isBatting": true,
+     "score": "47/1",
+     "overs": "4.1",
+     "innings": [
+      {
+       "runs": 47,
+       "wickets": 1,
+       "overs": "4.1",
+       "balls": 25,
+       "runRate": 11.28,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "47/1 (4.1)",
+       "displayShort": "47/1"
+      }
+     ]
+    }
+   ],
+   "toss": {
+    "winnerTeamId": 9,
+    "winnerTeamName": "England",
+    "winnerTeamShortName": "ENG",
+    "decision": "BOWL",
+    "decisionText": "Bowling"
+   },
+   "result": null,
+   "playerOfMatch": [],
+   "playerOfSeries": [],
+   "inningsSummary": [
+    {
+     "inningsId": 1,
+     "team": {
+      "id": 4,
+      "name": "Australia",
+      "shortName": "AUS"
+     },
+     "score": {
+      "runs": 108,
+      "wickets": 10,
+      "overs": "16.5",
+      "balls": 101,
+      "runRate": 6.42,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "108/10 (16.5)",
+      "displayShort": "108/10"
+     }
+    },
+    {
+     "inningsId": 2,
+     "team": {
+      "id": 9,
+      "name": "England",
+      "shortName": "ENG"
+     },
+     "score": {
+      "runs": 47,
+      "wickets": 1,
+      "overs": "4.1",
+      "balls": 25,
+      "runRate": 11.28,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "47/1 (4.1)",
+      "displayShort": "47/1"
+     }
+    }
+   ],
+   "live": {
+    "inningsId": 2,
+    "battingTeam": {
+     "id": 9,
+     "name": "England",
+     "shortName": "ENG"
+    },
+    "bowlingTeam": {
+     "id": 4,
+     "name": "Australia",
+     "shortName": "AUS"
+    },
+    "score": {
+     "runs": 47,
+     "wickets": 1,
+     "overs": "4.1",
+     "balls": 25,
+     "runRate": 11.28,
+     "declared": false,
+     "followOn": false,
+     "revisedOvers": null,
+     "display": "47/1 (4.1)",
+     "displayShort": "47/1"
+    },
+    "target": {
+     "runs": 109,
+     "runsNeeded": 62,
+     "ballsRemaining": 95,
+     "requiredRunRate": 3.92,
+     "requiredRunsPerBall": null
+    },
+    "partnership": {
+     "runs": 23,
+     "balls": 11,
+     "display": "23 (11)"
+    },
+    "lastWicket": {
+     "text": "Philip Salt  c Mitchell Owen b Riley Meredith 5(7)  - 24/1 in 2.2 ov.",
+     "batter": "Philip Salt",
+     "dismissal": "c Mitchell Owen b Riley Meredith",
+     "runs": 5,
+     "balls": 7,
+     "score": "24/1",
+     "overs": "2.2",
+     "wicketNumber": 1,
+     "isLatest": true,
+     "source": "LIVESCORE"
+    },
+    "batsmen": {
+     "striker": {
+      "id": 10026,
+      "name": "Aneurin Donald",
+      "runs": 31,
+      "balls": 11,
+      "fours": 5,
+      "sixes": 1,
+      "strikeRate": 281.82,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 12201,
+      "name": "Harry Brook",
+      "runs": 9,
+      "balls": 7,
+      "fours": 0,
+      "sixes": 1,
+      "strikeRate": 128.57,
+      "isStriker": false
+     }
+    },
+    "bowlers": {
+     "striker": {
+      "id": 12226,
+      "name": "Riley Meredith",
+      "overs": "2.1",
+      "maidens": 0,
+      "runs": 20,
+      "wickets": 1,
+      "economy": 9.2,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 9572,
+      "name": "Billy Stanlake",
+      "overs": "2",
+      "maidens": 0,
+      "runs": 25,
+      "wickets": 0,
+      "economy": 12.5,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": false
+     }
+    },
+    "recentBalls": [
+     "1"
+    ],
+    "recentPerformance": [],
+    "events": [],
+    "drs": null,
+    "test": null,
+    "updatedAt": "2026-11-27T10:39:45.000Z"
+   },
+   "winProbability": {
+    "team1": {
+     "id": 4,
+     "name": "Australia",
+     "shortName": "AUS",
+     "percent": 3,
+     "colors": [
+      "#DF9916",
+      "#F6B53C"
+     ]
+    },
+    "team2": {
+     "id": 9,
+     "name": "England",
+     "shortName": "ENG",
+     "percent": 97,
+     "colors": [
+      "#DC3838",
+      "#DC3838"
+     ]
+    },
+    "drawTiePercent": 0,
+    "updatedOver": 4.1,
+    "odds": {
+     "team1": 31.7,
+     "team2": 1,
+     "draw": null
+    }
+   }
+  }
+ }
+}

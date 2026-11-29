@@ -1,0 +1,1179 @@
+{
+ "label": "1345",
+ "stamp": "20261127T081500Z",
+ "matches": {
+  "151352": {
+   "livescore": {
+    "matchCommentary": {},
+    "miniscore": {
+     "inningsId": 0,
+     "batTeam": {},
+     "status": "England opt to bowl",
+     "batsmanStriker": {},
+     "batsmanNonStriker": {},
+     "bowlerStriker": {},
+     "bowlerNonStriker": {},
+     "overs": 0,
+     "target": null,
+     "partnerShip": {
+      "balls": 0,
+      "runs": 0
+     },
+     "currentRunRate": 0,
+     "requiredRunRate": 0,
+     "runsPerBall": 0,
+     "requiredRunsPerBall": 0,
+     "matchScoreDetails": {
+      "matchId": 151352,
+      "inningsScoreList": [],
+      "isMatchNotCovered": false,
+      "matchFormat": "T20",
+      "customStatus": "England opt to bowl",
+      "state": "Toss"
+     },
+     "lastWicket": "",
+     "remRunsToWin": 0,
+     "responseLastUpdated": 1795767295,
+     "latestPerformance": [],
+     "recentOvsStats": "",
+     "event": "",
+     "batTeamScoreObj": {
+      "teamName": "",
+      "teamInningsArray": []
+     },
+     "bowlTeamScoreObj": {
+      "teamName": "",
+      "teamInningsArray": []
+     },
+     "matchUdrs": null,
+     "timestamp": 0
+    },
+    "responseLastUpdated": 1795767295
+   },
+   "scorecard": {
+    "scoreCard": [],
+    "matchHeader": {
+     "matchId": 151352,
+     "matchDescription": "3rd T20I",
+     "matchFormat": "T20",
+     "matchType": "International",
+     "complete": false,
+     "domestic": false,
+     "matchStartTimestamp": 1795767300000,
+     "matchCompleteTimestamp": 1795778100000,
+     "dayNight": false,
+     "year": 2026,
+     "state": "Toss",
+     "status": "England opt to bowl",
+     "tossResults": {
+      "tossWinnerId": 9,
+      "tossWinnerName": "England",
+      "decision": "Bowling"
+     },
+     "result": {},
+     "revisedTarget": {},
+     "playersOfTheMatch": [],
+     "playersOfTheSeries": [],
+     "isMatchNotCovered": false,
+     "team1": {
+      "id": 4,
+      "name": "Australia",
+      "playerDetails": [],
+      "shortName": "AUS"
+     },
+     "team2": {
+      "id": 9,
+      "name": "England",
+      "playerDetails": [],
+      "shortName": "ENG"
+     },
+     "seriesDesc": "England tour of Australia, 2026",
+     "venue": {
+      "id": 35,
+      "name": "The Gabba",
+      "city": "Brisbane",
+      "country": "Australia",
+      "timezone": "+10:00",
+      "latitude": "-27.485829",
+      "longitude": "153.038055"
+     },
+     "seriesId": 11876,
+     "seriesName": "England tour of Australia, 2026",
+     "alertType": "auto",
+     "livestreamEnabled": false
+    },
+    "status": "",
+    "videos": [],
+    "responseLastUpdated": 1795767284,
+    "winProbability": {
+     "matchId": 151352,
+     "drawTiePercent": 0,
+     "team1": {
+      "id": 4,
+      "percent": 46,
+      "name": "Australia",
+      "shortName": "AUS",
+      "color": "#DF9916|#F6B53C"
+     },
+     "team2": {
+      "id": 9,
+      "percent": 54,
+      "name": "England",
+      "shortName": "ENG",
+      "color": "#DC3838|#DC3838"
+     },
+     "lastUpdatedOver": 0,
+     "odds": {
+      "team1_point": 2.1,
+      "team2_point": 1.8
+     }
+    },
+    "matchComplete": false,
+    "isMatchComplete": false
+   },
+   "v2": {
+    "success": true,
+    "v": 2,
+    "meta": {
+     "generatedAt": "2026-11-27T08:15:01.749Z",
+     "source": "cricbuzz",
+     "matchId": 151352,
+     "lastUpdated": "2026-11-27T08:14:58.000Z"
+    },
+    "data": {
+     "match": {
+      "id": 151352,
+      "format": "T20",
+      "formatLabel": "T20",
+      "matchDesc": "3rd T20I",
+      "matchType": "International",
+      "state": "TOSS",
+      "stateLabel": "Toss",
+      "rawState": "Toss",
+      "status": "England opt to bowl",
+      "shortStatus": "ENG opt to bowl",
+      "isLive": false,
+      "isUpcoming": true,
+      "isComplete": false,
+      "isDelayed": false,
+      "isSuperOver": false,
+      "series": {
+       "id": 11876,
+       "name": "England tour of Australia, 2026",
+       "desc": "England tour of Australia, 2026"
+      },
+      "venue": {
+       "id": 35,
+       "name": "The Gabba",
+       "city": "Brisbane",
+       "country": "Australia",
+       "timezone": "+10:00",
+       "latitude": "-27.485829",
+       "longitude": "153.038055",
+       "short": "The Gabba, Brisbane"
+      },
+      "startTime": "2026-11-27T08:15:00.000Z",
+      "startTimeText": "27 Nov 2026, 01:45 PM IST",
+      "endTime": "2026-11-27T11:15:00.000Z",
+      "dayNight": false,
+      "dayNumber": null,
+      "year": 2026,
+      "hasScorecard": true,
+      "teams": [
+       {
+        "id": 4,
+        "name": "Australia",
+        "shortName": "AUS",
+        "icon": "http://127.0.0.1:8802/team-icon/776202/AUS",
+        "isBatting": false,
+        "score": null,
+        "overs": null,
+        "innings": []
+       },
+       {
+        "id": 9,
+        "name": "England",
+        "shortName": "ENG",
+        "icon": "http://127.0.0.1:8802/team-icon/776237/ENG",
+        "isBatting": false,
+        "score": null,
+        "overs": null,
+        "innings": []
+       }
+      ],
+      "toss": {
+       "winnerTeamId": 9,
+       "winnerTeamName": "England",
+       "winnerTeamShortName": "ENG",
+       "decision": "BOWL",
+       "decisionText": "Bowling"
+      },
+      "result": null,
+      "playerOfMatch": [],
+      "playerOfSeries": [],
+      "inningsSummary": [],
+      "live": null,
+      "winProbability": {
+       "team1": {
+        "id": 4,
+        "name": "Australia",
+        "shortName": "AUS",
+        "percent": 46,
+        "colors": [
+         "#DF9916",
+         "#F6B53C"
+        ]
+       },
+       "team2": {
+        "id": 9,
+        "name": "England",
+        "shortName": "ENG",
+        "percent": 54,
+        "colors": [
+         "#DC3838",
+         "#DC3838"
+        ]
+       },
+       "drawTiePercent": 0,
+       "updatedOver": 0,
+       "odds": {
+        "team1": 2.1,
+        "team2": 1.8
+       }
+      }
+     }
+    }
+   }
+  },
+  "175843": {
+   "livescore": {
+    "matchCommentary": {
+     "1795766846915": {
+      "matchId": 175843,
+      "commType": "commentary",
+      "commText": "Faraz Akram to Cade Carmichael, 1 run",
+      "inningsId": 1,
+      "event": [
+       "none",
+       "all"
+      ],
+      "ballMetric": 7.6,
+      "teamName": "IREA",
+      "timestamp": 1795766846915,
+      "overSeparator": null,
+      "batsmanDetails": {
+       "playerId": 0,
+       "playerName": ""
+      },
+      "bowlerDetails": {
+       "playerId": 0,
+       "playerName": ""
+      }
+     }
+    },
+    "miniscore": {
+     "inningsId": 1,
+     "batTeam": {
+      "teamId": 435,
+      "teamScore": 59,
+      "teamWkts": 1
+     },
+     "status": "Zimbabwe A opt to bowl",
+     "batsmanStriker": {
+      "id": 1451963,
+      "name": "Cade Carmichael",
+      "runs": 9,
+      "balls": 7,
+      "fours": 2,
+      "sixes": 0,
+      "strikeRate": "128.57",
+      "playerUrl": "/profiles/1451963/cade-carmichael",
+      "playerMatchHighlightsUrl": "/player-match-highlights/175843/1/1451963/batting"
+     },
+     "batsmanNonStriker": {
+      "id": 23471,
+      "name": "Tim Tector",
+      "runs": 26,
+      "balls": 22,
+      "fours": 3,
+      "sixes": 1,
+      "strikeRate": "118.18",
+      "playerUrl": "/profiles/23471/tim-tector",
+      "playerMatchHighlightsUrl": "/player-match-highlights/175843/1/23471/batting"
+     },
+     "bowlerStriker": {
+      "id": 1430724,
+      "name": "Michael Frost",
+      "overs": 2,
+      "maidens": 0,
+      "economy": 10.5,
+      "runs": 21,
+      "wickets": 1,
+      "playerUrl": "/profiles/1430724/michael-frost",
+      "playerMatchHighlightsUrl": "/player-match-highlights/175843/1/1430724/bowling"
+     },
+     "bowlerNonStriker": {
+      "id": 18494,
+      "name": "Faraz Akram",
+      "overs": 4,
+      "maidens": 0,
+      "economy": 5.75,
+      "runs": 23,
+      "wickets": 0,
+      "playerUrl": "/profiles/18494/faraz-akram",
+      "playerMatchHighlightsUrl": "/player-match-highlights/175843/1/18494/bowling"
+     },
+     "overs": 8,
+     "target": null,
+     "partnerShip": {
+      "balls": 9,
+      "runs": 10
+     },
+     "currentRunRate": 7.38,
+     "requiredRunRate": 0,
+     "runsPerBall": 0,
+     "requiredRunsPerBall": 0,
+     "matchScoreDetails": {
+      "matchId": 175843,
+      "inningsScoreList": [
+       {
+        "inningsId": 1,
+        "batTeamId": 435,
+        "batTeamName": "IREA",
+        "score": 59,
+        "wickets": 1,
+        "overs": 8,
+        "isDeclared": false,
+        "isFollowOn": false,
+        "ballNbr": 48
+       }
+      ],
+      "isMatchNotCovered": false,
+      "matchFormat": "ODI",
+      "customStatus": "Zimbabwe A opt to bowl",
+      "state": "In Progress"
+     },
+     "lastWicket": "Stephen Doheny  c Clive Madande b Michael Frost 24(19)  - 49/1 in 6.3 ov.",
+     "remRunsToWin": 0,
+     "responseLastUpdated": 1795767295,
+     "latestPerformance": [],
+     "recentOvsStats": "0 1 0 0 4 1",
+     "event": "over-break",
+     "batTeamScoreObj": {
+      "teamName": "IREA",
+      "teamInningsArray": [
+       {
+        "inningsId": 1,
+        "batTeamId": 435,
+        "batTeamName": "IREA",
+        "score": 59,
+        "wickets": 1,
+        "overs": 7.6,
+        "isDeclared": false,
+        "isFollowOn": false,
+        "ballNbr": 48
+       }
+      ]
+     },
+     "bowlTeamScoreObj": {
+      "teamName": "",
+      "teamInningsArray": []
+     },
+     "matchUdrs": null,
+     "timestamp": 1795766846915
+    },
+    "responseLastUpdated": 1795767295
+   },
+   "scorecard": {
+    "scoreCard": [
+     {
+      "matchId": 175843,
+      "inningsId": 1,
+      "timeScore": 1795766846915,
+      "batTeamDetails": {
+       "batTeamId": 435,
+       "batTeamName": "Ireland A",
+       "batTeamShortName": "IREA",
+       "batsmenData": {
+        "bat_1": {
+         "batId": 23471,
+         "batName": "Tim Tector",
+         "batShortName": "Tim Tector",
+         "isCaptain": false,
+         "isKeeper": false,
+         "runs": 26,
+         "balls": 22,
+         "dots": 11,
+         "fours": 3,
+         "sixes": 1,
+         "mins": 16,
+         "strikeRate": 118.18,
+         "outDesc": "batting",
+         "bowlerId": 0,
+         "fielderId1": 0,
+         "fielderId2": 0,
+         "fielderId3": 0,
+         "ones": 6,
+         "twos": 1,
+         "threes": 0,
+         "fives": 0,
+         "boundaries": 3,
+         "sixers": 1,
+         "wicketCode": "",
+         "isOverseas": false,
+         "inMatchChange": "",
+         "playingXIChange": ""
+        },
+        "bat_2": {
+         "batId": 11127,
+         "batName": "Stephen Doheny",
+         "batShortName": "Stephen Doheny",
+         "isCaptain": true,
+         "isKeeper": false,
+         "runs": 24,
+         "balls": 19,
+         "dots": 11,
+         "fours": 3,
+         "sixes": 1,
+         "mins": 17,
+         "strikeRate": 126.32,
+         "outDesc": "c Clive Madande b Michael Frost",
+         "bowlerId": 1430724,
+         "fielderId1": 23761,
+         "fielderId2": 0,
+         "fielderId3": 0,
+         "ones": 2,
+         "twos": 2,
+         "threes": 0,
+         "fives": 0,
+         "boundaries": 3,
+         "sixers": 1,
+         "wicketCode": "CAUGHT",
+         "isOverseas": false,
+         "inMatchChange": "",
+         "playingXIChange": ""
+        },
+        "bat_3": {
+         "batId": 1451963,
+         "batName": "Cade Carmichael",
+         "batShortName": "Cade Carmichael",
+         "isCaptain": false,
+         "isKeeper": false,
+         "runs": 9,
+         "balls": 7,
+         "dots": 4,
+         "fours": 2,
+         "sixes": 0,
+         "mins": 6,
+         "strikeRate": 128.57,
+         "outDesc": "batting",
+         "bowlerId": 0,
+         "fielderId1": 0,
+         "fielderId2": 0,
+         "fielderId3": 0,
+         "ones": 1,
+         "twos": 0,
+         "threes": 0,
+         "fives": 0,
+         "boundaries": 2,
+         "sixers": 0,
+         "wicketCode": "",
+         "isOverseas": false,
+         "inMatchChange": "",
+         "playingXIChange": ""
+        },
+        "bat_4": {
+         "batId": 1451966,
+         "batName": "Christopher De Freitas",
+         "batShortName": "Christopher De Freitas",
+         "isCaptain": false,
+         "isKeeper": true,
+         "runs": 0,
+         "balls": 0,
+         "dots": 0,
+         "fours": 0,
+         "sixes": 0,
+         "mins": 0,
+         "strikeRate": 0,
+         "outDesc": "",
+         "bowlerId": 0,
+         "fielderId1": 0,
+         "fielderId2": 0,
+         "fielderId3": 0,
+         "ones": 0,
+         "twos": 0,
+         "threes": 0,
+         "fives": 0,
+         "boundaries": 0,
+         "sixers": 0,
+         "wicketCode": "",
+         "isOverseas": false,
+         "inMatchChange": "",
+         "playingXIChange": ""
+        },
+        "bat_5": {
+         "batId": 13983,
+         "batName": "Gareth Delany",
+         "batShortName": "Gareth Delany",
+         "isCaptain": false,
+         "isKeeper": false,
+         "runs": 0,
+         "balls": 0,
+         "dots": 0,
+         "fours": 0,
+         "sixes": 0,
+         "mins": 0,
+         "strikeRate": 0,
+         "outDesc": "",
+         "bowlerId": 0,
+         "fielderId1": 0,
+         "fielderId2": 0,
+         "fielderId3": 0,
+         "ones": 0,
+         "twos": 0,
+         "threes": 0,
+         "fives": 0,
+         "boundaries": 0,
+         "sixers": 0,
+         "wicketCode": "",
+         "isOverseas": false,
+         "inMatchChange": "",
+         "playingXIChange": ""
+        },
+        "bat_6": {
+         "batId": 16119,
+         "batName": "Benjamin Calitz",
+         "batShortName": "Benjamin Calitz",
+         "isCaptain": false,
+         "isKeeper": false,
+         "runs": 0,
+         "balls": 0,
+         "dots": 0,
+         "fours": 0,
+         "sixes": 0,
+         "mins": 0,
+         "strikeRate": 0,
+         "outDesc": "",
+         "bowlerId": 0,
+         "fielderId1": 0,
+         "fielderId2": 0,
+         "fielderId3": 0,
+         "ones": 0,
+         "twos": 0,
+         "threes": 0,
+         "fives": 0,
+         "boundaries": 0,
+         "sixers": 0,
+         "wicketCode": "",
+         "isOverseas": false,
+         "inMatchChange": "",
+         "playingXIChange": ""
+        },
+        "bat_7": {
+         "batId": 1463082,
+         "batName": "Matthew Hollard",
+         "batShortName": "Matt Hollard",
+         "isCaptain": false,
+         "isKeeper": false,
+         "runs": 0,
+         "balls": 0,
+         "dots": 0,
+         "fours": 0,
+         "sixes": 0,
+         "mins": 0,
+         "strikeRate": 0,
+         "outDesc": "",
+         "bowlerId": 0,
+         "fielderId1": 0,
+         "fielderId2": 0,
+         "fielderId3": 0,
+         "ones": 0,
+         "twos": 0,
+         "threes": 0,
+         "fives": 0,
+         "boundaries": 0,
+         "sixers": 0,
+         "wicketCode": "",
+         "isOverseas": false,
+         "inMatchChange": "",
+         "playingXIChange": ""
+        },
+        "bat_8": {
+         "batId": 11128,
+         "batName": "Joshua Little",
+         "batShortName": "Joshua Little",
+         "isCaptain": false,
+         "isKeeper": false,
+         "runs": 0,
+         "balls": 0,
+         "dots": 0,
+         "fours": 0,
+         "sixes": 0,
+         "mins": 0,
+         "strikeRate": 0,
+         "outDesc": "",
+         "bowlerId": 0,
+         "fielderId1": 0,
+         "fielderId2": 0,
+         "fielderId3": 0,
+         "ones": 0,
+         "twos": 0,
+         "threes": 0,
+         "fives": 0,
+         "boundaries": 0,
+         "sixers": 0,
+         "wicketCode": "",
+         "isOverseas": false,
+         "inMatchChange": "",
+         "playingXIChange": ""
+        },
+        "bat_9": {
+         "batId": 1477510,
+         "batName": "Byron McDonough",
+         "batShortName": "Byron McDonough",
+         "isCaptain": false,
+         "isKeeper": false,
+         "runs": 0,
+         "balls": 0,
+         "dots": 0,
+         "fours": 0,
+         "sixes": 0,
+         "mins": 0,
+         "strikeRate": 0,
+         "outDesc": "",
+         "bowlerId": 0,
+         "fielderId1": 0,
+         "fielderId2": 0,
+         "fielderId3": 0,
+         "ones": 0,
+         "twos": 0,
+         "threes": 0,
+         "fives": 0,
+         "boundaries": 0,
+         "sixers": 0,
+         "wicketCode": "",
+         "isOverseas": false,
+         "inMatchChange": "",
+         "playingXIChange": ""
+        },
+        "bat_10": {
+         "batId": 54252,
+         "batName": "Jordan Neill",
+         "batShortName": "Jordan Neill",
+         "isCaptain": false,
+         "isKeeper": false,
+         "runs": 0,
+         "balls": 0,
+         "dots": 0,
+         "fours": 0,
+         "sixes": 0,
+         "mins": 0,
+         "strikeRate": 0,
+         "outDesc": "",
+         "bowlerId": 0,
+         "fielderId1": 0,
+         "fielderId2": 0,
+         "fielderId3": 0,
+         "ones": 0,
+         "twos": 0,
+         "threes": 0,
+         "fives": 0,
+         "boundaries": 0,
+         "sixers": 0,
+         "wicketCode": "",
+         "isOverseas": false,
+         "inMatchChange": "",
+         "playingXIChange": ""
+        },
+        "bat_11": {
+         "batId": 23506,
+         "batName": "Matthew Humphreys",
+         "batShortName": "Matthew Humphreys",
+         "isCaptain": false,
+         "isKeeper": false,
+         "runs": 0,
+         "balls": 0,
+         "dots": 0,
+         "fours": 0,
+         "sixes": 0,
+         "mins": 0,
+         "strikeRate": 0,
+         "outDesc": "",
+         "bowlerId": 0,
+         "fielderId1": 0,
+         "fielderId2": 0,
+         "fielderId3": 0,
+         "ones": 0,
+         "twos": 0,
+         "threes": 0,
+         "fives": 0,
+         "boundaries": 0,
+         "sixers": 0,
+         "wicketCode": "",
+         "isOverseas": false,
+         "inMatchChange": "",
+         "playingXIChange": ""
+        }
+       }
+      },
+      "bowlTeamDetails": {
+       "bowlTeamId": 342,
+       "bowlTeamName": "Zimbabwe A",
+       "bowlTeamShortName": "ZIMA",
+       "bowlersData": {
+        "bowl_1": {
+         "bowlerId": 23626,
+         "bowlName": "Victor Chirwa",
+         "bowlShortName": "Victor Chirwa",
+         "isCaptain": false,
+         "isKeeper": false,
+         "overs": 2,
+         "maidens": 0,
+         "runs": 15,
+         "wickets": 0,
+         "economy": 7.5,
+         "no_balls": 0,
+         "wides": 0,
+         "dots": 0,
+         "balls": 12,
+         "runsPerBall": 0,
+         "isOverseas": false,
+         "inMatchChange": "",
+         "playingXIChange": ""
+        },
+        "bowl_2": {
+         "bowlerId": 18494,
+         "bowlName": "Faraz Akram",
+         "bowlShortName": "Faraz Akram",
+         "isCaptain": false,
+         "isKeeper": false,
+         "overs": 4,
+         "maidens": 0,
+         "runs": 23,
+         "wickets": 0,
+         "economy": 5.8,
+         "no_balls": 0,
+         "wides": 0,
+         "dots": 0,
+         "balls": 24,
+         "runsPerBall": 0,
+         "isOverseas": false,
+         "inMatchChange": "",
+         "playingXIChange": ""
+        },
+        "bowl_3": {
+         "bowlerId": 1430724,
+         "bowlName": "Michael Frost",
+         "bowlShortName": "Michael Frost",
+         "isCaptain": false,
+         "isKeeper": false,
+         "overs": 2,
+         "maidens": 0,
+         "runs": 21,
+         "wickets": 1,
+         "economy": 10.5,
+         "no_balls": 0,
+         "wides": 0,
+         "dots": 0,
+         "balls": 12,
+         "runsPerBall": 0,
+         "isOverseas": false,
+         "inMatchChange": "",
+         "playingXIChange": ""
+        }
+       }
+      },
+      "scoreDetails": {
+       "ballNbr": 48,
+       "overs": 8,
+       "revisedOvers": 0,
+       "runRate": 7.38,
+       "runs": 59,
+       "wickets": 1,
+       "runsPerBall": 0.74,
+       "declared": false,
+       "followOn": false,
+       "isDeclared": false,
+       "isFollowOn": false
+      },
+      "extrasData": {
+       "byes": 0,
+       "legByes": 0,
+       "noBalls": 0,
+       "penalty": 0,
+       "total": 0,
+       "wides": 0
+      },
+      "ppData": {
+       "pp_1": {
+        "ppId": 5,
+        "ppOversFrom": 0.1,
+        "ppOversTo": 10,
+        "ppType": "Mandatory",
+        "runsScored": 59
+       }
+      },
+      "wicketsData": {
+       "wkt_1": {
+        "batId": 11127,
+        "batName": "Stephen Doheny",
+        "wktOver": 6.3,
+        "wktRuns": 49,
+        "ballNbr": 39,
+        "wktNbr": 1
+       }
+      },
+      "partnershipsData": {
+       "pat_1": {
+        "bat1Id": 23471,
+        "bat1Name": "Tim Tector",
+        "bat1Runs": 25,
+        "bat2Id": 11127,
+        "bat2Name": "Doheny",
+        "bat2Runs": 24,
+        "totalRuns": 49,
+        "totalBalls": 39,
+        "bat1Ones": 5,
+        "bat1Twos": 1,
+        "bat1Threes": 0,
+        "bat1Fives": 0,
+        "bat1Boundaries": 3,
+        "bat1Sixers": 1,
+        "bat2Ones": 2,
+        "bat2Twos": 2,
+        "bat2Threes": 0,
+        "bat2Fives": 0,
+        "bat2Boundaries": 3,
+        "bat2Sixers": 1,
+        "bat1fours": 3,
+        "bat1sixes": 1,
+        "bat2fours": 3,
+        "bat2sixes": 1,
+        "bat1balls": 20,
+        "bat2balls": 19
+       },
+       "pat_2": {
+        "bat1Id": 23471,
+        "bat1Name": "Tim Tector",
+        "bat1Runs": 1,
+        "bat2Id": 1451963,
+        "bat2Name": "Cade Carmichael",
+        "bat2Runs": 9,
+        "totalRuns": 10,
+        "totalBalls": 9,
+        "bat1Ones": 1,
+        "bat1Twos": 0,
+        "bat1Threes": 0,
+        "bat1Fives": 0,
+        "bat1Boundaries": 0,
+        "bat1Sixers": 0,
+        "bat2Ones": 1,
+        "bat2Twos": 0,
+        "bat2Threes": 0,
+        "bat2Fives": 0,
+        "bat2Boundaries": 2,
+        "bat2Sixers": 0,
+        "bat1fours": 0,
+        "bat1sixes": 0,
+        "bat2fours": 2,
+        "bat2sixes": 0,
+        "bat1balls": 2,
+        "bat2balls": 7
+       }
+      }
+     }
+    ],
+    "matchHeader": {
+     "matchId": 175843,
+     "matchDescription": "5th unofficial ODI",
+     "matchFormat": "ODI",
+     "matchType": "domestic",
+     "complete": false,
+     "domestic": false,
+     "matchStartTimestamp": 1795764600000,
+     "matchCompleteTimestamp": 1795789800000,
+     "dayNight": false,
+     "year": 2026,
+     "state": "In Progress",
+     "status": "Zimbabwe A opt to bowl",
+     "tossResults": {
+      "tossWinnerId": 342,
+      "tossWinnerName": "Zimbabwe A",
+      "decision": "Bowling"
+     },
+     "result": {},
+     "revisedTarget": {},
+     "playersOfTheMatch": [],
+     "playersOfTheSeries": [],
+     "matchTeamInfo": [
+      {
+       "battingTeamId": 435,
+       "battingTeamShortName": "IREA",
+       "bowlingTeamId": 342,
+       "bowlingTeamShortName": "ZIMA"
+      }
+     ],
+     "isMatchNotCovered": false,
+     "team1": {
+      "id": 342,
+      "name": "Zimbabwe A",
+      "playerDetails": [],
+      "shortName": "ZIMA"
+     },
+     "team2": {
+      "id": 435,
+      "name": "Ireland A",
+      "playerDetails": [],
+      "shortName": "IREA"
+     },
+     "seriesDesc": "Ireland A tour of Zimbabwe, 2026",
+     "venue": {
+      "id": 69,
+      "name": "Harare Sports Club",
+      "city": "Harare",
+      "country": "Zimbabwe",
+      "timezone": "+02:00",
+      "latitude": "-17.814114",
+      "longitude": "31.050962"
+     },
+     "seriesId": 13337,
+     "seriesName": "Ireland A tour of Zimbabwe, 2026",
+     "alertType": "auto",
+     "livestreamEnabled": false
+    },
+    "status": "Zimbabwe A opt to bowl",
+    "videos": [],
+    "responseLastUpdated": 1795767297,
+    "matchComplete": false,
+    "isMatchComplete": false
+   },
+   "v2": {
+    "success": true,
+    "v": 2,
+    "meta": {
+     "generatedAt": "2026-11-27T08:15:02.452Z",
+     "source": "cricbuzz",
+     "matchId": 175843,
+     "lastUpdated": "2026-11-27T08:14:58.000Z"
+    },
+    "data": {
+     "match": {
+      "id": 175843,
+      "format": "ODI",
+      "formatLabel": "ODI",
+      "matchDesc": "5th unofficial ODI",
+      "matchType": "domestic",
+      "state": "LIVE",
+      "stateLabel": "Live",
+      "rawState": "In Progress",
+      "status": "Ireland A 59/1 (8)",
+      "shortStatus": null,
+      "isLive": true,
+      "isUpcoming": false,
+      "isComplete": false,
+      "isDelayed": false,
+      "isSuperOver": false,
+      "series": {
+       "id": 13337,
+       "name": "Ireland A tour of Zimbabwe, 2026",
+       "desc": "Ireland A tour of Zimbabwe, 2026"
+      },
+      "venue": {
+       "id": 69,
+       "name": "Harare Sports Club",
+       "city": "Harare",
+       "country": "Zimbabwe",
+       "timezone": "+02:00",
+       "latitude": "-17.814114",
+       "longitude": "31.050962",
+       "short": "Harare Sports Club, Harare"
+      },
+      "startTime": "2026-11-27T07:30:00.000Z",
+      "startTimeText": "27 Nov 2026, 01:00 PM IST",
+      "endTime": "2026-11-27T14:30:00.000Z",
+      "dayNight": false,
+      "dayNumber": null,
+      "year": 2026,
+      "hasScorecard": true,
+      "teams": [
+       {
+        "id": 342,
+        "name": "Zimbabwe A",
+        "shortName": "ZIMA",
+        "icon": null,
+        "isBatting": false,
+        "score": null,
+        "overs": null,
+        "innings": []
+       },
+       {
+        "id": 435,
+        "name": "Ireland A",
+        "shortName": "IREA",
+        "icon": null,
+        "isBatting": true,
+        "score": "59/1",
+        "overs": "8",
+        "innings": [
+         {
+          "runs": 59,
+          "wickets": 1,
+          "overs": "8",
+          "balls": 48,
+          "runRate": 7.38,
+          "declared": false,
+          "followOn": false,
+          "revisedOvers": null,
+          "display": "59/1 (8)",
+          "displayShort": "59/1"
+         }
+        ]
+       }
+      ],
+      "toss": {
+       "winnerTeamId": 342,
+       "winnerTeamName": "Zimbabwe A",
+       "winnerTeamShortName": "ZIMA",
+       "decision": "BOWL",
+       "decisionText": "Bowling"
+      },
+      "result": null,
+      "playerOfMatch": [],
+      "playerOfSeries": [],
+      "inningsSummary": [
+       {
+        "inningsId": 1,
+        "team": {
+         "id": 435,
+         "name": "Ireland A",
+         "shortName": "IREA"
+        },
+        "score": {
+         "runs": 59,
+         "wickets": 1,
+         "overs": "8",
+         "balls": 48,
+         "runRate": 7.38,
+         "declared": false,
+         "followOn": false,
+         "revisedOvers": null,
+         "display": "59/1 (8)",
+         "displayShort": "59/1"
+        }
+       }
+      ],
+      "live": {
+       "inningsId": 1,
+       "battingTeam": {
+        "id": 435,
+        "name": "Ireland A",
+        "shortName": "IREA"
+       },
+       "bowlingTeam": {
+        "id": 342,
+        "name": "Zimbabwe A",
+        "shortName": "ZIMA"
+       },
+       "score": {
+        "runs": 59,
+        "wickets": 1,
+        "overs": "8",
+        "balls": 48,
+        "runRate": 7.38,
+        "declared": false,
+        "followOn": false,
+        "revisedOvers": null,
+        "display": "59/1 (8)",
+        "displayShort": "59/1"
+       },
+       "target": null,
+       "partnership": {
+        "runs": 10,
+        "balls": 9,
+        "display": "10 (9)"
+       },
+       "lastWicket": {
+        "text": "Stephen Doheny  c Clive Madande b Michael Frost 24(19)  - 49/1 in 6.3 ov.",
+        "batter": "Stephen Doheny",
+        "dismissal": "c Clive Madande b Michael Frost",
+        "runs": 24,
+        "balls": 19,
+        "score": "49/1",
+        "overs": "6.3",
+        "wicketNumber": 1,
+        "isLatest": true,
+        "source": "LIVESCORE"
+       },
+       "batsmen": {
+        "striker": {
+         "id": 1451963,
+         "name": "Cade Carmichael",
+         "runs": 9,
+         "balls": 7,
+         "fours": 2,
+         "sixes": 0,
+         "strikeRate": 128.57,
+         "isStriker": true
+        },
+        "nonStriker": {
+         "id": 23471,
+         "name": "Tim Tector",
+         "runs": 26,
+         "balls": 22,
+         "fours": 3,
+         "sixes": 1,
+         "strikeRate": 118.18,
+         "isStriker": false
+        }
+       },
+       "bowlers": {
+        "striker": {
+         "id": 1430724,
+         "name": "Michael Frost",
+         "overs": "2",
+         "maidens": 0,
+         "runs": 21,
+         "wickets": 1,
+         "economy": 10.5,
+         "dots": null,
+         "wides": null,
+         "noBalls": null,
+         "isStriker": true
+        },
+        "nonStriker": {
+         "id": 18494,
+         "name": "Faraz Akram",
+         "overs": "4",
+         "maidens": 0,
+         "runs": 23,
+         "wickets": 0,
+         "economy": 5.75,
+         "dots": null,
+         "wides": null,
+         "noBalls": null,
+         "isStriker": false
+        }
+       },
+       "recentBalls": [
+        "0",
+        "1",
+        "0",
+        "0",
+        "4",
+        "1"
+       ],
+       "recentPerformance": [],
+       "events": [
+        "over-break"
+       ],
+       "drs": null,
+       "test": null,
+       "updatedAt": "2026-11-27T08:14:58.000Z"
+      },
+      "winProbability": null
+     }
+    }
+   }
+  }
+ }
+}

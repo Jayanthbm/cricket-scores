@@ -1,0 +1,273 @@
+{
+ "success": true,
+ "v": 2,
+ "meta": {
+  "generatedAt": "2026-11-27T17:13:34.754Z",
+  "source": "cricbuzz",
+  "matchId": 177214,
+  "lastUpdated": "2026-11-27T17:13:29.000Z"
+ },
+ "data": {
+  "match": {
+   "id": 177214,
+   "format": "ODI",
+   "formatLabel": "ODI",
+   "matchDesc": "2nd Semi-Final (B1 v A2)",
+   "matchType": "domestic",
+   "state": "LIVE",
+   "stateLabel": "Live",
+   "rawState": "In Progress",
+   "status": "Pakistan A need 25 runs in 46 balls",
+   "shortStatus": "Need 31 off 48b",
+   "isLive": true,
+   "isUpcoming": false,
+   "isComplete": false,
+   "isDelayed": false,
+   "isSuperOver": false,
+   "series": {
+    "id": 13402,
+    "name": "ACC Men's Asia Cup Rising Stars 2026",
+    "desc": "ACC Men's Asia Cup Rising Stars 2026"
+   },
+   "venue": {
+    "id": 582,
+    "name": "West End Park International Cricket Stadium",
+    "city": "Doha",
+    "country": "Qatar",
+    "timezone": "+03:00",
+    "latitude": "25.189391",
+    "longitude": "51.460211",
+    "short": "West End Park International Cricket Stadium, Doha"
+   },
+   "startTime": "2026-11-27T10:00:00.000Z",
+   "startTimeText": "27 Nov 2026, 03:30 PM IST",
+   "endTime": "2026-11-27T17:00:00.000Z",
+   "dayNight": false,
+   "dayNumber": null,
+   "year": 2026,
+   "hasScorecard": true,
+   "teams": [
+    {
+     "id": 288,
+     "name": "Bangladesh A",
+     "shortName": "BANA",
+     "icon": "http://127.0.0.1:8802/team-icon/776212/BANA",
+     "isBatting": false,
+     "score": "232/8",
+     "overs": "50",
+     "innings": [
+      {
+       "runs": 232,
+       "wickets": 8,
+       "overs": "50",
+       "balls": 300,
+       "runRate": 4.64,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "232/8 (50)",
+       "displayShort": "232/8"
+      }
+     ]
+    },
+    {
+     "id": 325,
+     "name": "Pakistan A",
+     "shortName": "PAKA",
+     "icon": "http://127.0.0.1:8802/team-icon/776313/PAKA",
+     "isBatting": true,
+     "score": "208/4",
+     "overs": "42.2",
+     "innings": [
+      {
+       "runs": 208,
+       "wickets": 4,
+       "overs": "42.2",
+       "balls": 254,
+       "runRate": 4.91,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "208/4 (42.2)",
+       "displayShort": "208/4"
+      }
+     ]
+    }
+   ],
+   "toss": {
+    "winnerTeamId": 288,
+    "winnerTeamName": "Bangladesh A",
+    "winnerTeamShortName": "BANA",
+    "decision": "BAT",
+    "decisionText": "Batting"
+   },
+   "result": null,
+   "playerOfMatch": [],
+   "playerOfSeries": [],
+   "inningsSummary": [
+    {
+     "inningsId": 1,
+     "team": {
+      "id": 288,
+      "name": "Bangladesh A",
+      "shortName": "BANA"
+     },
+     "score": {
+      "runs": 232,
+      "wickets": 8,
+      "overs": "50",
+      "balls": 300,
+      "runRate": 4.64,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "232/8 (50)",
+      "displayShort": "232/8"
+     }
+    },
+    {
+     "inningsId": 2,
+     "team": {
+      "id": 325,
+      "name": "Pakistan A",
+      "shortName": "PAKA"
+     },
+     "score": {
+      "runs": 208,
+      "wickets": 4,
+      "overs": "42.2",
+      "balls": 254,
+      "runRate": 4.91,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "208/4 (42.2)",
+      "displayShort": "208/4"
+     }
+    }
+   ],
+   "live": {
+    "inningsId": 2,
+    "battingTeam": {
+     "id": 325,
+     "name": "Pakistan A",
+     "shortName": "PAKA"
+    },
+    "bowlingTeam": {
+     "id": 288,
+     "name": "Bangladesh A",
+     "shortName": "BANA"
+    },
+    "score": {
+     "runs": 208,
+     "wickets": 4,
+     "overs": "42.2",
+     "balls": 254,
+     "runRate": 4.91,
+     "declared": false,
+     "followOn": false,
+     "revisedOvers": null,
+     "display": "208/4 (42.2)",
+     "displayShort": "208/4"
+    },
+    "target": {
+     "runs": 233,
+     "runsNeeded": 25,
+     "ballsRemaining": 46,
+     "requiredRunRate": 3.26,
+     "requiredRunsPerBall": null
+    },
+    "partnership": {
+     "runs": 58,
+     "balls": 47,
+     "display": "58 (47)"
+    },
+    "lastWicket": {
+     "text": "Shahzaib Khan  c (sub)Chowdhury Md Rizwan b Rakibul Hasan 50(85)  - 150/4 in 34.3 ov.",
+     "batter": "Shahzaib Khan",
+     "dismissal": "c (sub)Chowdhury Md Rizwan b Rakibul Hasan",
+     "runs": 50,
+     "balls": 85,
+     "score": "150/4",
+     "overs": "34.3",
+     "wicketNumber": 4,
+     "isLatest": true,
+     "source": "LIVESCORE"
+    },
+    "batsmen": {
+     "striker": {
+      "id": 1448229,
+      "name": "Farhan Yousaf",
+      "runs": 38,
+      "balls": 32,
+      "fours": 4,
+      "sixes": 2,
+      "strikeRate": 118.75,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 1433121,
+      "name": "Abdul Samad",
+      "runs": 29,
+      "balls": 25,
+      "fours": 2,
+      "sixes": 2,
+      "strikeRate": 116,
+      "isStriker": false
+     }
+    },
+    "bowlers": {
+     "striker": {
+      "id": 51910,
+      "name": "Iqbal Hossain Emon",
+      "overs": "8.2",
+      "maidens": 0,
+      "runs": 41,
+      "wickets": 0,
+      "economy": 4.9,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 22786,
+      "name": "Ripon Mondol",
+      "overs": "8",
+      "maidens": 1,
+      "runs": 45,
+      "wickets": 2,
+      "economy": 5.6,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": false
+     }
+    },
+    "recentBalls": [
+     "2",
+     "4"
+    ],
+    "recentPerformance": [
+     {
+      "label": "Last 10 overs",
+      "runs": 66,
+      "wickets": 1
+     },
+     {
+      "label": "Last 5 overs",
+      "runs": 42,
+      "wickets": 0
+     }
+    ],
+    "events": [
+     "four"
+    ],
+    "drs": null,
+    "test": null,
+    "updatedAt": "2026-11-27T17:13:29.000Z"
+   },
+   "winProbability": null
+  }
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "success": true,
+ "v": 2,
+ "meta": {
+  "generatedAt": "2026-11-28T04:38:53.208Z",
+  "source": "cricbuzz",
+  "matchId": 162961,
+  "lastUpdated": "2026-11-28T04:38:47.000Z"
+ },
+ "data": {
+  "match": {
+   "id": 162961,
+   "format": "T20",
+   "formatLabel": "T20",
+   "matchDesc": "37th Match",
+   "matchType": "league",
+   "state": "TOSS",
+   "stateLabel": "Toss",
+   "rawState": "Toss",
+   "status": "Melbourne Renegades Women opt to bowl",
+   "shortStatus": "MLRW opt to bowl",
+   "isLive": false,
+   "isUpcoming": true,
+   "isComplete": false,
+   "isDelayed": false,
+   "isSuperOver": false,
+   "series": {
+    "id": 12677,
+    "name": "Womens Big Bash League 2026",
+    "desc": "Womens Big Bash League 2026"
+   },
+   "venue": {
+    "id": 122,
+    "name": "Junction Oval",
+    "city": "Melbourne",
+    "country": "Australia",
+    "timezone": "+11:00",
+    "latitude": "-37.856007",
+    "longitude": "144.980155",
+    "short": "Junction Oval, Melbourne"
+   },
+   "startTime": "2026-11-28T04:40:00.000Z",
+   "startTimeText": "28 Nov 2026, 10:10 AM IST",
+   "endTime": "2026-11-28T07:40:00.000Z",
+   "dayNight": false,
+   "dayNumber": null,
+   "year": 2026,
+   "hasScorecard": true,
+   "teams": [
+    {
+     "id": 359,
+     "name": "Melbourne Stars Women",
+     "shortName": "MLSW",
+     "icon": "http://127.0.0.1:8802/team-icon/824988/MLSW",
+     "isBatting": false,
+     "score": null,
+     "overs": null,
+     "innings": []
+    },
+    {
+     "id": 358,
+     "name": "Melbourne Renegades Women",
+     "shortName": "MLRW",
+     "icon": "http://127.0.0.1:8802/team-icon/824986/MLRW",
+     "isBatting": false,
+     "score": null,
+     "overs": null,
+     "innings": []
+    }
+   ],
+   "toss": {
+    "winnerTeamId": 358,
+    "winnerTeamName": "Melbourne Renegades Women",
+    "winnerTeamShortName": "MLRW",
+    "decision": "BOWL",
+    "decisionText": "Bowling"
+   },
+   "result": null,
+   "playerOfMatch": [],
+   "playerOfSeries": [],
+   "inningsSummary": [],
+   "live": null,
+   "winProbability": {
+    "team1": {
+     "id": 358,
+     "name": "Melbourne Renegades Women",
+     "shortName": "MLRW",
+     "percent": 61,
+     "colors": [
+      "#E23C3C",
+      "#E23C3C"
+     ]
+    },
+    "team2": {
+     "id": 359,
+     "name": "Melbourne Stars Women",
+     "shortName": "MLSW",
+     "percent": 39,
+     "colors": [
+      "#06A876",
+      "#06A876"
+     ]
+    },
+    "drawTiePercent": 0,
+    "updatedOver": 0,
+    "odds": {
+     "team1": 1.6,
+     "team2": 2.4,
+     "draw": null
+    }
+   }
+  }
+ }
+}

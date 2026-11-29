@@ -1,0 +1,268 @@
+{
+ "success": true,
+ "v": 2,
+ "meta": {
+  "generatedAt": "2026-11-28T05:07:01.878Z",
+  "source": "cricbuzz",
+  "matchId": 171827,
+  "lastUpdated": "2026-11-28T05:06:53.000Z"
+ },
+ "data": {
+  "match": {
+   "id": 171827,
+   "format": "TEST",
+   "formatLabel": "TEST",
+   "matchDesc": "15th Match",
+   "matchType": "domestic",
+   "state": "STUMPS",
+   "stateLabel": "Stumps",
+   "rawState": "Stumps",
+   "status": "Day 2: Stumps - Dolphins trail by 143 runs",
+   "shortStatus": "DOL 145/5 (59)",
+   "isLive": true,
+   "isUpcoming": false,
+   "isComplete": false,
+   "isDelayed": false,
+   "isSuperOver": false,
+   "series": {
+    "id": 13140,
+    "name": "CSA Four-Day Series Division One 2026-27",
+    "desc": "CSA Four-Day Series Division One 2026-27"
+   },
+   "venue": {
+    "id": 73,
+    "name": "St George's Park",
+    "city": "Gqeberha",
+    "country": "South Africa",
+    "timezone": "+02:00",
+    "latitude": "-33.966545",
+    "longitude": "25.610332",
+    "short": "St George's Park, Gqeberha"
+   },
+   "startTime": "2026-11-26T08:00:00.000Z",
+   "startTimeText": "26 Nov 2026, 01:30 PM IST",
+   "endTime": "2026-11-30T15:00:00.000Z",
+   "dayNight": false,
+   "dayNumber": 2,
+   "year": 2026,
+   "hasScorecard": true,
+   "teams": [
+    {
+     "id": 155,
+     "name": "Warriors",
+     "shortName": "WAR",
+     "icon": null,
+     "isBatting": false,
+     "score": "288/10",
+     "overs": "100.2",
+     "innings": [
+      {
+       "runs": 288,
+       "wickets": 10,
+       "overs": "100.2",
+       "balls": 602,
+       "runRate": 2.87,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "288/10 (100.2)",
+       "displayShort": "288/10"
+      }
+     ]
+    },
+    {
+     "id": 90,
+     "name": "Dolphins",
+     "shortName": "DOL",
+     "icon": null,
+     "isBatting": true,
+     "score": "145/5",
+     "overs": "59",
+     "innings": [
+      {
+       "runs": 145,
+       "wickets": 5,
+       "overs": "59",
+       "balls": 354,
+       "runRate": 2.46,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "145/5 (59)",
+       "displayShort": "145/5"
+      }
+     ]
+    }
+   ],
+   "toss": {
+    "winnerTeamId": 155,
+    "winnerTeamName": "Warriors",
+    "winnerTeamShortName": "WAR",
+    "decision": "BAT",
+    "decisionText": "Batting"
+   },
+   "result": null,
+   "playerOfMatch": [],
+   "playerOfSeries": [],
+   "inningsSummary": [
+    {
+     "inningsId": 1,
+     "team": {
+      "id": 155,
+      "name": "Warriors",
+      "shortName": "WAR"
+     },
+     "score": {
+      "runs": 288,
+      "wickets": 10,
+      "overs": "100.2",
+      "balls": 602,
+      "runRate": 2.87,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "288/10 (100.2)",
+      "displayShort": "288/10"
+     }
+    },
+    {
+     "inningsId": 2,
+     "team": {
+      "id": 90,
+      "name": "Dolphins",
+      "shortName": "DOL"
+     },
+     "score": {
+      "runs": 145,
+      "wickets": 5,
+      "overs": "59",
+      "balls": 354,
+      "runRate": 2.46,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "145/5 (59)",
+      "displayShort": "145/5"
+     }
+    }
+   ],
+   "live": {
+    "inningsId": 2,
+    "battingTeam": {
+     "id": 90,
+     "name": "Dolphins",
+     "shortName": "DOL"
+    },
+    "bowlingTeam": {
+     "id": 155,
+     "name": "Warriors",
+     "shortName": "WAR"
+    },
+    "score": {
+     "runs": 145,
+     "wickets": 5,
+     "overs": "59",
+     "balls": 354,
+     "runRate": 2.46,
+     "declared": false,
+     "followOn": false,
+     "revisedOvers": null,
+     "display": "145/5 (59)",
+     "displayShort": "145/5"
+    },
+    "target": null,
+    "partnership": {
+     "runs": 0,
+     "balls": 1,
+     "display": "0 (1)"
+    },
+    "lastWicket": {
+     "text": "Gomolemo Phiri - 95/5 in 40 ov.",
+     "batter": "Gomolemo Phiri",
+     "dismissal": "c Jean du Plessis b Matthew Boast",
+     "runs": 7,
+     "balls": 25,
+     "score": "95/5",
+     "overs": "40",
+     "batterId": 1464650,
+     "wicketNumber": 5,
+     "isLatest": true,
+     "source": "FALL_OF_WICKETS"
+    },
+    "batsmen": {
+     "striker": {
+      "id": 12592,
+      "name": "Keith Dudgeon",
+      "runs": 27,
+      "balls": 62,
+      "fours": 4,
+      "sixes": 0,
+      "strikeRate": 43.55,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 20327,
+      "name": "Hanu Viljoen",
+      "runs": 57,
+      "balls": 138,
+      "fours": 9,
+      "sixes": 0,
+      "strikeRate": 41.3,
+      "isStriker": false
+     }
+    },
+    "bowlers": {
+     "striker": {
+      "id": 23341,
+      "name": "Matthew Boast",
+      "overs": "14",
+      "maidens": 5,
+      "runs": 22,
+      "wickets": 3,
+      "economy": 1.57,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 9801,
+      "name": "Sibonelo Makhanya",
+      "overs": "7",
+      "maidens": 3,
+      "runs": 6,
+      "wickets": 1,
+      "economy": 0.86,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": false
+     }
+    },
+    "recentBalls": [],
+    "recentPerformance": [
+     {
+      "label": "Last 10 overs",
+      "runs": 0,
+      "wickets": 0
+     }
+    ],
+    "events": [
+     "maiden_over",
+     "over-break"
+    ],
+    "drs": null,
+    "test": {
+     "day": 2,
+     "inningsNumber": 2,
+     "teamInningsNumber": 1,
+     "leadRuns": null,
+     "trailRuns": 143,
+     "target": null
+    },
+    "updatedAt": "2026-11-28T05:06:53.000Z"
+   },
+   "winProbability": null
+  }
+ }
+}

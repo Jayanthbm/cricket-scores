@@ -1,0 +1,241 @@
+{
+ "success": true,
+ "v": 2,
+ "meta": {
+  "generatedAt": "2026-11-28T05:00:28.281Z",
+  "source": "cricbuzz",
+  "matchId": 162961,
+  "lastUpdated": "2026-11-28T05:00:25.000Z"
+ },
+ "data": {
+  "match": {
+   "id": 162961,
+   "format": "T20",
+   "formatLabel": "T20",
+   "matchDesc": "37th Match",
+   "matchType": "league",
+   "state": "LIVE",
+   "stateLabel": "Live",
+   "rawState": "In Progress",
+   "status": "Melbourne Stars Women 36/0 (4.5)",
+   "shortStatus": "MLSW 36/0 (4.5)",
+   "isLive": true,
+   "isUpcoming": false,
+   "isComplete": false,
+   "isDelayed": false,
+   "isSuperOver": false,
+   "series": {
+    "id": 12677,
+    "name": "Womens Big Bash League 2026",
+    "desc": "Womens Big Bash League 2026"
+   },
+   "venue": {
+    "id": 122,
+    "name": "Junction Oval",
+    "city": "Melbourne",
+    "country": "Australia",
+    "timezone": "+11:00",
+    "latitude": "-37.856007",
+    "longitude": "144.980155",
+    "short": "Junction Oval, Melbourne"
+   },
+   "startTime": "2026-11-28T04:40:00.000Z",
+   "startTimeText": "28 Nov 2026, 10:10 AM IST",
+   "endTime": "2026-11-28T07:40:00.000Z",
+   "dayNight": false,
+   "dayNumber": null,
+   "year": 2026,
+   "hasScorecard": true,
+   "teams": [
+    {
+     "id": 359,
+     "name": "Melbourne Stars Women",
+     "shortName": "MLSW",
+     "icon": "http://127.0.0.1:8802/team-icon/824988/MLSW",
+     "isBatting": true,
+     "score": "31/0",
+     "overs": "4.1",
+     "innings": [
+      {
+       "runs": 31,
+       "wickets": 0,
+       "overs": "4.1",
+       "balls": 25,
+       "runRate": 7.44,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "31/0 (4.1)",
+       "displayShort": "31/0"
+      }
+     ]
+    },
+    {
+     "id": 358,
+     "name": "Melbourne Renegades Women",
+     "shortName": "MLRW",
+     "icon": "http://127.0.0.1:8802/team-icon/824986/MLRW",
+     "isBatting": false,
+     "score": null,
+     "overs": null,
+     "innings": []
+    }
+   ],
+   "toss": {
+    "winnerTeamId": 358,
+    "winnerTeamName": "Melbourne Renegades Women",
+    "winnerTeamShortName": "MLRW",
+    "decision": "BOWL",
+    "decisionText": "Bowling"
+   },
+   "result": null,
+   "playerOfMatch": [],
+   "playerOfSeries": [],
+   "inningsSummary": [
+    {
+     "inningsId": 1,
+     "team": {
+      "id": 359,
+      "name": "Melbourne Stars Women",
+      "shortName": "MLSW"
+     },
+     "score": {
+      "runs": 31,
+      "wickets": 0,
+      "overs": "4.1",
+      "balls": 25,
+      "runRate": 7.44,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "31/0 (4.1)",
+      "displayShort": "31/0"
+     }
+    }
+   ],
+   "live": {
+    "inningsId": 1,
+    "battingTeam": {
+     "id": 359,
+     "name": "Melbourne Stars Women",
+     "shortName": "MLSW"
+    },
+    "bowlingTeam": {
+     "id": 358,
+     "name": "Melbourne Renegades Women",
+     "shortName": "MLRW"
+    },
+    "score": {
+     "runs": 36,
+     "wickets": 0,
+     "overs": "4.5",
+     "balls": 29,
+     "runRate": 7.45,
+     "declared": false,
+     "followOn": false,
+     "revisedOvers": null,
+     "display": "36/0 (4.5)",
+     "displayShort": "36/0"
+    },
+    "target": null,
+    "partnership": {
+     "runs": 36,
+     "balls": 29,
+     "display": "36 (29)"
+    },
+    "lastWicket": null,
+    "batsmen": {
+     "striker": {
+      "id": 9114,
+      "name": "Meg Lanning",
+      "runs": 9,
+      "balls": 14,
+      "fours": 2,
+      "sixes": 0,
+      "strikeRate": 64.29,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 9145,
+      "name": "Amy Jones",
+      "runs": 25,
+      "balls": 15,
+      "fours": 5,
+      "sixes": 0,
+      "strikeRate": 166.67,
+      "isStriker": false
+     }
+    },
+    "bowlers": {
+     "striker": {
+      "id": 38741,
+      "name": "Milly Illingworth",
+      "overs": "0.5",
+      "maidens": 0,
+      "runs": 5,
+      "wickets": 0,
+      "economy": 6,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 12015,
+      "name": "Georgia Wareham",
+      "overs": "1",
+      "maidens": 0,
+      "runs": 13,
+      "wickets": 0,
+      "economy": 13,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": false
+     }
+    },
+    "recentBalls": [
+     "0",
+     "0",
+     "0",
+     "4",
+     "1"
+    ],
+    "recentPerformance": [],
+    "events": [],
+    "drs": null,
+    "test": null,
+    "updatedAt": "2026-11-28T05:00:25.000Z"
+   },
+   "winProbability": {
+    "team1": {
+     "id": 358,
+     "name": "Melbourne Renegades Women",
+     "shortName": "MLRW",
+     "percent": 49,
+     "colors": [
+      "#E23C3C",
+      "#E23C3C"
+     ]
+    },
+    "team2": {
+     "id": 359,
+     "name": "Melbourne Stars Women",
+     "shortName": "MLSW",
+     "percent": 51,
+     "colors": [
+      "#06A876",
+      "#06A876"
+     ]
+    },
+    "drawTiePercent": 0,
+    "updatedOver": 5,
+    "odds": {
+     "team1": 1.9,
+     "team2": 1.9,
+     "draw": null
+    }
+   }
+  }
+ }
+}

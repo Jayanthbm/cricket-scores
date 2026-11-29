@@ -1,0 +1,223 @@
+{
+ "success": true,
+ "v": 2,
+ "meta": {
+  "generatedAt": "2026-11-28T10:01:58.162Z",
+  "source": "cricbuzz",
+  "matchId": 175290,
+  "lastUpdated": "2026-11-28T10:01:54.000Z"
+ },
+ "data": {
+  "match": {
+   "id": 175290,
+   "format": "T20",
+   "formatLabel": "T20",
+   "matchDesc": "9th Match",
+   "matchType": "league",
+   "state": "LIVE",
+   "stateLabel": "Live",
+   "rawState": "In Progress",
+   "status": "Desert Vipers opt to bowl",
+   "shortStatus": "DV opt to bowl",
+   "isLive": true,
+   "isUpcoming": false,
+   "isComplete": false,
+   "isDelayed": false,
+   "isSuperOver": false,
+   "series": {
+    "id": 12037,
+    "name": "International League T20 2026",
+    "desc": "International League T20 2026"
+   },
+   "venue": {
+    "id": 94,
+    "name": "Zayed Cricket Stadium",
+    "city": "Abu Dhabi",
+    "country": "United Arab Emirates",
+    "timezone": "+04:00",
+    "latitude": "24.416138",
+    "longitude": "54.453566",
+    "short": "Zayed Cricket Stadium, Abu Dhabi"
+   },
+   "startTime": "2026-11-28T10:00:00.000Z",
+   "startTimeText": "28 Nov 2026, 03:30 PM IST",
+   "endTime": "2026-11-28T13:00:00.000Z",
+   "dayNight": false,
+   "dayNumber": null,
+   "year": 2026,
+   "hasScorecard": true,
+   "teams": [
+    {
+     "id": 1307,
+     "name": "MI Emirates",
+     "shortName": "MIE",
+     "icon": "http://127.0.0.1:8802/team-icon/824995/MIE",
+     "isBatting": true,
+     "score": "0/0",
+     "overs": "0",
+     "innings": [
+      {
+       "runs": 0,
+       "wickets": 0,
+       "overs": "0",
+       "balls": 0,
+       "runRate": 0,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "0/0 (0)",
+       "displayShort": "0/0"
+      }
+     ]
+    },
+    {
+     "id": 1326,
+     "name": "Desert Vipers",
+     "shortName": "DV",
+     "icon": "http://127.0.0.1:8802/team-icon/824994/DV",
+     "isBatting": false,
+     "score": null,
+     "overs": null,
+     "innings": []
+    }
+   ],
+   "toss": {
+    "winnerTeamId": 1326,
+    "winnerTeamName": "Desert Vipers",
+    "winnerTeamShortName": "DV",
+    "decision": "BOWL",
+    "decisionText": "Bowling"
+   },
+   "result": null,
+   "playerOfMatch": [],
+   "playerOfSeries": [],
+   "inningsSummary": [
+    {
+     "inningsId": 1,
+     "team": {
+      "id": 1307,
+      "name": "MI Emirates",
+      "shortName": "MIE"
+     },
+     "score": {
+      "runs": 0,
+      "wickets": 0,
+      "overs": "0",
+      "balls": 0,
+      "runRate": 0,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "0/0 (0)",
+      "displayShort": "0/0"
+     }
+    }
+   ],
+   "live": {
+    "inningsId": 1,
+    "battingTeam": {
+     "id": 1307,
+     "name": "MI Emirates",
+     "shortName": "MIE"
+    },
+    "bowlingTeam": {
+     "id": 1326,
+     "name": "Desert Vipers",
+     "shortName": "DV"
+    },
+    "score": {
+     "runs": 0,
+     "wickets": 0,
+     "overs": "0",
+     "balls": 0,
+     "runRate": 0,
+     "declared": false,
+     "followOn": false,
+     "revisedOvers": null,
+     "display": "0/0 (0)",
+     "displayShort": "0/0"
+    },
+    "target": null,
+    "partnership": {
+     "runs": 0,
+     "balls": 0,
+     "display": "0 (0)"
+    },
+    "lastWicket": null,
+    "batsmen": {
+     "striker": {
+      "id": 8116,
+      "name": "Kusal Perera",
+      "runs": 0,
+      "balls": 0,
+      "fours": 0,
+      "sixes": 0,
+      "strikeRate": 0,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 18987,
+      "name": "Muhammad Waseem",
+      "runs": 0,
+      "balls": 0,
+      "fours": 0,
+      "sixes": 0,
+      "strikeRate": 0,
+      "isStriker": false
+     }
+    },
+    "bowlers": {
+     "striker": {
+      "id": 6834,
+      "name": "David Payne",
+      "overs": "0",
+      "maidens": 0,
+      "runs": 0,
+      "wickets": 0,
+      "economy": 0,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": true
+     },
+     "nonStriker": null
+    },
+    "recentBalls": [],
+    "recentPerformance": [],
+    "events": [],
+    "drs": null,
+    "test": null,
+    "updatedAt": "2026-11-28T10:01:54.000Z"
+   },
+   "winProbability": {
+    "team1": {
+     "id": 1326,
+     "name": "Desert Vipers",
+     "shortName": "DV",
+     "percent": 57,
+     "colors": [
+      "#06A876",
+      "#06A876"
+     ]
+    },
+    "team2": {
+     "id": 1307,
+     "name": "MI Emirates",
+     "shortName": "MIE",
+     "percent": 43,
+     "colors": [
+      "#0090FF",
+      "#0090FF"
+     ]
+    },
+    "drawTiePercent": 0,
+    "updatedOver": 0,
+    "odds": {
+     "team1": 1.7,
+     "team2": 2.2,
+     "draw": null
+    }
+   }
+  }
+ }
+}

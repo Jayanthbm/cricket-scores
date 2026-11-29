@@ -1,0 +1,255 @@
+{
+ "success": true,
+ "v": 2,
+ "meta": {
+  "generatedAt": "2026-11-27T12:00:53.751Z",
+  "source": "cricbuzz",
+  "matchId": 175843,
+  "lastUpdated": "2026-11-27T12:00:49.000Z"
+ },
+ "data": {
+  "match": {
+   "id": 175843,
+   "format": "ODI",
+   "formatLabel": "ODI",
+   "matchDesc": "5th unofficial ODI",
+   "matchType": "domestic",
+   "state": "LIVE",
+   "stateLabel": "Live",
+   "rawState": "In Progress",
+   "status": "Zimbabwe A need 275 runs",
+   "shortStatus": "ZIMA 4/0 (1)",
+   "isLive": true,
+   "isUpcoming": false,
+   "isComplete": false,
+   "isDelayed": false,
+   "isSuperOver": false,
+   "series": {
+    "id": 13337,
+    "name": "Ireland A tour of Zimbabwe, 2026",
+    "desc": "Ireland A tour of Zimbabwe, 2026"
+   },
+   "venue": {
+    "id": 69,
+    "name": "Harare Sports Club",
+    "city": "Harare",
+    "country": "Zimbabwe",
+    "timezone": "+02:00",
+    "latitude": "-17.814114",
+    "longitude": "31.050962",
+    "short": "Harare Sports Club, Harare"
+   },
+   "startTime": "2026-11-27T07:30:00.000Z",
+   "startTimeText": "27 Nov 2026, 01:00 PM IST",
+   "endTime": "2026-11-27T14:30:00.000Z",
+   "dayNight": false,
+   "dayNumber": null,
+   "year": 2026,
+   "hasScorecard": true,
+   "teams": [
+    {
+     "id": 342,
+     "name": "Zimbabwe A",
+     "shortName": "ZIMA",
+     "icon": null,
+     "isBatting": true,
+     "score": "4/0",
+     "overs": "1",
+     "innings": [
+      {
+       "runs": 4,
+       "wickets": 0,
+       "overs": "1",
+       "balls": 6,
+       "runRate": 4,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "4/0 (1)",
+       "displayShort": "4/0"
+      }
+     ]
+    },
+    {
+     "id": 435,
+     "name": "Ireland A",
+     "shortName": "IREA",
+     "icon": null,
+     "isBatting": false,
+     "score": "278/9",
+     "overs": "50",
+     "innings": [
+      {
+       "runs": 278,
+       "wickets": 9,
+       "overs": "50",
+       "balls": 300,
+       "runRate": 5.56,
+       "declared": false,
+       "followOn": false,
+       "revisedOvers": null,
+       "display": "278/9 (50)",
+       "displayShort": "278/9"
+      }
+     ]
+    }
+   ],
+   "toss": {
+    "winnerTeamId": 342,
+    "winnerTeamName": "Zimbabwe A",
+    "winnerTeamShortName": "ZIMA",
+    "decision": "BOWL",
+    "decisionText": "Bowling"
+   },
+   "result": null,
+   "playerOfMatch": [],
+   "playerOfSeries": [],
+   "inningsSummary": [
+    {
+     "inningsId": 1,
+     "team": {
+      "id": 435,
+      "name": "Ireland A",
+      "shortName": "IREA"
+     },
+     "score": {
+      "runs": 278,
+      "wickets": 9,
+      "overs": "50",
+      "balls": 300,
+      "runRate": 5.56,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "278/9 (50)",
+      "displayShort": "278/9"
+     }
+    },
+    {
+     "inningsId": 2,
+     "team": {
+      "id": 342,
+      "name": "Zimbabwe A",
+      "shortName": "ZIMA"
+     },
+     "score": {
+      "runs": 4,
+      "wickets": 0,
+      "overs": "1",
+      "balls": 6,
+      "runRate": 4,
+      "declared": false,
+      "followOn": false,
+      "revisedOvers": null,
+      "display": "4/0 (1)",
+      "displayShort": "4/0"
+     }
+    }
+   ],
+   "live": {
+    "inningsId": 2,
+    "battingTeam": {
+     "id": 342,
+     "name": "Zimbabwe A",
+     "shortName": "ZIMA"
+    },
+    "bowlingTeam": {
+     "id": 435,
+     "name": "Ireland A",
+     "shortName": "IREA"
+    },
+    "score": {
+     "runs": 4,
+     "wickets": 0,
+     "overs": "1",
+     "balls": 6,
+     "runRate": 4,
+     "declared": false,
+     "followOn": false,
+     "revisedOvers": null,
+     "display": "4/0 (1)",
+     "displayShort": "4/0"
+    },
+    "target": {
+     "runs": 279,
+     "runsNeeded": 275,
+     "ballsRemaining": 294,
+     "requiredRunRate": 5.61,
+     "requiredRunsPerBall": null
+    },
+    "partnership": {
+     "runs": 4,
+     "balls": 6,
+     "display": "4 (6)"
+    },
+    "lastWicket": null,
+    "batsmen": {
+     "striker": {
+      "id": 1466928,
+      "name": "Brandon Senzere",
+      "runs": 2,
+      "balls": 2,
+      "fours": 0,
+      "sixes": 0,
+      "strikeRate": 100,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 47357,
+      "name": "Matthew Campbell",
+      "runs": 0,
+      "balls": 4,
+      "fours": 0,
+      "sixes": 0,
+      "strikeRate": 0,
+      "isStriker": false
+     }
+    },
+    "bowlers": {
+     "striker": {
+      "id": 11128,
+      "name": "Joshua Little",
+      "overs": "0",
+      "maidens": 0,
+      "runs": 0,
+      "wickets": 0,
+      "economy": 0,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": true
+     },
+     "nonStriker": {
+      "id": 54252,
+      "name": "Jordan Neill",
+      "overs": "1",
+      "maidens": 0,
+      "runs": 2,
+      "wickets": 0,
+      "economy": 2,
+      "dots": null,
+      "wides": null,
+      "noBalls": null,
+      "isStriker": false
+     }
+    },
+    "recentBalls": [
+     "0",
+     "0",
+     "L1",
+     "2",
+     "L1",
+     "0"
+    ],
+    "recentPerformance": [],
+    "events": [
+     "over-break"
+    ],
+    "drs": null,
+    "test": null,
+    "updatedAt": "2026-11-27T12:00:49.000Z"
+   },
+   "winProbability": null
+  }
+ }
+}
