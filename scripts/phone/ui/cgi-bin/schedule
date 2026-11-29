@@ -51,6 +51,7 @@ add|edit)
 	[ -z "$BFOR" ] && BFOR=900
 	validate
 	build
+	rm -f "$DIR/run/$ID.stop"
 	if [ "$ACTION" = add ]; then
 		printf '%s\n' "$NEW" >> "$WL"
 	else
@@ -66,6 +67,7 @@ add|edit)
 del)
 	TMP="$DIR/tmp/watchlist.$$"
 	if num "$LINE"; then
+		ID=$(awk -v n="$LINE" '/^[[:space:]]*#/ || NF == 0 { next } { c++; if (c == n) { print $1; exit } }' "$WL")
 		awk -v n="$LINE" '
 			/^[[:space:]]*#/ || NF == 0 { print; next }
 			{ c++; if (c == n) next; print }
@@ -75,6 +77,7 @@ del)
 		num "$ID" || fail 'need line or id'
 		awk -v id="$ID" -v d="$DATE" '{ n=split($0,a," "); if (a[1]==id && a[8]==d) next; print }' "$WL" > "$TMP" && mv "$TMP" "$WL"
 	fi
+	[ -n "$ID" ] && rm -f "$DIR/run/$ID.stop"
 	ok
 	;;
 stop)
@@ -88,6 +91,25 @@ stop)
 		kill -0 "$P" 2>/dev/null && kill -9 "$P" 2>/dev/null
 	fi
 	rm -f "$PIDF"
+	# Remember the stop until the window closes, otherwise the watchdog re-arms it.
+	STOP_E=
+	while read -r LID LS LE LB LF LBF LM LD; do
+		[ "$LID" = "$ID" ] || continue
+		D=${LD:-$TODAY}
+		S=$(date -d "$D $LS:00" +%s 2>/dev/null)
+		E=$(date -d "$D $LE:00" +%s 2>/dev/null)
+		[ -n "$S" ] && [ -n "$E" ] || continue
+		[ "$E" -le "$S" ] && E=$((E + 86400))
+		STOP_E=$E
+		break
+	done < "$WL"
+	[ -n "$STOP_E" ] && printf '%s\n' "$STOP_E" > "$DIR/run/$ID.stop"
+	ok
+	;;
+resume)
+	ID=$(get id)
+	num "$ID" || fail 'id must be numeric'
+	rm -f "$DIR/run/$ID.stop"
 	ok
 	;;
 *)

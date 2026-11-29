@@ -116,6 +116,9 @@
 				background: var(--card);
 				backdrop-filter: blur(8px);
 			}
+			.job.stopped {
+				opacity: 0.72;
+			}
 			.job.running {
 				border-color: rgba(124, 240, 176, 0.45);
 			}
@@ -419,17 +422,17 @@
 					jobsEl.append(el('div', 'empty', 'no windows scheduled'));
 					return;
 				}
-				// live first, then due, then upcoming by soonest start, then finished with the most recent first
-				const rank = (j) => (j.running ? 0 : j.state === 'due' ? 1 : j.startEpoch > d.epoch ? 2 : 3);
+				// live, due, upcoming by soonest start, stopped, then finished with the most recent first
+				const rank = (j) => (j.running ? 0 : j.state === 'due' ? 1 : j.state === 'stopped' ? 3 : j.startEpoch > d.epoch ? 2 : 4);
 				const ordered = [...d.jobs].sort((a, b) => {
 					const ra = rank(a);
 					const rb = rank(b);
 					if (ra !== rb) return ra - rb;
-					if (ra === 3) return b.endEpoch - a.endEpoch;
+					if (ra >= 3) return b.endEpoch - a.endEpoch;
 					return a.startEpoch - b.startEpoch || a.line - b.line;
 				});
 				for (const j of ordered) {
-					const card = el('div', 'job' + (j.running ? ' running' : j.state === 'due' ? ' due' : ''));
+					const card = el('div', 'job' + (j.running ? ' running' : j.state === 'due' ? ' due' : j.state === 'stopped' ? ' stopped' : ''));
 					const top = el('div', 'top');
 					top.append(el('span', 'id', j.id));
 					if (j.note) top.append(el('span', 'note', j.note));
@@ -441,18 +444,24 @@
 					card.append(cad);
 					if (j.trace) card.append(el('div', 'trace', j.trace));
 					const acts = el('div', 'actions');
-					const edit = el('button', 'ghost', 'edit');
-					edit.onclick = () => startEdit(j);
-					const del = el('button', 'danger', 'remove');
-					del.onclick = () => {
-						if (confirm('remove ' + j.id + '?')) act({ action: 'del', line: j.line });
-					};
-					acts.append(edit, del);
 					if (j.running) {
 						const stop = el('button', 'ghost', 'stop now');
 						stop.onclick = () => act({ action: 'stop', id: j.id });
 						acts.append(stop);
+					} else if (j.state === 'stopped') {
+						const resume = el('button', 'ghost', 'resume');
+						resume.onclick = () => act({ action: 'resume', id: j.id });
+						acts.append(resume);
+					} else {
+						const edit = el('button', 'ghost', 'edit');
+						edit.onclick = () => startEdit(j);
+						acts.append(edit);
 					}
+					const del = el('button', 'danger', 'remove');
+					del.onclick = () => {
+						if (confirm('remove ' + j.id + '?')) act({ action: 'del', line: j.line });
+					};
+					acts.append(del);
 					card.append(acts);
 					jobsEl.append(card);
 				}

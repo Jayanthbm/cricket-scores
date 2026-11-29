@@ -31,6 +31,10 @@ while :; do
       if [ -z "$DATE" ] && [ "$E" -le "$NOW" ]; then S=$((S + 86400)); E=$((E + 86400)); fi
       [ "$E" -lt "$S" ] && E=$((E + 86400))
       [ "$NOW" -lt "$S" ] || [ "$NOW" -gt "$E" ] && continue
+      if [ -f "$DIR/run/$ID.stop" ]; then
+        SE=$(cat "$DIR/run/$ID.stop" 2>/dev/null)
+        [ -n "$SE" ] && [ "$NOW" -lt "$SE" ] && continue
+      fi
       PIDF="$DIR/run/$ID.pid"
       if alive_with "$PIDF" 'watch\.sh'; then continue; fi
       echo "$(date +%H:%M:%S) restarting $ID" >> "$DIR/log/watchdog.log"

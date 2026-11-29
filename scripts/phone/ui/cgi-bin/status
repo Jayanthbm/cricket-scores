@@ -21,10 +21,16 @@ while read -r ID START END BASE FAST BFOR NOTE DATE; do
 	[ -z "$S" ] && continue
 	[ -z "$DATE" ] && [ "$E" -le "$NOW" ] && { S=$((S + 86400)); E=$((E + 86400)); }
 	[ "$E" -lt "$S" ] && E=$((E + 86400))
+	STOPPED=0
+	if [ -f "$DIR/run/$ID.stop" ]; then
+		SE=$(cat "$DIR/run/$ID.stop" 2>/dev/null)
+		[ -n "$SE" ] && [ "$NOW" -lt "$SE" ] && STOPPED=1
+	fi
 	PID=$(cat "$DIR/run/$ID.pid" 2>/dev/null)
 	RUN=0
-	if [ -n "$PID" ] && kill -0 "$PID" 2>/dev/null && tr '\0' ' ' < "/proc/$PID/cmdline" 2>/dev/null | grep -q 'watch\.sh'; then RUN=1; fi
-	if [ -n "$DATE" ] && [ "$DATE" != "$TODAY" ]; then ST="dated $DATE"
+	if [ "$STOPPED" = 0 ] && [ -n "$PID" ] && kill -0 "$PID" 2>/dev/null && tr '\0' ' ' < "/proc/$PID/cmdline" 2>/dev/null | grep -q 'watch\.sh'; then RUN=1; fi
+	if [ "$STOPPED" = 1 ]; then ST="stopped"
+	elif [ -n "$DATE" ] && [ "$DATE" != "$TODAY" ]; then ST="dated $DATE"
 	elif [ "$RUN" = 1 ]; then ST="running"
 	elif [ "$NOW" -lt "$S" ]; then ST="in $(((S - NOW + 59) / 60))m"
 	elif [ "$NOW" -gt "$E" ]; then ST="window passed"

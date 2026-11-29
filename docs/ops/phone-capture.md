@@ -38,11 +38,13 @@ because the network is trusted. `adb forward tcp:18080 tcp:8080` still works
 if you want the laptop without relying on the phone's IP.
 
 It lists every watchlist line with its computed state (running, due, starts
-in Nm, window passed, dated), the pid, the last trace/log line, watchdog
-heartbeat age and disk use; refreshes every 15 s. The form appends a
-watchlist line, `remove` deletes by id+date, and `stop now` kills a running
-watcher (the watchdog will re-arm it while the line is still inside its
-window, so remove is the real stop).
+in Nm, stopped, window passed, dated), the pid, the last trace/log line,
+watchdog heartbeat age and disk use; refreshes every 3 s. The form appends a
+watchlist line, and `remove` deletes by id+date. `stop now` kills the watcher
+and leaves a marker in `run/<id>.stop` until the window ends, so the watchdog
+does not re-arm it; a stopped row offers `resume` and `remove` instead of
+`edit`, and resume clears the marker for the watchdog to pick up within a
+minute.
 
 The watchdog starts httpd whenever `run/httpd.pid` is dead, so the page
 comes back after a reboot without touching the boot hook. Start it by hand
