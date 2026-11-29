@@ -195,18 +195,19 @@ _transition_, which cannot be observed from a finished match.
 
 ## What is scheduled
 
-| When (IST)                                        | What                                 | Covers                                                                               |
-| ------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------ |
-| Sat 29 Nov, 03:25-13:00 (stopped at day 3 stumps) | 161296, Test day 3                   | day start, dayNumber 2->3, lunch, tea, NZ 2nd innings, day 3 stumps 133/3 (lead 243) |
-| Sun 30 Nov, 03:25-11:20 (armed, dated)            | 161296, Test day 4                   | day start 3->4, day 4 stumps, live declaration if NZ declares                        |
-| Mon 01 Dec, 03:25-11:20 (armed, dated)            | 161296, Test day 5                   | day 5 stumps or the result; drop the line if day 4 finishes the match                |
-| Sat 29 Nov, 15:10-23:30 (armed, dated)            | 177218, ACC Rising Stars Final (ODI) | ODI innings break, target at the break, chase start, DLS only if it rains            |
-| Sat 29 Nov, 13:45-18:00 (armed, dated)            | 151363, AUS v ENG 4th T20I           | T20 innings break, target at the break, chase start; DLS only if it rains            |
-| Wed 03 Dec, 16:15-20:15 (armed, dated)            | 179479, Super 90 League, 1st match   | whether it is really T20 or 90 balls; toss, live, innings break                      |
-| Thu 04 Dec, 13:15-17:15 (armed, dated)            | 179487, Super 90 League, 2nd match   | second sample of the format, innings break                                           |
-| next tied match                                   | any match that reaches a super over  | the tie -> super-over transition (field shape already closed by 115165 + 175290)     |
-| next IPL / WPL fixture                            | strategic timeout                    | whether upstream surfaces the timeout at all, and in which field                     |
-| next T10 / Hundred / Sixes fixture                | any live match                       | the entire live surface of those three formats                                       |
+| When (IST)                                        | What                                     | Covers                                                                               |
+| ------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------ |
+| Sat 29 Nov, 03:25-13:00 (stopped at day 3 stumps) | 161296, Test day 3                       | day start, dayNumber 2->3, lunch, tea, NZ 2nd innings, day 3 stumps 133/3 (lead 243) |
+| Sun 30 Nov, 03:25-11:20 (armed, dated)            | 161296, Test day 4                       | day start 3->4, day 4 stumps, live declaration if NZ declares                        |
+| Mon 01 Dec, 03:25-11:20 (armed, dated)            | 161296, Test day 5                       | day 5 stumps or the result; drop the line if day 4 finishes the match                |
+| Sat 29 Nov, 15:10-23:30 (armed, dated)            | 177218, ACC Rising Stars Final (ODI)     | ODI innings break, target at the break, chase start, DLS only if it rains            |
+| Sat 29 Nov, 13:45-18:00 (armed, dated)            | 151363, AUS v ENG 4th T20I               | T20 innings break, target at the break, chase start; DLS only if it rains            |
+| Tue 01 Dec, 17:00-00:30 (armed, dated)            | 147972, SA v BAN 1st ODI (international) | ODI innings break, target at break, chase start, powerplay; DLS only if it rains     |
+| Wed 03 Dec, 16:15-20:15 (armed, dated)            | 179479, Super 90 League, 1st match       | whether it is really T20 or 90 balls; toss, live, innings break                      |
+| Thu 04 Dec, 13:15-17:15 (armed, dated)            | 179487, Super 90 League, 2nd match       | second sample of the format, innings break                                           |
+| next tied match                                   | any match that reaches a super over      | the tie -> super-over transition (field shape already closed by 115165 + 175290)     |
+| next IPL / WPL fixture                            | strategic timeout                        | whether upstream surfaces the timeout at all, and in which field                     |
+| next T10 / Hundred / Sixes fixture                | any live match                           | the entire live surface of those three formats                                       |
 
 One-off fixtures carry a trailing `YYYY-MM-DD`: the watcher exits on any other
 day, so a league match does not poll an empty window for a week. The Test line
