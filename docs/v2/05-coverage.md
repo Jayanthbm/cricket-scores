@@ -141,7 +141,7 @@ Every row still open, filtered out of the table above.
 | ODI         | Powerplay in a rain-reduced innings          | yes          | implied by 161245, not asserted                                                                                                               |
 | T20         | Tie + super over                             | yes          | field shape closed by 115165 + 175290; only the live tie -> super-over transition remains                                                     |
 | T20         | Abandoned mid-innings                        | yes          | only pre-match abandonment captured                                                                                                           |
-| T20         | Target populated at innings break            | yes          | 175290 carried "need 187" in status only                                                                                                      |
+| T20         | Target populated at innings break            | yes          | 175290 carried "need 187" in status only; next chance 151363 (29 Nov, 13:45 IST)                                                              |
 | T20         | Super 90 League - real ball limit            | yes          | 179479 (Dec 3, 16:30 IST): upstream labels it T20 and the series page says "24 T20s"; a 90-ball innings would make it its own format, not T20 |
 | T20         | Strategic timeout (IPL / WPL only)           | yes          | mid-innings ~2.5 min pause; check whether upstream says anything in state/status (SIG includes status, so any change is captured)             |
 | T10         | Toss                                         | yes          | any live match                                                                                                                                |
@@ -201,6 +201,7 @@ _transition_, which cannot be observed from a finished match.
 | Sun 30 Nov, 03:25-11:20 (armed, dated)            | 161296, Test day 4                   | day start 3->4, day 4 stumps, live declaration if NZ declares                        |
 | Mon 01 Dec, 03:25-11:20 (armed, dated)            | 161296, Test day 5                   | day 5 stumps or the result; drop the line if day 4 finishes the match                |
 | Sat 29 Nov, 15:10-23:30 (armed, dated)            | 177218, ACC Rising Stars Final (ODI) | ODI innings break, target at the break, chase start, DLS only if it rains            |
+| Sat 29 Nov, 13:45-18:00 (armed, dated)            | 151363, AUS v ENG 4th T20I           | T20 innings break, target at the break, chase start; DLS only if it rains            |
 | Wed 03 Dec, 16:15-20:15 (armed, dated)            | 179479, Super 90 League, 1st match   | whether it is really T20 or 90 balls; toss, live, innings break                      |
 | Thu 04 Dec, 13:15-17:15 (armed, dated)            | 179487, Super 90 League, 2nd match   | second sample of the format, innings break                                           |
 | next tied match                                   | any match that reaches a super over  | the tie -> super-over transition (field shape already closed by 115165 + 175290)     |
