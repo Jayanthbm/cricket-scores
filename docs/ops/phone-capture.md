@@ -102,14 +102,38 @@ is 1 line per ball-ish event instead of 4-12 per minute.
 
 ## Survival measures, and what each protects against
 
-| measure                                       | protects against                 |
-| --------------------------------------------- | -------------------------------- |
-| `setsid nohup`                                | adb shell exit / USB unplug      |
-| `/sys/power/wake_lock`                        | CPU sleeping with the screen off |
-| `dumpsys deviceidle disable`                  | Doze freezing the network        |
-| `settings_enable_monitor_phantom_procs false` | Android 12 killing child shells  |
-| watchdog every 5 min                          | crash, OOM, accidental kill      |
-| Magisk `service.d` hook                       | reboot                           |
+| measure                                       | protects against                                    |
+| --------------------------------------------- | --------------------------------------------------- |
+| `setsid nohup`                                | adb shell exit / USB unplug                         |
+| `/sys/power/wake_lock`                        | CPU sleeping with the screen off                    |
+| `dumpsys deviceidle disable`                  | Doze freezing the network                           |
+| `settings_enable_monitor_phantom_procs false` | Android 12 killing child shells                     |
+| watchdog every 5 min                          | crash, OOM, accidental kill, stale pid after reboot |
+| Magisk `service.d` hook                       | reboot                                              |
+| stop escalates SIGTERM to SIGKILL             | a shell ignoring SIGTERM in `sleep`                 |
+
+A reboot is the one case capture cannot ride through seamlessly. The hook
+fires about 20 s after boot, takes the wake lock and starts the watchdog; the
+watchdog re-arms any window dated today whose end has not passed, so a watcher
+that was running resumes within seconds of the hook. What is lost is the
+reboot itself: polls stop while the phone is down, and a transition that
+starts and ends inside that gap is never seen. Trace files show it as a jump
+in epochs; nothing is backfilled. A dated line is skipped once the phone's
+date is past it, so a window ending after midnight (147972 runs to 00:30) can
+only be restarted before midnight - the running watcher itself does cross
+midnight.
+
+WiFi loss needs no restart. The watcher keeps looping; a failed poll logs
+`<epoch> http 000/000` and sleeps its cadence, and the next good payload is
+compared with the last signal recorded before the outage, so the net change
+is captured and the fast burst still fires. If the phone rejoins with a new
+address the LAN bookmark changes, but httpd is bound to `0.0.0.0` and needs no
+action.
+
+Liveness after a reboot uses the pid files, and a pid can be reused. Every
+check therefore also matches `/proc/<pid>/cmdline` (`watch.sh`, `httpd`,
+`watchdog.sh`): a stale file cannot suppress a restart or mark a dead window
+as running, and "stop now" cannot kill an unrelated process.
 
 ## Root over WiFi, and why the watcher does not need it
 

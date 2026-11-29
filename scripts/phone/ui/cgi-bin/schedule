@@ -81,7 +81,12 @@ stop)
 	ID=$(get id)
 	num "$ID" || fail 'id must be numeric'
 	PIDF="$DIR/run/$ID.pid"
-	[ -f "$PIDF" ] && kill "$(cat "$PIDF")" 2>/dev/null
+	P=$(cat "$PIDF" 2>/dev/null)
+	if [ -n "$P" ] && kill -0 "$P" 2>/dev/null && tr '\0' ' ' < "/proc/$P/cmdline" 2>/dev/null | grep -q 'watch\.sh'; then
+		kill "$P" 2>/dev/null
+		sleep 1
+		kill -0 "$P" 2>/dev/null && kill -9 "$P" 2>/dev/null
+	fi
 	rm -f "$PIDF"
 	ok
 	;;

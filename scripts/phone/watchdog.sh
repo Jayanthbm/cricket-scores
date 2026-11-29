@@ -2,6 +2,16 @@
 # watchdog.sh - restarts any watch window that should be running but is not.
 DIR=/data/local/tmp/cap
 WL="$DIR/watchlist"
+# A pid file alone is not proof of life after a reboot: the pid may have been
+# reused. Match the process command line as well.
+alive_with() {
+	[ -f "$1" ] || return 1
+	local P
+	P=$(cat "$1" 2>/dev/null)
+	[ -n "$P" ] || return 1
+	kill -0 "$P" 2>/dev/null || return 1
+	tr '\0' ' ' < "/proc/$P/cmdline" 2>/dev/null | grep -q "$2"
+}
 echo $$ > "$DIR/run/watchdog.pid"
 while :; do
   echo "$(date +%s) alive" >> "$DIR/log/watchdog-heartbeat.log"
@@ -19,13 +29,13 @@ while :; do
       [ "$E" -lt "$S" ] && E=$((E + 86400))
       [ "$NOW" -lt "$S" ] || [ "$NOW" -gt "$E" ] && continue
       PIDF="$DIR/run/$ID.pid"
-      if [ -f "$PIDF" ] && kill -0 "$(cat "$PIDF")" 2>/dev/null; then continue; fi
+      if alive_with "$PIDF" 'watch\.sh'; then continue; fi
       echo "$(date +%H:%M:%S) restarting $ID" >> "$DIR/log/watchdog.log"
       setsid nohup "$DIR/watch.sh" "$ID" "$START" "$END" "${BASE:-60}" "${FAST:-8}" "${BFOR:-600}" "$DATE" >> "$DIR/log/$ID.log" 2>&1 &
     done < "$WL"
   fi
   # Keep the localhost capture UI up; harmless when busybox is absent.
-  if [ -x "$DIR/bin/busybox" ] && ! { [ -f "$DIR/run/httpd.pid" ] && kill -0 "$(cat "$DIR/run/httpd.pid")" 2>/dev/null; }; then
+  if [ -x "$DIR/bin/busybox" ] && ! alive_with "$DIR/run/httpd.pid" 'httpd'; then
     setsid nohup "$DIR/bin/busybox" httpd -f -p 0.0.0.0:8080 -h "$DIR/ui" >> "$DIR/log/httpd.log" 2>&1 &
     echo $! > "$DIR/run/httpd.pid"
   fi

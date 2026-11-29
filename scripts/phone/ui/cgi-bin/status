@@ -23,7 +23,7 @@ while read -r ID START END BASE FAST BFOR NOTE DATE; do
 	[ "$E" -lt "$S" ] && E=$((E + 86400))
 	PID=$(cat "$DIR/run/$ID.pid" 2>/dev/null)
 	RUN=0
-	[ -n "$PID" ] && kill -0 "$PID" 2>/dev/null && RUN=1
+	if [ -n "$PID" ] && kill -0 "$PID" 2>/dev/null && tr '\0' ' ' < "/proc/$PID/cmdline" 2>/dev/null | grep -q 'watch\.sh'; then RUN=1; fi
 	if [ -n "$DATE" ] && [ "$DATE" != "$TODAY" ]; then ST="dated $DATE"
 	elif [ "$RUN" = 1 ]; then ST="running"
 	elif [ "$NOW" -lt "$S" ]; then ST="in $(((S - NOW + 59) / 60))m"

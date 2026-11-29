@@ -22,7 +22,7 @@ case "$cmd" in
     ;;
   stop)
     which=${2:-all}
-    adb shell "if [ '$which' = all ]; then pkill -f '$DIR/watch.sh'; rm -f $DIR/run/*.pid; else kill \$(cat $DIR/run/$which.pid) 2>/dev/null; rm -f $DIR/run/$which.pid; fi; echo stopped $which"
+    adb shell "if [ '$which' = all ]; then pkill -9 -f '$DIR/watch.sh'; rm -f $DIR/run/*.pid; else P=\$(cat $DIR/run/$which.pid 2>/dev/null); kill \$P 2>/dev/null; sleep 1; kill -9 \$P 2>/dev/null; rm -f $DIR/run/$which.pid; fi; echo stopped $which"
     ;;
   pull)
     mkdir -p "$LOCAL"
