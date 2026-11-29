@@ -24,5 +24,10 @@ while :; do
       setsid nohup "$DIR/watch.sh" "$ID" "$START" "$END" "${BASE:-60}" "${FAST:-8}" "${BFOR:-600}" "$DATE" >> "$DIR/log/$ID.log" 2>&1 &
     done < "$WL"
   fi
+  # Keep the localhost capture UI up; harmless when busybox is absent.
+  if [ -x "$DIR/bin/busybox" ] && ! { [ -f "$DIR/run/httpd.pid" ] && kill -0 "$(cat "$DIR/run/httpd.pid")" 2>/dev/null; }; then
+    setsid nohup "$DIR/bin/busybox" httpd -f -p 127.0.0.1:8080 -h "$DIR/ui" >> "$DIR/log/httpd.log" 2>&1 &
+    echo $! > "$DIR/run/httpd.pid"
+  fi
   sleep 300
 done

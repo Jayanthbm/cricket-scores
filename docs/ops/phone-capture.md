@@ -21,10 +21,30 @@ charger survives laptop sleep, session restarts and USB disconnects.
   raw/<id>/<ts>-{ls,sc}.json.gz   the two upstream payloads for that change
   log/              per-match log, watchdog log, heartbeat
   run/<id>.pid      pid files, also used as the liveness check
+  bin/busybox       static busybox 1.34.1, only for the local httpd
+  ui/               localhost page + CGI (index.html, cgi-bin/status, cgi-bin/schedule)
 ```
 
 `/data/adb/service.d/99-capture.sh` re-arms everything on boot: disables doze,
 takes the PM wakelock, turns off the phantom-process killer, starts the watchdog.
+
+## Phone UI
+
+`ui/` is served by the static busybox on `127.0.0.1:8080` only; open
+`http://127.0.0.1:8080` in the phone's browser. Nothing is exposed to the
+LAN, so the page works with WiFi off and cannot be reached from another
+device.
+
+It lists every watchlist line with its computed state (running, due, starts
+in Nm, window passed, dated), the pid, the last trace/log line, watchdog
+heartbeat age and disk use; refreshes every 15 s. The form appends a
+watchlist line, `remove` deletes by id+date, and `stop now` kills a running
+watcher (the watchdog will re-arm it while the line is still inside its
+window, so remove is the real stop).
+
+The watchdog starts httpd whenever `run/httpd.pid` is dead, so the page
+comes back after a reboot without touching the boot hook. Start it by hand
+with `sh ui/start.sh`.
 
 ## Host commands
 

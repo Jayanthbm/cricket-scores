@@ -1,0 +1,38 @@
+#!/system/bin/sh
+# CGI: current watcher jobs as JSON.
+DIR=/data/local/tmp/cap
+NOW=$(date +%s)
+TODAY=$(date +%Y-%m-%d)
+HB=$(tail -1 "$DIR/log/watchdog-heartbeat.log" 2>/dev/null | cut -d' ' -f1)
+case "$HB" in ''|*[!0-9]*) HB=$NOW ;; esac
+AGE=$((NOW - HB))
+DISK=$(du -sh "$DIR" 2>/dev/null | cut -f1)
+esc() { printf '%s' "$1" | tr -d '\r\n' | sed 's/\\/\\\\/g; s/"/\\"/g'; }
+
+printf 'Content-Type: application/json\r\nCache-Control: no-store\r\n\r\n'
+printf '{"now":"%s","epoch":%s,"heartbeatAge":%s,"disk":"%s","jobs":[' "$(date +%H:%M:%S)" "$NOW" "$AGE" "$DISK"
+FIRST=1
+while read -r ID START END BASE FAST BFOR NOTE DATE; do
+	case "$ID" in ''|\#*) continue ;; esac
+	DAY=${DATE:-$TODAY}
+	S=$(date -d "$DAY $START:00" +%s 2>/dev/null)
+	E=$(date -d "$DAY $END:00" +%s 2>/dev/null)
+	[ -z "$S" ] && continue
+	[ -z "$DATE" ] && [ "$E" -le "$NOW" ] && { S=$((S + 86400)); E=$((E + 86400)); }
+	[ "$E" -lt "$S" ] && E=$((E + 86400))
+	PID=$(cat "$DIR/run/$ID.pid" 2>/dev/null)
+	RUN=0
+	[ -n "$PID" ] && kill -0 "$PID" 2>/dev/null && RUN=1
+	if [ -n "$DATE" ] && [ "$DATE" != "$TODAY" ]; then ST="dated $DATE"
+	elif [ "$RUN" = 1 ]; then ST="running"
+	elif [ "$NOW" -lt "$S" ]; then ST="starts in $(((S - NOW + 59) / 60))m"
+	elif [ "$NOW" -gt "$E" ]; then ST="window passed"
+	else ST="due"; fi
+	TR=$(tail -1 "$DIR/trace/$ID.jsonl" 2>/dev/null)
+	LG=$(tail -1 "$DIR/log/$ID.log" 2>/dev/null)
+	[ "$FIRST" = 1 ] || printf ','
+	FIRST=0
+	printf '{"id":"%s","start":"%s","end":"%s","base":%s,"fast":%s,"burst":%s,"note":"%s","date":"%s","state":"%s","running":%s,"pid":%s,"trace":"%s","log":"%s"}' \
+		"$(esc "$ID")" "$(esc "$START")" "$(esc "$END")" "${BASE:-0}" "${FAST:-0}" "${BFOR:-0}" "$(esc "$NOTE")" "$(esc "$DATE")" "$(esc "$ST")" "$RUN" "${PID:-0}" "$(esc "$TR")" "$(esc "$LG")"
+done < "$DIR/watchlist"
+printf ']}\n'
