@@ -48,6 +48,17 @@ The watchdog starts httpd whenever `run/httpd.pid` is dead, so the page
 comes back after a reboot without touching the boot hook. Start it by hand
 with `sh ui/start.sh`.
 
+The page polls every 3 s; there is no refresh button. Scheduling uses the
+native date picker (today or later) and time pickers, and base/fast/burst
+have presets but still accept any number. `edit` loads a row into the form
+and rewrites that line in place, so duplicate match ids are safe. Editing a
+running watcher does not change its current arguments: stop it and let the
+watchdog re-arm with the new line.
+
+Chrome on macOS may not reach the phone's LAN address until the browser is
+allowed in System Settings -> Privacy & Security -> Local Network; the adb
+forward on 127.0.0.1:18080 works without that permission.
+
 ## Host commands
 
 ```bash
