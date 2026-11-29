@@ -50,9 +50,11 @@ with `sh ui/start.sh`.
 
 Windows are ordered by the clock, not by insertion: live first, then due, then
 upcoming by soonest start, then finished with the most recent first. The page
-polls every 3 s; there is no refresh button. Scheduling uses the
-native date picker (today or later) and time pickers, and base/fast/burst
-have presets but still accept any number. `edit` loads a row into the form
+polls every 3 s; there is no refresh button. Scheduling takes a start date
+(today or later, blank for a daily slot), a start time and an end time; the
+form shows the computed end date, rolling to the next day when the end time is
+before the start, plus the window length. base/fast/burst have presets but
+still accept any number. `edit` loads a row into the form
 and rewrites that line in place, so duplicate match ids are safe. Editing a
 running watcher does not change its current arguments: stop it and let the
 watchdog re-arm with the new line.
@@ -102,15 +104,15 @@ is 1 line per ball-ish event instead of 4-12 per minute.
 
 ## Survival measures, and what each protects against
 
-| measure                                       | protects against                                    |
-| --------------------------------------------- | --------------------------------------------------- |
-| `setsid nohup`                                | adb shell exit / USB unplug                         |
-| `/sys/power/wake_lock`                        | CPU sleeping with the screen off                    |
-| `dumpsys deviceidle disable`                  | Doze freezing the network                           |
-| `settings_enable_monitor_phantom_procs false` | Android 12 killing child shells                     |
-| watchdog every 5 min                          | crash, OOM, accidental kill, stale pid after reboot |
-| Magisk `service.d` hook                       | reboot                                              |
-| stop escalates SIGTERM to SIGKILL             | a shell ignoring SIGTERM in `sleep`                 |
+| measure                                       | protects against                                                                              |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `setsid nohup`                                | adb shell exit / USB unplug                                                                   |
+| `/sys/power/wake_lock`                        | CPU sleeping with the screen off                                                              |
+| `dumpsys deviceidle disable`                  | Doze freezing the network                                                                     |
+| `settings_enable_monitor_phantom_procs false` | Android 12 killing child shells                                                               |
+| watchdog every 60 s                           | crash, OOM, accidental kill, stale pid after reboot; arms a start-time window within a minute |
+| Magisk `service.d` hook                       | reboot                                                                                        |
+| stop escalates SIGTERM to SIGKILL             | a shell ignoring SIGTERM in `sleep`                                                           |
 
 A reboot is the one case capture cannot ride through seamlessly. The hook
 fires about 20 s after boot, takes the wake lock and starts the watchdog; the

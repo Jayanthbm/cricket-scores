@@ -13,8 +13,11 @@ alive_with() {
 	tr '\0' ' ' < "/proc/$P/cmdline" 2>/dev/null | grep -q "$2"
 }
 echo $$ > "$DIR/run/watchdog.pid"
+N=0
 while :; do
-  echo "$(date +%s) alive" >> "$DIR/log/watchdog-heartbeat.log"
+  N=$((N + 1))
+  # Beat every five cycles so the UI's staleness check still sees 300 s.
+  [ $((N % 5)) -eq 1 ] && echo "$(date +%s) alive" >> "$DIR/log/watchdog-heartbeat.log"
   if [ -f "$WL" ]; then
     while read -r ID START END BASE FAST BFOR NOTE DATE; do
       [ -z "$ID" ] && continue
@@ -39,5 +42,5 @@ while :; do
     setsid nohup "$DIR/bin/busybox" httpd -f -p 0.0.0.0:8080 -h "$DIR/ui" >> "$DIR/log/httpd.log" 2>&1 &
     echo $! > "$DIR/run/httpd.pid"
   fi
-  sleep 300
+  sleep 60
 done

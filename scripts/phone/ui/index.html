@@ -301,6 +301,13 @@
 				border-color: #6b3030;
 				color: #ffc9c9;
 			}
+			.hint {
+				grid-column: 1 / -1;
+				margin: -2px 0 2px;
+				color: var(--muted);
+				font-size: 12px;
+				min-height: 15px;
+			}
 			@media (max-width: 460px) {
 				.grid {
 					grid-template-columns: 1fr;
@@ -323,9 +330,10 @@
 				<h3 id="formTitle">schedule a window</h3>
 				<div class="grid">
 					<label>match id<input name="id" inputmode="numeric" placeholder="161296" required /></label>
-					<label>date (blank = daily)<input name="date" type="date" /></label>
-					<label>start<input name="start" type="time" value="03:25" required /></label>
-					<label>end<input name="end" type="time" value="11:20" required /></label>
+					<label>start date (blank = daily)<input name="date" type="date" /></label>
+					<label>start time<input name="start" type="time" value="03:25" required /></label>
+					<label>end time<input name="end" type="time" value="11:20" required /></label>
+					<p class="hint" id="when"></p>
 					<label>base seconds<input name="base" list="bases" value="300" inputmode="numeric" /></label>
 					<label>fast seconds<input name="fast" list="fasts" value="60" inputmode="numeric" /></label>
 					<label>burst seconds<input name="burst" list="bursts" value="900" inputmode="numeric" /></label>
@@ -462,6 +470,29 @@
 				}
 			}
 
+			function updateWhen() {
+				const f = form.elements;
+				const out = document.getElementById('when');
+				const d = f.date.value;
+				const s = f.start.value;
+				const e = f.end.value;
+				if (!s || !e) {
+					out.textContent = '';
+					return;
+				}
+				const fmt = (dt) => dt.toLocaleDateString(undefined, { weekday: 'short', day: '2-digit', month: 'short' });
+				if (!d) {
+					out.textContent = 'daily · ' + s + ' → ' + e + (e <= s ? ' (next day)' : '');
+					return;
+				}
+				const start = new Date(d + 'T' + s);
+				let end = new Date(d + 'T' + e);
+				if (end <= start) end = new Date(end.getTime() + 86400000);
+				const mins = Math.round((end - start) / 60000);
+				const dur = Math.floor(mins / 60) + 'h' + (mins % 60 ? ' ' + (mins % 60) + 'm' : '');
+				out.textContent = fmt(start) + ' ' + s + ' → ' + fmt(end) + ' ' + e + ' · ' + dur;
+			}
+
 			function startEdit(j) {
 				editing = j.line;
 				const f = form.elements;
@@ -478,6 +509,7 @@
 				submitBtn.textContent = 'save changes';
 				cancelBtn.hidden = false;
 				f.date.min = '';
+				updateWhen();
 				form.scrollIntoView({ behavior: 'smooth', block: 'center' });
 			}
 
@@ -485,6 +517,7 @@
 				editing = null;
 				form.reset();
 				form.elements.id.value = '';
+				updateWhen();
 				form.classList.remove('editing');
 				title.textContent = 'schedule a window';
 				submitBtn.textContent = 'schedule';
@@ -530,6 +563,7 @@
 			});
 
 			cancelBtn.onclick = cancelEdit;
+			for (const n of ['date', 'start', 'end']) form.elements[n].addEventListener('input', updateWhen);
 			cancelEdit();
 			load();
 			setInterval(load, 3000);
