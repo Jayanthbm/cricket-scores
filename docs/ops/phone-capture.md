@@ -53,7 +53,9 @@ offline. Start it detached for the window:
 ```
 
 `caffeinate -s` only blocks sleep while on AC power, so on battery the laptop
-can still sleep through the window. The two captures share no state and both
+can still sleep through the window: on 29 Nov it sat at 9% on battery, slept,
+and the 03:25 watcher never fired - the phone captured that window. Treat the
+laptop as the backup, not the primary. The two captures share no state and both
 write only on a signal change, so running them in parallel is safe.
 
 ## Signal, not hash
