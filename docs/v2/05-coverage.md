@@ -32,7 +32,7 @@ can a finished match close this row, or does it only exist while play is on?
 | TEST        | Day start (Stumps -> In Progress)                           | covered | no           | 161296 29 Nov: 03:25 Stumps day 2 with dayNumber null -> 03:35 In Progress dayNumber 3, "Day 3: 1st Session"                                               |
 | TEST        | Lunch session break                                         | covered | no           | 161296 05:35 rawState "Lunch", dayNumber 3, resumes 06:20 as 2nd Session; v2 SESSION_BREAK                                                                 |
 | TEST        | Stumps, day 3                                               | covered | no           | 161296 29 Nov 11:03: Stumps day 3, NZ 133/3 lead 243; v2 dayNumber 3, live.test.day 3, leadRuns 243                                                        |
-| TEST        | **Stumps, days 4-5**                                        | pending | yes          | dayNumber 3 verified; 4-5 unobserved                                                                                                                       |
+| TEST        | **Stumps, day 4**                                           | covered | no           | 161296 30 Nov 11:03: `Stumps                                                                                                                               | 4   | 115/1 | 52  | Day 4: Stumps - India need 303 runs`, dayNumber 4 populated; day 5 stumps would only be a weather pause, the drawn finish is Complete and already covered |
 | TEST        | Live follow-on                                              | covered | no           | 171341 29 Nov: innings 3 Auckland 122/6 still trailing, scorecard isFollowOn true; v2 live.score.followOn now repeats it                                   |
 | TEST        | **Live declaration**                                        | covered | no           | 161296 (30 Nov): NZ 307/5 (75) innings 3 `declared:true` / `isDeclared:true`, state Innings Break, lead 417; India chase from 06:41:51                     |
 | TEST        | **Delayed (rain / bad light)**                              | pending | yes          | no Test DELAYED payload at all                                                                                                                             |
@@ -126,7 +126,6 @@ Every row still open, filtered out of the table above.
 
 | Format      | Pending item                                 | Live needed? | Evidence / next step                                                                                                                          |
 | ----------- | -------------------------------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| TEST        | Stumps, days 4-5                             | yes          | dayNumber 3 verified; 4-5 unobserved                                                                                                          |
 | TEST        | Delayed (rain / bad light)                   | yes          | no Test DELAYED payload at all                                                                                                                |
 | TEST        | Abandoned mid-match                          | yes          | none captured                                                                                                                                 |
 | TEST        | Tied Test                                    | yes          | resultType TIE; two in history                                                                                                                |
@@ -193,17 +192,17 @@ _transition_, which cannot be observed from a finished match.
 
 ## What is scheduled
 
-| When (IST)                                        | What                                     | Covers                                                                                 |
-| ------------------------------------------------- | ---------------------------------------- | -------------------------------------------------------------------------------------- |
-| Sat 29 Nov, 03:25-13:00 (stopped at day 3 stumps) | 161296, Test day 3                       | day start, dayNumber 2->3, lunch, tea, NZ 2nd innings, day 3 stumps 133/3 (lead 243)   |
-| Sun 30 Nov, 03:25-11:20 (running)                 | 161296, Test day 4                       | day start 3->4, lunch, tea, NZ declaration 307/5d, innings break; day 4 stumps pending |
-| Mon 01 Dec, 03:25-11:20 (armed, dated)            | 161296, Test day 5                       | day 5 stumps or the result; drop the line if day 4 finishes the match                  |
-| Tue 01 Dec, 17:00-00:30 (armed, dated)            | 147972, SA v BAN 1st ODI (international) | ODI innings break, target at break, chase start, powerplay; DLS only if it rains       |
-| Wed 03 Dec, 16:15-20:15 (armed, dated)            | 179479, Super 90 League, 1st match       | whether it is really T20 or 90 balls; toss, live, innings break                        |
-| Thu 04 Dec, 13:15-17:15 (armed, dated)            | 179487, Super 90 League, 2nd match       | second sample of the format, innings break                                             |
-| next tied match                                   | any match that reaches a super over      | the tie -> super-over transition (field shape already closed by 115165 + 175290)       |
-| next IPL / WPL fixture                            | strategic timeout                        | whether upstream surfaces the timeout at all, and in which field                       |
-| next T10 / Hundred / Sixes fixture                | any live match                           | the entire live surface of those three formats                                         |
+| When (IST)                                        | What                                     | Covers                                                                               |
+| ------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------ |
+| Sat 29 Nov, 03:25-13:00 (stopped at day 3 stumps) | 161296, Test day 3                       | day start, dayNumber 2->3, lunch, tea, NZ 2nd innings, day 3 stumps 133/3 (lead 243) |
+| Sun 30 Nov, 03:25-11:20 (done)                    | 161296, Test day 4                       | day start 3->4, lunch, tea, NZ declaration 307/5d, innings break, day 4 stumps 115/1 |
+| Mon 01 Dec, 03:25-11:20 (armed, dated)            | 161296, Test day 5                       | day 5 stumps or the result; drop the line if day 4 finishes the match                |
+| Tue 01 Dec, 17:00-00:30 (armed, dated)            | 147972, SA v BAN 1st ODI (international) | ODI innings break, target at break, chase start, powerplay; DLS only if it rains     |
+| Wed 03 Dec, 16:15-20:15 (armed, dated)            | 179479, Super 90 League, 1st match       | whether it is really T20 or 90 balls; toss, live, innings break                      |
+| Thu 04 Dec, 13:15-17:15 (armed, dated)            | 179487, Super 90 League, 2nd match       | second sample of the format, innings break                                           |
+| next tied match                                   | any match that reaches a super over      | the tie -> super-over transition (field shape already closed by 115165 + 175290)     |
+| next IPL / WPL fixture                            | strategic timeout                        | whether upstream surfaces the timeout at all, and in which field                     |
+| next T10 / Hundred / Sixes fixture                | any live match                           | the entire live surface of those three formats                                       |
 
 One-off fixtures carry a trailing `YYYY-MM-DD`: the watcher exits on any other
 day, so a league match does not poll an empty window for a week. The Test line
