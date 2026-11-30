@@ -192,17 +192,18 @@ _transition_, which cannot be observed from a finished match.
 
 ## What is scheduled
 
-| When (IST)                                        | What                                     | Covers                                                                               |
-| ------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------ |
-| Sun 29 Nov, 03:25-13:00 (stopped at day 3 stumps) | 161296, Test day 3                       | day start, dayNumber 2->3, lunch, tea, NZ 2nd innings, day 3 stumps 133/3 (lead 243) |
-| Mon 30 Nov, 03:25-11:20 (done)                    | 161296, Test day 4                       | day start 3->4, lunch, tea, NZ declaration 307/5d, innings break, day 4 stumps 115/1 |
-| Tue 01 Dec, 03:25-11:20 (armed, dated)            | 161296, Test day 5                       | the day 5 result or draw; drop the line if the match ends today                      |
-| Tue 01 Dec, 17:00-00:30 (armed, dated)            | 147972, SA v BAN 1st ODI (international) | ODI innings break, target at break, chase start, powerplay; DLS only if it rains     |
-| Thu 03 Dec, 16:15-20:15 (armed, dated)            | 179479, Super 90 League, 1st match       | whether it is really T20 or 90 balls; toss, live, innings break                      |
-| Fri 04 Dec, 13:15-17:15 (armed, dated)            | 179487, Super 90 League, 2nd match       | second sample of the format, innings break                                           |
-| next tied match                                   | any match that reaches a super over      | the tie -> super-over transition (field shape already closed by 115165 + 175290)     |
-| next IPL / WPL fixture                            | strategic timeout                        | whether upstream surfaces the timeout at all, and in which field                     |
-| next T10 / Hundred / Sixes fixture                | any live match                           | the entire live surface of those three formats                                       |
+| When (IST)                                        | What                                     | Covers                                                                                |
+| ------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------- |
+| Sun 29 Nov, 03:25-13:00 (stopped at day 3 stumps) | 161296, Test day 3                       | day start, dayNumber 2->3, lunch, tea, NZ 2nd innings, day 3 stumps 133/3 (lead 243)  |
+| Mon 30 Nov, 03:25-11:20 (done)                    | 161296, Test day 4                       | day start 3->4, lunch, tea, NZ declaration 307/5d, innings break, day 4 stumps 115/1  |
+| Tue 01 Dec, 03:25-11:20 (armed, dated)            | 161296, Test day 5                       | the day 5 result or draw; drop the line if the match ends today                       |
+| Tue 01 Dec, 17:00-00:30 (armed, dated)            | 147972, SA v BAN 1st ODI (international) | ODI innings break, target at break, chase start, powerplay; DLS only if it rains      |
+| Wed 02 Dec, 13:10-17:45 (armed, dated)            | 151374, AUS v ENG 5th T20I               | toss live, first ball, innings break, chase, complete: the whole T20 arc in one trace |
+| Thu 03 Dec, 16:15-20:15 (armed, dated)            | 179479, Super 90 League, 1st match       | whether it is really T20 or 90 balls; toss, live, innings break                       |
+| Fri 04 Dec, 13:15-17:15 (armed, dated)            | 179487, Super 90 League, 2nd match       | second sample of the format, innings break                                            |
+| next tied match                                   | any match that reaches a super over      | the tie -> super-over transition (field shape already closed by 115165 + 175290)      |
+| next IPL / WPL fixture                            | strategic timeout                        | whether upstream surfaces the timeout at all, and in which field                      |
+| next T10 / Hundred / Sixes fixture                | any live match                           | the entire live surface of those three formats                                        |
 
 One-off fixtures carry a trailing `YYYY-MM-DD`: the watcher exits on any other
 day, so a league match does not poll an empty window for a week. The Test line
