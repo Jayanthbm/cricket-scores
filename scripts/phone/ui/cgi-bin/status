@@ -3,6 +3,7 @@
 DIR=/data/local/tmp/cap
 NOW=$(date +%s)
 TODAY=$(date +%Y-%m-%d)
+TS=$(date -d "$TODAY 00:00:00" +%s)
 HB=$(tail -1 "$DIR/log/watchdog-heartbeat.log" 2>/dev/null | cut -d' ' -f1)
 case "$HB" in ''|*[!0-9]*) HB=$NOW ;; esac
 AGE=$((NOW - HB))
@@ -28,9 +29,19 @@ while read -r ID START END BASE FAST BFOR NOTE DATE; do
 	fi
 	PID=$(cat "$DIR/run/$ID.pid" 2>/dev/null)
 	RUN=0
-	if [ "$STOPPED" = 0 ] && [ -n "$PID" ] && kill -0 "$PID" 2>/dev/null && tr '\0' ' ' < "/proc/$PID/cmdline" 2>/dev/null | grep -q 'watch\.sh'; then RUN=1; fi
+	CM=
+	if [ "$STOPPED" = 0 ] && [ -n "$PID" ] && kill -0 "$PID" 2>/dev/null; then
+		CM=$(tr '\0' ' ' < "/proc/$PID/cmdline" 2>/dev/null)
+	fi
+	if [ -n "$DATE" ]; then
+		case "$CM" in *"watch.sh $ID $START $END "*"$DATE"*) RUN=1 ;; esac
+	else
+		case "$CM" in *"watch.sh $ID $START $END "*[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*) ;; *) RUN=1 ;; esac
+	fi
 	if [ "$STOPPED" = 1 ]; then ST="stopped"
-	elif [ -n "$DATE" ] && [ "$DATE" != "$TODAY" ]; then ST="dated $DATE"
+	elif [ -n "$DATE" ] && [ "$DATE" != "$TODAY" ]; then
+		DS=$(date -d "$DATE 00:00:00" +%s 2>/dev/null)
+		if [ -n "$DS" ] && [ "$DS" -lt "$TS" ]; then ST="passed $DATE"; else ST="dated $DATE"; fi
 	elif [ "$RUN" = 1 ]; then ST="running"
 	elif [ "$NOW" -lt "$S" ]; then ST="in $(((S - NOW + 59) / 60))m"
 	elif [ "$NOW" -gt "$E" ]; then ST="window passed"

@@ -38,7 +38,7 @@ because the network is trusted. `adb forward tcp:18080 tcp:8080` still works
 if you want the laptop without relying on the phone's IP.
 
 It lists every watchlist line with its computed state (running, due, starts
-in Nm, stopped, window passed, dated), the pid, the last trace/log line,
+in Nm, stopped, window passed, dated, passed), the pid, the last trace/log line,
 watchdog heartbeat age and disk use; refreshes every 3 s. The form appends a
 watchlist line, and `remove` deletes by id+date. `stop now` kills the watcher
 and leaves a marker in `run/<id>.stop` until the window ends, so the watchdog
@@ -49,6 +49,13 @@ minute.
 The watchdog starts httpd whenever `run/httpd.pid` is dead, so the page
 comes back after a reboot without touching the boot hook. Start it by hand
 with `sh ui/start.sh`.
+
+If `:8080` refuses, the whole stack is gone (watchdog, watchers and httpd),
+not one job: run `cd /data/local/tmp/cap && setsid nohup ./watchdog.sh >>
+log/watchdog.log 2>&1 &` over adb. A reboot does the same through the
+Magisk hook. The whole stack disappeared once at 08:02 on 30 Nov right
+after adbd was restarted (wireless debugging); after toggling that, check
+the page before trusting the capture.
 
 Windows are ordered by the clock, not by insertion: live first, then due, then
 upcoming by soonest start, then finished with the most recent first. The page
