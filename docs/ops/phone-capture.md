@@ -109,7 +109,10 @@ write only on a signal change, so running them in parallel is safe.
 Every payload embeds commentary with live timestamps, so a sha256 changes on
 every poll and would store a file every time. `watch.sh` instead compares
 `state|runs/wkts|overs|status` and stores a pair only when that changes, which
-is 1 line per ball-ish event instead of 4-12 per minute.
+is 1 line per ball-ish event instead of 4-12 per minute. The first successful
+poll of a window also switches to the fast cadence for the burst window
+(default 900 s) before falling back to base, so a day start or a match that
+begins on time is sampled every `fast` seconds instead of once per `base`.
 
 ## Survival measures, and what each protects against
 

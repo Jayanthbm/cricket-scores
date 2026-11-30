@@ -28,6 +28,7 @@ CADENCE=$BASE
 BURST_END=0
 LAST_SIG=""
 LAST_STATE=""
+STARTUP=1
 echo "$(date +%H:%M:%S) watching $ID until $END base ${BASE}s fast ${FAST}s" >> "$DIR/log/$ID.log"
 while :; do
   TS=$(date +%s)
@@ -59,6 +60,11 @@ while :; do
       gzip -c "$DIR/tmp/$ID.sc.json" > "$DIR/raw/$ID/$TS-sc.json.gz"
       echo "$(date +%H:%M:%S) $SIG" >> "$DIR/log/$ID.log"
       LAST_SIG=$SIG
+      if [ "$STARTUP" = 1 ]; then
+        STARTUP=0
+        CADENCE=$FAST; BURST_END=$((TS + BURST_FOR))
+        echo "$(date +%H:%M:%S) window open, ${FAST}s for ${BURST_FOR}s" >> "$DIR/log/$ID.log"
+      fi
       if [ "$STATE" != "$LAST_STATE" ] && [ -n "$LAST_STATE" ]; then
         CADENCE=$FAST; BURST_END=$((TS + BURST_FOR))
         echo "$(date +%H:%M:%S) state $LAST_STATE -> $STATE, ${FAST}s for ${BURST_FOR}s" >> "$DIR/log/$ID.log"
