@@ -44,7 +44,7 @@ can a finished match close this row, or does it only exist while play is on?
 | ODI         | Live                                                        | covered | yes          | 175843 (24/0 in 4), 177210                                                                                                                                                          |
 | ODI         | Complete, DLS wins                                          | covered | no           | 161245 (5 wkts), 161256 (4 runs)                                                                                                                                                    |
 | ODI         | Abandoned after toss, no innings                            | covered | yes          | 161260                                                                                                                                                                              |
-| ODI         | **Innings break**                                           | covered | yes          | 177218 (29 Nov): 216/9 in 50, break 18:49:47 -> 19:15:03 (25m 16s), target null at the break, 217 at chase start                                                                    |
+| ODI         | **Innings break**                                           | covered | yes          | 177218 (29 Nov): 216/9 in 50, break 25m16s, target null at the break, 217 at chase start; 147972 (01 Dec): BAN 245 all out, break 30m14s, target null at the break too              |
 | ODI         | **Live DLS chase with revised target**                      | pending | yes          | 161245/161256 are finished; revisedOvers reads 0 after the result                                                                                                                   |
 | ODI         | **Tie + super over**                                        | pending | yes          | field shape closed by 115165 + 175290; only the live tie -> super-over transition remains                                                                                           |
 | ODI         | **In-play rain delay**                                      | pending | yes          | none                                                                                                                                                                                |
@@ -191,18 +191,18 @@ _transition_, which cannot be observed from a finished match.
 
 ## What is scheduled
 
-| When (IST)                                        | What                                     | Covers                                                                                |
-| ------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------- |
-| Sun 29 Nov, 03:25-13:00 (stopped at day 3 stumps) | 161296, Test day 3                       | day start, dayNumber 2->3, lunch, tea, NZ 2nd innings, day 3 stumps 133/3 (lead 243)  |
-| Mon 30 Nov, 03:25-11:20 (done)                    | 161296, Test day 4                       | day start 3->4, lunch, tea, NZ declaration 307/5d, innings break, day 4 stumps 115/1  |
-| Tue 01 Dec, 03:25-11:20 (done)                    | 161296, Test day 5                       | rain delay (Rain / wet outfield), match drawn 150/1; no stumps                        |
-| Tue 01 Dec, 17:00-00:30 (armed, dated)            | 147972, SA v BAN 1st ODI (international) | ODI innings break, target at break, chase start, powerplay; DLS only if it rains      |
-| Wed 02 Dec, 13:10-17:45 (armed, dated)            | 151374, AUS v ENG 5th T20I               | toss live, first ball, innings break, chase, complete: the whole T20 arc in one trace |
-| Thu 03 Dec, 16:15-20:15 (armed, dated)            | 179479, Super 90 League, 1st match       | whether it is really T20 or 90 balls; toss, live, innings break                       |
-| Fri 04 Dec, 13:15-17:15 (armed, dated)            | 179487, Super 90 League, 2nd match       | second sample of the format, innings break                                            |
-| next tied match                                   | any match that reaches a super over      | the tie -> super-over transition (field shape already closed by 115165 + 175290)      |
-| next IPL / WPL fixture                            | strategic timeout                        | whether upstream surfaces the timeout at all, and in which field                      |
-| next T10 / Hundred / Sixes fixture                | any live match                           | the entire live surface of those three formats                                        |
+| When (IST)                                        | What                                | Covers                                                                                           |
+| ------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Sun 29 Nov, 03:25-13:00 (stopped at day 3 stumps) | 161296, Test day 3                  | day start, dayNumber 2->3, lunch, tea, NZ 2nd innings, day 3 stumps 133/3 (lead 243)             |
+| Mon 30 Nov, 03:25-11:20 (done)                    | 161296, Test day 4                  | day start 3->4, lunch, tea, NZ declaration 307/5d, innings break, day 4 stumps 115/1             |
+| Tue 01 Dec, 03:25-11:20 (done)                    | 161296, Test day 5                  | rain delay (Rain / wet outfield), match drawn 150/1; no stumps                                   |
+| Tue 01 Dec, 17:00-00:30 (done, late)              | 147972, BAN v SA 1st ODI            | break 30m14s, chase, SA 249/4 (36.5) won by 6 wkts; window opened at the break, innings 1 missed |
+| Wed 02 Dec, 13:10-17:45 (armed, dated)            | 151374, AUS v ENG 5th T20I          | toss live, first ball, innings break, chase, complete: the whole T20 arc in one trace            |
+| Thu 03 Dec, 16:15-20:15 (armed, dated)            | 179479, Super 90 League, 1st match  | whether it is really T20 or 90 balls; toss, live, innings break                                  |
+| Fri 04 Dec, 13:15-17:15 (armed, dated)            | 179487, Super 90 League, 2nd match  | second sample of the format, innings break                                                       |
+| next tied match                                   | any match that reaches a super over | the tie -> super-over transition (field shape already closed by 115165 + 175290)                 |
+| next IPL / WPL fixture                            | strategic timeout                   | whether upstream surfaces the timeout at all, and in which field                                 |
+| next T10 / Hundred / Sixes fixture                | any live match                      | the entire live surface of those three formats                                                   |
 
 One-off fixtures carry a trailing `YYYY-MM-DD`: the watcher exits on any other
 day, so a league match does not poll an empty window for a week. The Test line
