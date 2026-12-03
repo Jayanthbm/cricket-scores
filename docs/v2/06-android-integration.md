@@ -80,7 +80,7 @@ Filters available: `state=live,upcoming,completed`, `format=T20`, `seriesId=`, `
 | 2   | Home page refresh     | **Fixed interval, no adaptive backoff.** Phone and watch poll `/v2/matches` every 30 s; a failed call retries on the same 30 s beat, never slower.                                                                            |
 | 3   | Match details refresh | **No polling once the match is COMPLETE/ABANDONED.** Live screens poll `/v2/matches/:id/live`; polling stops on the transition to complete, after one confirmation read. Details screen refreshes on open / manual pull only. |
 | 4   | Format labels         | **Follow the API.** Render `formatLabel` (and `stateLabel`, `result.text`, `teams[].innings[].display`) exactly as v2 sends them. Super 90 ships as upstream labels it (T20) - no client-side override, no 15-over detection. |
-| 5   | Detail poll cadence   | **Open** - see 6.2.                                                                                                                                                                                                           |
+| 5   | Detail poll cadence   | **Option B.** `/v2/matches/:id/live` every 10 s while `isLive`; stopped on COMPLETE/ABANDONED (see 6.2).                                                                                                                      |
 
 Consequences to keep in mind for 2 and 3:
 
