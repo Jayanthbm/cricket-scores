@@ -72,25 +72,60 @@ Filters available: `state=live,upcoming,completed`, `format=T20`, `seriesId=`, `
 | 5    | `:wear` list/detail -> v2, keep payload small (`enrich=none` + hub)                          | medium - two apps share `:core` |
 | 6    | Delete v1 models once neither app uses them                                                  | low                             |
 
-## 6. Open questions for discussion
+## 6. Decisions
 
-- **v1 in place or full switch?** v1 stays deployed on the Worker indefinitely, so the app can move module by
-  module; no cut-off date needed unless you want one.
-- **Wear scope:** does the watch get MoM/scorecard, or stay score-only (cheaper payload, smaller screen)?
-- **Polling budget:** hub is ~2 s cold; details should poll `/live` (not the hub) at 5-10 s. Confirm the cadence
-  you want on mobile data.
-- **Super 90 / 15-over leagues:** upstream reports them as T20, so the app will show "T20" for a 90-ball match.
-  Keep as is, or add a format override on our side?
-- **Awards on the list:** `enrich=full` costs a scorecard fetch per match (2.5 s / 6 matches). Show MoM only on
-  the details screen, or add a slow (60 s) list refresh with `enrich=full`?
-- **Images:** Coil currently loads `/team-icon/{id}/{name}`; v2 adds `/v2/player-icon/{imageId}/{name}`. Same
-  proxy, no API key - any caching change wanted?
-- **Offline / errors:** v2 returns typed error codes (`MATCH_NOT_FOUND`, upstream failures); show a retry state
-  per screen?
-- **Watch app data path:** Phone->watch via Wear Data Layer, or the watch calls the Worker directly (as it does
-  now)?
+| #   | Topic                 | Decision                                                                                                                                                                                                                      |
+| --- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Award (MoM) on watch  | **Yes.** Both `:app` and `:wear` show `playerOfMatch` (and `playerOfSeries` when present). The watch gets it from the same hub call it already makes; lossless JSON widths matter more here (see 6.1).                        |
+| 2   | Home page refresh     | **Fixed interval, no adaptive backoff.** Phone and watch poll `/v2/matches` every 30 s; a failed call retries on the same 30 s beat, never slower.                                                                            |
+| 3   | Match details refresh | **No polling once the match is COMPLETE/ABANDONED.** Live screens poll `/v2/matches/:id/live`; polling stops on the transition to complete, after one confirmation read. Details screen refreshes on open / manual pull only. |
+| 4   | Format labels         | **Follow the API.** Render `formatLabel` (and `stateLabel`, `result.text`, `teams[].innings[].display`) exactly as v2 sends them. Super 90 ships as upstream labels it (T20) - no client-side override, no 15-over detection. |
+| 5   | Detail poll cadence   | **Open** - see 6.2.                                                                                                                                                                                                           |
 
-## 7. Reference
+Consequences to keep in mind for 2 and 3:
+
+- A finished match's detail screen shows whatever the last read gave it; if it was opened before upstream published the award, `playerOfMatch` stays empty until a manual refresh. Mitigation: the detail screen does a single re-read ~60 s after it sees `isComplete` with empty `playerOfMatch`, then stops.
+- Fixed 30 s on the home page means the list can lag reality by up to 30 s; the detail screen is what feels "live".
+- The watch already stretches its poll to 15-60 s under failures and stalls in ambient mode; that backoff is replaced by the fixed beat, and ambient mode still suspends polling entirely.
+
+### 6.1 What the award costs per platform
+
+| Surface                               | Call that carries the award                                  | Cost (measured on production)                               |
+| ------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
+| Home list, MoM hidden                 | `GET /v2/matches` (default `enrich=live`)                    | ~12 KB, 0.4-1.5 s                                           |
+| Home list, MoM on every card          | `GET /v2/matches?enrich=full`                                | ~13.6 KB, 2.5 s for 6 matches (a scorecard fetch per match) |
+| Home list, MoM without the extra cost | `enrich=live` cards + hub for the tapped match only          | list unchanged; hub 3.7 KB                                  |
+| Detail                                | `GET /v2/matches/:id` (hub, incl. comm header once complete) | 3.0-3.7 KB, 0.6-1.2 s                                       |
+| Detail, live                          | `GET /v2/matches/:id/live`                                   | 3.6 KB, 0.4-0.6 s, `icon` null (livescore has no icon)      |
+
+So the watch does not need a new endpoint for MoM: the hub it already calls carries `playerOfMatch`/`playerOfSeries`
+once the match is complete, and `enrich=full` is only needed if cards on the list should show the award.
+
+### 6.2 Detail polling cadence (topic 4)
+
+Numbers above are from the Mac; a phone on 4G/VoLTE adds roughly 40-80 ms RTT, so they shift by well under the
+differences between options. Payloads are identical for the hub and `/live` because both return the full match
+object - `/live` is cheaper only in that it skips the home-feed call and is ~0.2-0.3 s faster.
+
+| Option | Behaviour                                            | Data (4h T20)      | Trade-off                                                |
+| ------ | ---------------------------------------------------- | ------------------ | -------------------------------------------------------- |
+| A      | `/live` every 5 s while LIVE                         | ~2.9k calls, 10 MB | near-real-time ball-by-ball; catches every state edge    |
+| B      | `/live` every 10 s while LIVE                        | ~1.4k calls, 5 MB  | one ball behind at worst in T20; the recommended default |
+| C      | Adaptive: 5 s LIVE, 30 s during breaks/delays/stumps | ~700 calls         | fewer calls during dead time, slightly complex           |
+
+Recommendation: **B**, with polling stopped on COMPLETE/ABANDONED, paused when the app is in the background
+(`Lifecycle`), and the same 10 s reused by the watch while it is on the details screen and not in ambient mode.
+
+## 7. Open questions still for discussion
+
+- **Awards on the home list:** cards can show the award without `enrich=full` only if we drop to details-level
+  display. Choose: (a) cards without award, award on details; (b) `enrich=full` and accept 2.5 s list loads;
+  (c) two-phase list - `enrich=live` immediately, then `enrich=full` in the background and patch.
+- **v1 in place or full switch?** v1 stays deployed, so the app can move module by module; any cut-off date?
+- **Error handling:** v2 returns typed codes (`MATCH_NOT_FOUND`, upstream failures). Show a retry state per screen?
+- **Watch data path:** the watch calls the Worker directly today (no phone relay) - keep that?
+
+## 8. Reference
 
 - Contract: `docs/v2/03-api-contract.md` (field-by-field, null rules, front-end recipes in section 7)
 - States: `docs/v2/02-states-matrix.md`
