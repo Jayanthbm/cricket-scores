@@ -1,0 +1,118 @@
+#!/system/bin/sh
+# CGI: add, edit, delete or stop a watchlist entry.
+DIR=/data/local/tmp/cap
+WL="$DIR/watchlist"
+QS=${QUERY_STRING:-}
+TODAY=$(date +%Y-%m-%d)
+
+decode() {
+	printf '%s' "$1" | sed 's/%3[aA]/:/g; s/%2[dD]/-/g; s/%5[fF]/_/g; s/%20/ /g'
+}
+get() { printf '%s' "$QS" | tr '&' '\n' | sed -n "s/^$1=//p" | head -1 | { read -r v; decode "$v"; }; }
+ok() { printf 'Content-Type: text/plain\r\nCache-Control: no-store\r\n\r\nok\n'; }
+fail() { printf 'Content-Type: text/plain\r\n\r\n%s\n' "$1"; exit 0; }
+num() { case "$1" in ''|*[!0-9]*) return 1 ;; *) return 0 ;; esac; }
+hhmm() { case "$1" in [0-2][0-9]:[0-5][0-9]) return 0 ;; *) return 1 ;; esac; }
+
+validate() {
+	num "$ID" || fail 'match id must be numeric'
+	hhmm "$START" || fail 'start must be HH:MM'
+	hhmm "$END" || fail 'end must be HH:MM'
+	num "$BASE" || fail 'base must be seconds'
+	num "$FAST" || fail 'fast must be seconds'
+	num "$BFOR" || fail 'burst must be seconds'
+	case "$NOTE" in *[!A-Za-z0-9_-]*) fail 'note: letters, digits, _ and - only' ;; esac
+	case "$DATE" in
+		'') return 0 ;;
+		[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;
+		*) fail 'date must be YYYY-MM-DD' ;;
+	esac
+	DS=$(date -d "$DATE 00:00:00" +%s 2>/dev/null)
+	TS=$(date -d "$TODAY 00:00:00" +%s)
+	[ -n "$DS" ] && [ "$DS" -lt "$TS" ] && fail 'date is in the past'
+	return 0
+}
+
+build() {
+	if [ -n "$DATE" ]; then NEW="$ID $START $END $BASE $FAST $BFOR $NOTE $DATE"
+	else NEW="$ID $START $END $BASE $FAST $BFOR $NOTE"; fi
+}
+
+ACTION=$(get action)
+LINE=$(get line)
+
+case "$ACTION" in
+add|edit)
+	ID=$(get id); START=$(get start); END=$(get end)
+	BASE=$(get base); FAST=$(get fast); BFOR=$(get burst)
+	NOTE=$(get note); DATE=$(get date)
+	[ -z "$BASE" ] && BASE=300
+	[ -z "$FAST" ] && FAST=60
+	[ -z "$BFOR" ] && BFOR=900
+	validate
+	build
+	rm -f "$DIR/run/$ID.stop"
+	if [ "$ACTION" = add ]; then
+		printf '%s\n' "$NEW" >> "$WL"
+	else
+		num "$LINE" || fail 'line must be a number'
+		TMP="$DIR/tmp/watchlist.$$"
+		awk -v n="$LINE" -v new="$NEW" '
+			/^[[:space:]]*#/ || NF == 0 { print; next }
+			{ c++; if (c == n) { print new; next } print }
+		' "$WL" > "$TMP" && mv "$TMP" "$WL"
+	fi
+	ok
+	;;
+del)
+	TMP="$DIR/tmp/watchlist.$$"
+	if num "$LINE"; then
+		ID=$(awk -v n="$LINE" '/^[[:space:]]*#/ || NF == 0 { next } { c++; if (c == n) { print $1; exit } }' "$WL")
+		awk -v n="$LINE" '
+			/^[[:space:]]*#/ || NF == 0 { print; next }
+			{ c++; if (c == n) next; print }
+		' "$WL" > "$TMP" && mv "$TMP" "$WL"
+	else
+		ID=$(get id); DATE=$(get date)
+		num "$ID" || fail 'need line or id'
+		awk -v id="$ID" -v d="$DATE" '{ n=split($0,a," "); if (a[1]==id && a[8]==d) next; print }' "$WL" > "$TMP" && mv "$TMP" "$WL"
+	fi
+	[ -n "$ID" ] && rm -f "$DIR/run/$ID.stop"
+	ok
+	;;
+stop)
+	ID=$(get id)
+	num "$ID" || fail 'id must be numeric'
+	PIDF="$DIR/run/$ID.pid"
+	P=$(cat "$PIDF" 2>/dev/null)
+	if [ -n "$P" ] && kill -0 "$P" 2>/dev/null && tr '\0' ' ' < "/proc/$P/cmdline" 2>/dev/null | grep -q 'watch\.sh'; then
+		kill "$P" 2>/dev/null
+		sleep 1
+		kill -0 "$P" 2>/dev/null && kill -9 "$P" 2>/dev/null
+	fi
+	rm -f "$PIDF"
+	# Remember the stop until the window closes, otherwise the watchdog re-arms it.
+	STOP_E=
+	while read -r LID LS LE LB LF LBF LM LD; do
+		[ "$LID" = "$ID" ] || continue
+		D=${LD:-$TODAY}
+		S=$(date -d "$D $LS:00" +%s 2>/dev/null)
+		E=$(date -d "$D $LE:00" +%s 2>/dev/null)
+		[ -n "$S" ] && [ -n "$E" ] || continue
+		[ "$E" -le "$S" ] && E=$((E + 86400))
+		STOP_E=$E
+		break
+	done < "$WL"
+	[ -n "$STOP_E" ] && printf '%s\n' "$STOP_E" > "$DIR/run/$ID.stop"
+	ok
+	;;
+resume)
+	ID=$(get id)
+	num "$ID" || fail 'id must be numeric'
+	rm -f "$DIR/run/$ID.stop"
+	ok
+	;;
+*)
+	fail 'unknown action'
+	;;
+esac

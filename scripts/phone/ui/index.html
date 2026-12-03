@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#0b0e12" />
+		<meta http-equiv="Cache-Control" content="no-store" />
+		<title>capture</title>
+		<style>
+			:root {
+				--bg: #0b0e12;
+				--card: rgba(23, 28, 36, 0.78);
+				--line: #232b36;
+				--fg: #e9eef6;
+				--muted: #8b97a7;
+				--accent: #7cf0b0;
+				--warn: #f0c96a;
+				--bad: #ff8f8f;
+				color-scheme: dark;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			html,
+			body {
+				min-height: 100%;
+			}
+			body {
+				margin: 0;
+				padding: 18px 16px 48px;
+				font:
+					15px/1.45 ui-sans-serif,
+					system-ui,
+					-apple-system,
+					sans-serif;
+				color: var(--fg);
+				background:
+					radial-gradient(1000px 500px at 15% -10%, #123a2b 0%, transparent 60%),
+					radial-gradient(900px 450px at 110% 10%, #1b2340 0%, transparent 55%), var(--bg);
+				background-attachment: fixed;
+			}
+			.wrap {
+				max-width: 760px;
+				margin: 0 auto;
+			}
+			header {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+			}
+			.brand {
+				display: flex;
+				align-items: center;
+				gap: 9px;
+				font-weight: 650;
+				letter-spacing: 0.2px;
+			}
+			.pulse {
+				width: 9px;
+				height: 9px;
+				border-radius: 50%;
+				background: var(--accent);
+				box-shadow: 0 0 0 0 rgba(124, 240, 176, 0.55);
+				animation: pulse 2.2s infinite;
+			}
+			@keyframes pulse {
+				70% {
+					box-shadow: 0 0 0 9px rgba(124, 240, 176, 0);
+				}
+				100% {
+					box-shadow: 0 0 0 0 rgba(124, 240, 176, 0);
+				}
+			}
+			.clock {
+				font-variant-numeric: tabular-nums;
+				font-size: 20px;
+				font-weight: 600;
+				letter-spacing: 0.5px;
+			}
+			.chips {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+				margin: 14px 0 20px;
+			}
+			.chip {
+				font-size: 12px;
+				color: var(--muted);
+				border: 1px solid var(--line);
+				background: rgba(255, 255, 255, 0.02);
+				padding: 4px 9px;
+				border-radius: 999px;
+			}
+			.chip b {
+				color: var(--fg);
+				font-weight: 600;
+			}
+			.chip.warn b {
+				color: var(--warn);
+			}
+			h2 {
+				font-size: 12px;
+				text-transform: uppercase;
+				letter-spacing: 0.12em;
+				color: var(--muted);
+				margin: 22px 0 10px;
+				font-weight: 600;
+			}
+			.job {
+				position: relative;
+				border: 1px solid var(--line);
+				border-radius: 16px;
+				padding: 14px;
+				margin-bottom: 10px;
+				background: var(--card);
+				backdrop-filter: blur(8px);
+			}
+			.job.stopped {
+				opacity: 0.72;
+			}
+			.job.running {
+				border-color: rgba(124, 240, 176, 0.45);
+			}
+			.job.due {
+				border-color: rgba(240, 201, 106, 0.4);
+			}
+			.top {
+				display: flex;
+				align-items: baseline;
+				gap: 8px;
+			}
+			.id {
+				font-weight: 650;
+				font-variant-numeric: tabular-nums;
+			}
+			.note {
+				color: var(--muted);
+				font-size: 13px;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+			.state {
+				margin-left: auto;
+				font-size: 12px;
+				padding: 3px 9px;
+				border-radius: 999px;
+				background: #1d2530;
+				color: #b9c4d3;
+				white-space: nowrap;
+			}
+			.running .state {
+				background: rgba(124, 240, 176, 0.13);
+				color: var(--accent);
+			}
+			.due .state {
+				background: rgba(240, 201, 106, 0.13);
+				color: var(--warn);
+			}
+			.sub {
+				color: var(--muted);
+				font-size: 13px;
+				margin-top: 5px;
+			}
+			.cad {
+				display: flex;
+				gap: 6px;
+				margin-top: 9px;
+				flex-wrap: wrap;
+			}
+			.cad span {
+				font-size: 11.5px;
+				color: #a9b6c6;
+				background: #1a212b;
+				border-radius: 6px;
+				padding: 2px 7px;
+				font-variant-numeric: tabular-nums;
+			}
+			.trace {
+				font:
+					11.5px/1.4 ui-monospace,
+					SFMono-Regular,
+					Menlo,
+					monospace;
+				color: #93a3b6;
+				margin-top: 9px;
+				overflow: hidden;
+				display: -webkit-box;
+				-webkit-line-clamp: 2;
+				-webkit-box-orient: vertical;
+			}
+			.actions {
+				display: flex;
+				gap: 8px;
+				margin-top: 11px;
+			}
+			button {
+				font: inherit;
+				font-size: 13px;
+				padding: 7px 11px;
+				border-radius: 9px;
+				border: 1px solid #333d4b;
+				background: #202835;
+				color: var(--fg);
+			}
+			button:active {
+				transform: translateY(1px);
+			}
+			button.ghost {
+				background: transparent;
+			}
+			button.danger {
+				color: var(--bad);
+				border-color: #4d2b2b;
+			}
+			button.primary {
+				background: var(--accent);
+				color: #06231a;
+				border-color: transparent;
+				font-weight: 650;
+			}
+			.empty {
+				color: var(--muted);
+				font-size: 14px;
+				padding: 18px 2px;
+			}
+			form {
+				margin-top: 26px;
+				border: 1px solid var(--line);
+				border-radius: 16px;
+				padding: 16px;
+				background: var(--card);
+				backdrop-filter: blur(8px);
+			}
+			form.editing {
+				border-color: rgba(124, 240, 176, 0.5);
+			}
+			form h3 {
+				margin: 0 0 12px;
+				font-size: 14px;
+				font-weight: 600;
+			}
+			.grid {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 10px;
+			}
+			label {
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+				font-size: 11.5px;
+				color: var(--muted);
+			}
+			input {
+				font: inherit;
+				font-size: 14px;
+				color: var(--fg);
+				background: #0f141b;
+				border: 1px solid #333d4b;
+				border-radius: 9px;
+				padding: 9px 10px;
+				min-width: 0;
+				width: 100%;
+			}
+			input:focus {
+				outline: 2px solid rgba(124, 240, 176, 0.35);
+				outline-offset: 1px;
+				border-color: transparent;
+			}
+			.formbar {
+				display: flex;
+				gap: 8px;
+				margin-top: 14px;
+			}
+			.formbar button {
+				flex: 0 0 auto;
+			}
+			.formbar .primary {
+				flex: 1;
+			}
+			#toast {
+				position: fixed;
+				left: 50%;
+				bottom: 18px;
+				transform: translate(-50%, 20px);
+				opacity: 0;
+				background: #1d2731;
+				color: var(--fg);
+				border: 1px solid #34404e;
+				padding: 9px 14px;
+				border-radius: 10px;
+				font-size: 13px;
+				transition: 0.18s ease;
+				pointer-events: none;
+				max-width: 90vw;
+			}
+			#toast.show {
+				opacity: 1;
+				transform: translate(-50%, 0);
+			}
+			#toast.bad {
+				border-color: #6b3030;
+				color: #ffc9c9;
+			}
+			.hint {
+				grid-column: 1 / -1;
+				margin: -2px 0 2px;
+				color: var(--muted);
+				font-size: 12px;
+				min-height: 15px;
+			}
+			@media (max-width: 460px) {
+				.grid {
+					grid-template-columns: 1fr;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="wrap">
+			<header>
+				<div class="brand"><span class="pulse"></span>capture</div>
+				<div class="clock" id="clock">--:--:--</div>
+			</header>
+			<div class="chips" id="chips"></div>
+
+			<h2>windows</h2>
+			<div id="jobs"><div class="empty">loading...</div></div>
+
+			<form id="form">
+				<h3 id="formTitle">schedule a window</h3>
+				<div class="grid">
+					<label>match id<input name="id" inputmode="numeric" placeholder="161296" required /></label>
+					<label>start date (blank = daily)<input name="date" type="date" /></label>
+					<label>start time<input name="start" type="time" value="03:25" required /></label>
+					<label>end time<input name="end" type="time" value="11:20" required /></label>
+					<p class="hint" id="when"></p>
+					<label>base seconds<input name="base" list="bases" value="300" inputmode="numeric" /></label>
+					<label>fast seconds<input name="fast" list="fasts" value="60" inputmode="numeric" /></label>
+					<label>burst seconds<input name="burst" list="bursts" value="900" inputmode="numeric" /></label>
+					<label>note<input name="note" placeholder="day4" autocapitalize="off" /></label>
+				</div>
+				<datalist id="bases">
+					<option value="300"></option>
+					<option value="600"></option>
+					<option value="900"></option>
+					<option value="1800"></option>
+				</datalist>
+				<datalist id="fasts">
+					<option value="60"></option>
+					<option value="120"></option>
+					<option value="300"></option>
+					<option value="600"></option>
+				</datalist>
+				<datalist id="bursts">
+					<option value="300"></option>
+					<option value="600"></option>
+					<option value="900"></option>
+					<option value="1800"></option>
+				</datalist>
+				<div class="formbar">
+					<button class="primary" id="submitBtn">schedule</button>
+					<button type="button" class="ghost" id="cancelBtn" hidden>cancel</button>
+				</div>
+			</form>
+		</div>
+		<div id="toast"></div>
+		<script>
+			const jobsEl = document.getElementById('jobs');
+			const chipsEl = document.getElementById('chips');
+			const form = document.getElementById('form');
+			const title = document.getElementById('formTitle');
+			const submitBtn = document.getElementById('submitBtn');
+			const cancelBtn = document.getElementById('cancelBtn');
+			const toastEl = document.getElementById('toast');
+			let jobs = [];
+			let editing = null;
+			let toastTimer;
+
+			const pad = (n) => String(n).padStart(2, '0');
+			const todayISO = () => {
+				const d = new Date();
+				return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+			};
+			function tick() {
+				const d = new Date();
+				document.getElementById('clock').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+			}
+			setInterval(tick, 1000);
+			tick();
+
+			function el(tag, cls, text) {
+				const n = document.createElement(tag);
+				if (cls) n.className = cls;
+				if (text != null) n.textContent = text;
+				return n;
+			}
+			function toast(msg, bad) {
+				toastEl.textContent = msg;
+				toastEl.className = 'show' + (bad ? ' bad' : '');
+				clearTimeout(toastTimer);
+				toastTimer = setTimeout(() => {
+					toastEl.className = '';
+				}, 2600);
+			}
+			function ageText(s) {
+				return s < 90 ? s + 's' : Math.round(s / 60) + 'm';
+			}
+
+			function render(d) {
+				chipsEl.replaceChildren();
+				const hb = el('span', 'chip' + (d.heartbeatAge > 600 ? ' warn' : ''));
+				hb.append('watchdog ', el('b', null, ageText(d.heartbeatAge) + ' ago'));
+				const disk = el('span', 'chip');
+				disk.append('disk ', el('b', null, d.disk));
+				chipsEl.append(hb, disk, el('span', 'chip', 'updated ' + d.now));
+
+				jobsEl.replaceChildren();
+				if (!d.jobs.length) {
+					jobsEl.append(el('div', 'empty', 'no windows scheduled'));
+					return;
+				}
+				// live, due, upcoming by soonest start, stopped, then finished with the most recent first
+				const rank = (j) => (j.running ? 0 : j.state === 'due' ? 1 : j.state === 'stopped' ? 3 : j.startEpoch > d.epoch ? 2 : 4);
+				const ordered = [...d.jobs].sort((a, b) => {
+					const ra = rank(a);
+					const rb = rank(b);
+					if (ra !== rb) return ra - rb;
+					if (ra >= 3) return b.endEpoch - a.endEpoch;
+					return a.startEpoch - b.startEpoch || a.line - b.line;
+				});
+				for (const j of ordered) {
+					const card = el('div', 'job' + (j.running ? ' running' : j.state === 'due' ? ' due' : j.state === 'stopped' ? ' stopped' : ''));
+					const top = el('div', 'top');
+					top.append(el('span', 'id', j.id));
+					if (j.note) top.append(el('span', 'note', j.note));
+					top.append(el('span', 'state', j.state));
+					card.append(top);
+					card.append(el('div', 'sub', (j.date || 'daily') + ' · ' + j.start + '-' + j.end));
+					const cad = el('div', 'cad');
+					cad.append(el('span', 'base ' + j.base + 's'), el('span', 'fast ' + j.fast + 's'), el('span', 'burst ' + j.burst + 's'));
+					card.append(cad);
+					if (j.trace) card.append(el('div', 'trace', j.trace));
+					const acts = el('div', 'actions');
+					if (j.running) {
+						const stop = el('button', 'ghost', 'stop now');
+						stop.onclick = () => act({ action: 'stop', id: j.id });
+						acts.append(stop);
+					} else if (j.state === 'stopped') {
+						const resume = el('button', 'ghost', 'resume');
+						resume.onclick = () => act({ action: 'resume', id: j.id });
+						acts.append(resume);
+					} else {
+						const edit = el('button', 'ghost', 'edit');
+						edit.onclick = () => startEdit(j);
+						acts.append(edit);
+					}
+					const del = el('button', 'danger', 'remove');
+					del.onclick = () => {
+						if (confirm('remove ' + j.id + '?')) act({ action: 'del', line: j.line });
+					};
+					acts.append(del);
+					card.append(acts);
+					jobsEl.append(card);
+				}
+			}
+
+			async function load() {
+				try {
+					const r = await fetch('cgi-bin/status?t=' + Date.now(), { cache: 'no-store' });
+					const d = await r.json();
+					jobs = d.jobs;
+					render(d);
+					if (editing != null && !jobs.some((j) => j.line === editing)) cancelEdit();
+				} catch (e) {
+					chipsEl.replaceChildren(el('span', 'chip warn', 'status unavailable'));
+				}
+			}
+
+			function updateWhen() {
+				const f = form.elements;
+				const out = document.getElementById('when');
+				const d = f.date.value;
+				const s = f.start.value;
+				const e = f.end.value;
+				if (!s || !e) {
+					out.textContent = '';
+					return;
+				}
+				const fmt = (dt) => dt.toLocaleDateString(undefined, { weekday: 'short', day: '2-digit', month: 'short' });
+				if (!d) {
+					out.textContent = 'daily · ' + s + ' → ' + e + (e <= s ? ' (next day)' : '');
+					return;
+				}
+				const start = new Date(d + 'T' + s);
+				let end = new Date(d + 'T' + e);
+				if (end <= start) end = new Date(end.getTime() + 86400000);
+				const mins = Math.round((end - start) / 60000);
+				const dur = Math.floor(mins / 60) + 'h' + (mins % 60 ? ' ' + (mins % 60) + 'm' : '');
+				out.textContent = fmt(start) + ' ' + s + ' → ' + fmt(end) + ' ' + e + ' · ' + dur;
+			}
+
+			function startEdit(j) {
+				editing = j.line;
+				const f = form.elements;
+				f.id.value = j.id;
+				f.date.value = j.date || '';
+				f.start.value = j.start;
+				f.end.value = j.end;
+				f.base.value = j.base;
+				f.fast.value = j.fast;
+				f.burst.value = j.burst;
+				f.note.value = j.note;
+				form.classList.add('editing');
+				title.textContent = 'edit window ' + j.id;
+				submitBtn.textContent = 'save changes';
+				cancelBtn.hidden = false;
+				f.date.min = '';
+				updateWhen();
+				form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+			}
+
+			function cancelEdit() {
+				editing = null;
+				form.reset();
+				form.elements.id.value = '';
+				updateWhen();
+				form.classList.remove('editing');
+				title.textContent = 'schedule a window';
+				submitBtn.textContent = 'schedule';
+				cancelBtn.hidden = true;
+				form.elements.date.min = todayISO();
+			}
+
+			async function act(q) {
+				const qs = Object.entries(q)
+					.map(([k, v]) => k + '=' + encodeURIComponent(v))
+					.join('&');
+				const r = await fetch('cgi-bin/schedule?' + qs, { cache: 'no-store' });
+				const text = (await r.text()).trim();
+				if (text !== 'ok') {
+					toast(text || 'action failed', true);
+					return false;
+				}
+				toast(q.action === 'stop' ? 'watcher stopped' : q.action === 'del' ? 'removed' : 'saved');
+				await load();
+				return true;
+			}
+
+			form.addEventListener('submit', async (e) => {
+				e.preventDefault();
+				const f = form.elements;
+				const q = {
+					action: editing != null ? 'edit' : 'add',
+					id: f.id.value.trim(),
+					date: f.date.value,
+					start: f.start.value,
+					end: f.end.value,
+					base: f.base.value.trim(),
+					fast: f.fast.value.trim(),
+					burst: f.burst.value.trim(),
+					note: f.note.value.trim(),
+				};
+				const wasRunning = editing != null && jobs.some((j) => j.line === editing && j.running);
+				if (editing != null) q.line = editing;
+				if (await act(q)) {
+					if (wasRunning) toast('saved - stop now to apply');
+					cancelEdit();
+				}
+			});
+
+			cancelBtn.onclick = cancelEdit;
+			for (const n of ['date', 'start', 'end']) form.elements[n].addEventListener('input', updateWhen);
+			cancelEdit();
+			load();
+			setInterval(load, 3000);
+			document.addEventListener('visibilitychange', () => {
+				if (!document.hidden) load();
+			});
+		</script>
+	</body>
+</html>
