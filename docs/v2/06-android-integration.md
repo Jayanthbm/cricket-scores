@@ -113,8 +113,22 @@ object - `/live` is cheaper only in that it skips the home-feed call and is ~0.2
 | B      | `/live` every 10 s while LIVE                        | ~1.4k calls, 5 MB  | one ball behind at worst in T20; the recommended default |
 | C      | Adaptive: 5 s LIVE, 30 s during breaks/delays/stumps | ~700 calls         | fewer calls during dead time, slightly complex           |
 
-Recommendation: **B**, with polling stopped on COMPLETE/ABANDONED, paused when the app is in the background
-(`Lifecycle`), and the same 10 s reused by the watch while it is on the details screen and not in ambient mode.
+Chosen: **B**. The constraints around it: polling stops on COMPLETE/ABANDONED, pauses when the app is in the
+background, and the same 10 s is reused by the watch on the details screen while it is not in ambient mode.
+
+Polling rules this pins down for both `MatchViewModel` and `WearMatchViewModel`:
+
+| Screen         | Trigger                                 | Beat                           | Stops when                                                  |
+| -------------- | --------------------------------------- | ------------------------------ | ----------------------------------------------------------- |
+| Home list      | always visible                          | 30 s, fixed                    | never (fixed beat, no backoff)                              |
+| Match details  | screen open and `isLive`                | 10 s on `/live`                | `isComplete`/`isAbandoned`, app backgrounded, screen closed |
+| Match details  | match finished                          | none                           | after the single award re-read (see below)                  |
+| Award gap      | `isComplete` with empty `playerOfMatch` | one read, ~60 s after complete | that read - no loop                                         |
+| Commentary tab | screen open (if added)                  | 10 s                           | tab hidden, screen closed                                   |
+
+On the transition to complete the poller does one last `/live` read and then stops, so the card shows the closing
+state rather than the state one beat earlier. Reopening a finished match from the list is a hub read only - the
+ten-second tick is never restarted for it.
 
 ## 7. Open questions still for discussion
 
